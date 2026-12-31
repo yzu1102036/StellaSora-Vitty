@@ -1,0 +1,4332 @@
+[
+ {
+  "Id": 1010101,
+  "Stage": 1,
+  "GroupId": 10101,
+  "Floor": 1,
+  "GuaranteedMapId": 1010011,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 1010102,
+  "Stage": 1,
+  "GroupId": 10101,
+  "Floor": 2,
+  "GuaranteedMapId": 1010011,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 1010103,
+  "Stage": 1,
+  "GroupId": 10101,
+  "Floor": 3,
+  "RoomType": 7,
+  "GuaranteedMapId": 1022627,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 1010104,
+  "Stage": 1,
+  "GroupId": 10101,
+  "Floor": 4,
+  "GuaranteedMapId": 1010011,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 1010105,
+  "Stage": 1,
+  "GroupId": 10101,
+  "Floor": 5,
+  "RoomType": 1,
+  "GuaranteedMapId": 1011041,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 1010106,
+  "Stage": 1,
+  "GroupId": 10101,
+  "Floor": 6,
+  "RoomType": 6,
+  "GuaranteedMapId": 1019201,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 1010107,
+  "Stage": 1,
+  "GroupId": 10101,
+  "Floor": 7,
+  "RoomType": 3,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 1020101,
+  "Stage": 1,
+  "GroupId": 10201,
+  "Floor": 1,
+  "InteriorCurrencyQuantity": 30,
+  "GuaranteedMapId": 1020112,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 1020102,
+  "Stage": 1,
+  "GroupId": 10201,
+  "Floor": 2,
+  "RoomType": 7,
+  "GuaranteedMapId": 1022627,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 1020103,
+  "Stage": 1,
+  "GroupId": 10201,
+  "Floor": 3,
+  "InteriorCurrencyQuantity": 30,
+  "GuaranteedMapId": 1020112,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 1020104,
+  "Stage": 1,
+  "GroupId": 10201,
+  "Floor": 4,
+  "RoomType": 1,
+  "InteriorCurrencyQuantity": 50,
+  "GuaranteedMapId": 1020773,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 1020105,
+  "Stage": 1,
+  "GroupId": 10201,
+  "Floor": 5,
+  "RoomType": 6,
+  "GuaranteedMapId": 1022538,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 1020106,
+  "Stage": 1,
+  "GroupId": 10201,
+  "Floor": 6,
+  "RoomType": 2,
+  "InteriorCurrencyQuantity": 150,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 1020201,
+  "Stage": 2,
+  "GroupId": 10202,
+  "Floor": 1,
+  "InteriorCurrencyQuantity": 30,
+  "GuaranteedMapId": 1020112,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 1020202,
+  "Stage": 2,
+  "GroupId": 10202,
+  "Floor": 2,
+  "RoomType": 7,
+  "GuaranteedMapId": 1019191,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 1020203,
+  "Stage": 2,
+  "GroupId": 10202,
+  "Floor": 3,
+  "InteriorCurrencyQuantity": 30,
+  "GuaranteedMapId": 1020112,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 1020204,
+  "Stage": 2,
+  "GroupId": 10202,
+  "Floor": 4,
+  "RoomType": 1,
+  "InteriorCurrencyQuantity": 50,
+  "GuaranteedMapId": 1020112,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 1020205,
+  "Stage": 2,
+  "GroupId": 10202,
+  "Floor": 5,
+  "RoomType": 6,
+  "GuaranteedMapId": 1019201,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 1020206,
+  "Stage": 2,
+  "GroupId": 10202,
+  "Floor": 6,
+  "RoomType": 3,
+  "InteriorCurrencyQuantity": 150,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 1030101,
+  "Stage": 1,
+  "GroupId": 10301,
+  "Floor": 1,
+  "InteriorCurrencyQuantity": 30,
+  "GuaranteedMapId": 1030112,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 1030102,
+  "Stage": 1,
+  "GroupId": 10301,
+  "Floor": 2,
+  "RoomType": 7,
+  "GuaranteedMapId": 1019191,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 1030103,
+  "Stage": 1,
+  "GroupId": 10301,
+  "Floor": 3,
+  "InteriorCurrencyQuantity": 30,
+  "GuaranteedMapId": 1030112,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 1030104,
+  "Stage": 1,
+  "GroupId": 10301,
+  "Floor": 4,
+  "RoomType": 1,
+  "InteriorCurrencyQuantity": 100,
+  "GuaranteedMapId": 1011041,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 1030105,
+  "Stage": 1,
+  "GroupId": 10301,
+  "Floor": 5,
+  "RoomType": 6,
+  "GuaranteedMapId": 1019201,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 1030106,
+  "Stage": 1,
+  "GroupId": 10301,
+  "Floor": 6,
+  "RoomType": 2,
+  "InteriorCurrencyQuantity": 220,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 1030201,
+  "Stage": 2,
+  "GroupId": 10302,
+  "Floor": 1,
+  "InteriorCurrencyQuantity": 30,
+  "GuaranteedMapId": 1030112,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 1030202,
+  "Stage": 2,
+  "GroupId": 10302,
+  "Floor": 2,
+  "RoomType": 7,
+  "GuaranteedMapId": 1019191,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 1030203,
+  "Stage": 2,
+  "GroupId": 10302,
+  "Floor": 3,
+  "InteriorCurrencyQuantity": 30,
+  "GuaranteedMapId": 1030112,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 1030204,
+  "Stage": 2,
+  "GroupId": 10302,
+  "Floor": 4,
+  "RoomType": 1,
+  "InteriorCurrencyQuantity": 100,
+  "GuaranteedMapId": 1011041,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 1030205,
+  "Stage": 2,
+  "GroupId": 10302,
+  "Floor": 5,
+  "RoomType": 6,
+  "GuaranteedMapId": 1019201,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 1030206,
+  "Stage": 2,
+  "GroupId": 10302,
+  "Floor": 6,
+  "RoomType": 2,
+  "InteriorCurrencyQuantity": 220,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 1030301,
+  "Stage": 3,
+  "GroupId": 10303,
+  "Floor": 1,
+  "InteriorCurrencyQuantity": 30,
+  "GuaranteedMapId": 1030112,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 1030302,
+  "Stage": 3,
+  "GroupId": 10303,
+  "Floor": 2,
+  "RoomType": 7,
+  "GuaranteedMapId": 1019191,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 1030303,
+  "Stage": 3,
+  "GroupId": 10303,
+  "Floor": 3,
+  "InteriorCurrencyQuantity": 30,
+  "GuaranteedMapId": 1030112,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 1030304,
+  "Stage": 3,
+  "GroupId": 10303,
+  "Floor": 4,
+  "RoomType": 1,
+  "InteriorCurrencyQuantity": 100,
+  "GuaranteedMapId": 1011041,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 1030305,
+  "Stage": 3,
+  "GroupId": 10303,
+  "Floor": 5,
+  "RoomType": 6,
+  "GuaranteedMapId": 1019201,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 1030306,
+  "Stage": 3,
+  "GroupId": 10303,
+  "Floor": 6,
+  "RoomType": 3,
+  "InteriorCurrencyQuantity": 220,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 1040101,
+  "Stage": 1,
+  "GroupId": 10401,
+  "Floor": 1,
+  "InteriorCurrencyQuantity": 30,
+  "GuaranteedMapId": 1040112,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 1040102,
+  "Stage": 1,
+  "GroupId": 10401,
+  "Floor": 2,
+  "RoomType": 7,
+  "GuaranteedMapId": 1019191,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 1040103,
+  "Stage": 1,
+  "GroupId": 10401,
+  "Floor": 3,
+  "InteriorCurrencyQuantity": 30,
+  "GuaranteedMapId": 1040112,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 1040104,
+  "Stage": 1,
+  "GroupId": 10401,
+  "Floor": 4,
+  "RoomType": 1,
+  "InteriorCurrencyQuantity": 100,
+  "GuaranteedMapId": 1011041,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 1040105,
+  "Stage": 1,
+  "GroupId": 10401,
+  "Floor": 5,
+  "RoomType": 6,
+  "GuaranteedMapId": 1019201,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 1040106,
+  "Stage": 1,
+  "GroupId": 10401,
+  "Floor": 6,
+  "RoomType": 2,
+  "InteriorCurrencyQuantity": 230,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 1040201,
+  "Stage": 2,
+  "GroupId": 10402,
+  "Floor": 1,
+  "InteriorCurrencyQuantity": 30,
+  "GuaranteedMapId": 1040112,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 1040202,
+  "Stage": 2,
+  "GroupId": 10402,
+  "Floor": 2,
+  "RoomType": 1,
+  "InteriorCurrencyQuantity": 100,
+  "GuaranteedMapId": 1011041,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 1040203,
+  "Stage": 2,
+  "GroupId": 10402,
+  "Floor": 3,
+  "RoomType": 7,
+  "GuaranteedMapId": 1019191,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 1040204,
+  "Stage": 2,
+  "GroupId": 10402,
+  "Floor": 4,
+  "InteriorCurrencyQuantity": 30,
+  "GuaranteedMapId": 1040112,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 1040205,
+  "Stage": 2,
+  "GroupId": 10402,
+  "Floor": 5,
+  "RoomType": 1,
+  "InteriorCurrencyQuantity": 100,
+  "GuaranteedMapId": 1011041,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 1040206,
+  "Stage": 2,
+  "GroupId": 10402,
+  "Floor": 6,
+  "RoomType": 6,
+  "GuaranteedMapId": 1019201,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 1040207,
+  "Stage": 2,
+  "GroupId": 10402,
+  "Floor": 7,
+  "RoomType": 2,
+  "InteriorCurrencyQuantity": 230,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 1040301,
+  "Stage": 3,
+  "GroupId": 10403,
+  "Floor": 1,
+  "InteriorCurrencyQuantity": 30,
+  "GuaranteedMapId": 1040112,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 1040302,
+  "Stage": 3,
+  "GroupId": 10403,
+  "Floor": 2,
+  "RoomType": 7,
+  "GuaranteedMapId": 1019191,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 1040303,
+  "Stage": 3,
+  "GroupId": 10403,
+  "Floor": 3,
+  "InteriorCurrencyQuantity": 30,
+  "GuaranteedMapId": 1040112,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 1040304,
+  "Stage": 3,
+  "GroupId": 10403,
+  "Floor": 4,
+  "RoomType": 1,
+  "InteriorCurrencyQuantity": 100,
+  "GuaranteedMapId": 1011041,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 1040305,
+  "Stage": 3,
+  "GroupId": 10403,
+  "Floor": 5,
+  "RoomType": 6,
+  "GuaranteedMapId": 1019201,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 1040306,
+  "Stage": 3,
+  "GroupId": 10403,
+  "Floor": 6,
+  "RoomType": 3,
+  "InteriorCurrencyQuantity": 230
+ },
+ {
+  "Id": 1050101,
+  "Stage": 1,
+  "GroupId": 10501,
+  "Floor": 1,
+  "InteriorCurrencyQuantity": 50,
+  "GuaranteedMapId": 1050112,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 1050102,
+  "Stage": 1,
+  "GroupId": 10501,
+  "Floor": 2,
+  "RoomType": 7,
+  "GuaranteedMapId": 1019191,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 1050103,
+  "Stage": 1,
+  "GroupId": 10501,
+  "Floor": 3,
+  "InteriorCurrencyQuantity": 50,
+  "GuaranteedMapId": 1050112,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 1050104,
+  "Stage": 1,
+  "GroupId": 10501,
+  "Floor": 4,
+  "RoomType": 1,
+  "InteriorCurrencyQuantity": 150,
+  "GuaranteedMapId": 1011041,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 1050105,
+  "Stage": 1,
+  "GroupId": 10501,
+  "Floor": 5,
+  "RoomType": 6,
+  "GuaranteedMapId": 1019201,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 1050106,
+  "Stage": 1,
+  "GroupId": 10501,
+  "Floor": 6,
+  "RoomType": 2,
+  "InteriorCurrencyQuantity": 280,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 1050201,
+  "Stage": 2,
+  "GroupId": 10502,
+  "Floor": 1,
+  "InteriorCurrencyQuantity": 50,
+  "GuaranteedMapId": 1050112,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 1050202,
+  "Stage": 2,
+  "GroupId": 10502,
+  "Floor": 2,
+  "RoomType": 1,
+  "InteriorCurrencyQuantity": 150,
+  "GuaranteedMapId": 1011041,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 1050203,
+  "Stage": 2,
+  "GroupId": 10502,
+  "Floor": 3,
+  "RoomType": 7,
+  "GuaranteedMapId": 1019191,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 1050204,
+  "Stage": 2,
+  "GroupId": 10502,
+  "Floor": 4,
+  "InteriorCurrencyQuantity": 50,
+  "GuaranteedMapId": 1050112,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 1050205,
+  "Stage": 2,
+  "GroupId": 10502,
+  "Floor": 5,
+  "RoomType": 1,
+  "InteriorCurrencyQuantity": 150,
+  "GuaranteedMapId": 1011041,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 1050206,
+  "Stage": 2,
+  "GroupId": 10502,
+  "Floor": 6,
+  "RoomType": 6,
+  "GuaranteedMapId": 1019201,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 1050207,
+  "Stage": 2,
+  "GroupId": 10502,
+  "Floor": 7,
+  "RoomType": 2,
+  "InteriorCurrencyQuantity": 280,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 1050301,
+  "Stage": 3,
+  "GroupId": 10503,
+  "Floor": 1,
+  "InteriorCurrencyQuantity": 50,
+  "GuaranteedMapId": 1050112,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 1050302,
+  "Stage": 3,
+  "GroupId": 10503,
+  "Floor": 2,
+  "RoomType": 7,
+  "GuaranteedMapId": 1019191,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 1050303,
+  "Stage": 3,
+  "GroupId": 10503,
+  "Floor": 3,
+  "InteriorCurrencyQuantity": 50,
+  "GuaranteedMapId": 1050112,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 1050304,
+  "Stage": 3,
+  "GroupId": 10503,
+  "Floor": 4,
+  "RoomType": 1,
+  "InteriorCurrencyQuantity": 150,
+  "GuaranteedMapId": 1011041,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 1050305,
+  "Stage": 3,
+  "GroupId": 10503,
+  "Floor": 5,
+  "RoomType": 6,
+  "GuaranteedMapId": 1019201,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 1050306,
+  "Stage": 3,
+  "GroupId": 10503,
+  "Floor": 6,
+  "RoomType": 3,
+  "InteriorCurrencyQuantity": 280
+ },
+ {
+  "Id": 1060101,
+  "Stage": 1,
+  "GroupId": 10601,
+  "Floor": 1,
+  "InteriorCurrencyQuantity": 80,
+  "GuaranteedMapId": 1040112,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 1060102,
+  "Stage": 1,
+  "GroupId": 10601,
+  "Floor": 2,
+  "RoomType": 7,
+  "GuaranteedMapId": 1019191,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 1060103,
+  "Stage": 1,
+  "GroupId": 10601,
+  "Floor": 3,
+  "InteriorCurrencyQuantity": 80,
+  "GuaranteedMapId": 1040112,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 1060104,
+  "Stage": 1,
+  "GroupId": 10601,
+  "Floor": 4,
+  "RoomType": 1,
+  "InteriorCurrencyQuantity": 240,
+  "GuaranteedMapId": 1011041,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 1060105,
+  "Stage": 1,
+  "GroupId": 10601,
+  "Floor": 5,
+  "RoomType": 6,
+  "GuaranteedMapId": 1019201,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 1060106,
+  "Stage": 1,
+  "GroupId": 10601,
+  "Floor": 6,
+  "RoomType": 2,
+  "InteriorCurrencyQuantity": 480,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 1060201,
+  "Stage": 2,
+  "GroupId": 10602,
+  "Floor": 1,
+  "InteriorCurrencyQuantity": 80,
+  "GuaranteedMapId": 1040112,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 1060202,
+  "Stage": 2,
+  "GroupId": 10602,
+  "Floor": 2,
+  "RoomType": 1,
+  "InteriorCurrencyQuantity": 240,
+  "GuaranteedMapId": 1011041,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 1060203,
+  "Stage": 2,
+  "GroupId": 10602,
+  "Floor": 3,
+  "RoomType": 7,
+  "GuaranteedMapId": 1019191,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 1060204,
+  "Stage": 2,
+  "GroupId": 10602,
+  "Floor": 4,
+  "InteriorCurrencyQuantity": 80,
+  "GuaranteedMapId": 1040112,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 1060205,
+  "Stage": 2,
+  "GroupId": 10602,
+  "Floor": 5,
+  "RoomType": 1,
+  "InteriorCurrencyQuantity": 240,
+  "GuaranteedMapId": 1011041,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 1060206,
+  "Stage": 2,
+  "GroupId": 10602,
+  "Floor": 6,
+  "RoomType": 6,
+  "GuaranteedMapId": 1019201,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 1060207,
+  "Stage": 2,
+  "GroupId": 10602,
+  "Floor": 7,
+  "RoomType": 2,
+  "InteriorCurrencyQuantity": 480,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 1060301,
+  "Stage": 3,
+  "GroupId": 10603,
+  "Floor": 1,
+  "InteriorCurrencyQuantity": 80,
+  "GuaranteedMapId": 1040112,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 1060302,
+  "Stage": 3,
+  "GroupId": 10603,
+  "Floor": 2,
+  "RoomType": 1,
+  "InteriorCurrencyQuantity": 240,
+  "GuaranteedMapId": 1011041,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 1060303,
+  "Stage": 3,
+  "GroupId": 10603,
+  "Floor": 3,
+  "RoomType": 7,
+  "GuaranteedMapId": 1019191,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 1060304,
+  "Stage": 3,
+  "GroupId": 10603,
+  "Floor": 4,
+  "InteriorCurrencyQuantity": 80,
+  "GuaranteedMapId": 1040112,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 1060305,
+  "Stage": 3,
+  "GroupId": 10603,
+  "Floor": 5,
+  "RoomType": 1,
+  "InteriorCurrencyQuantity": 240,
+  "GuaranteedMapId": 1011041,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 1060306,
+  "Stage": 3,
+  "GroupId": 10603,
+  "Floor": 6,
+  "RoomType": 6,
+  "GuaranteedMapId": 1019201,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 1060307,
+  "Stage": 3,
+  "GroupId": 10603,
+  "Floor": 7,
+  "RoomType": 3,
+  "InteriorCurrencyQuantity": 480
+ },
+ {
+  "Id": 1070101,
+  "Stage": 1,
+  "GroupId": 10701,
+  "Floor": 1,
+  "InteriorCurrencyQuantity": 80,
+  "GuaranteedMapId": 1050112,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 1070102,
+  "Stage": 1,
+  "GroupId": 10701,
+  "Floor": 2,
+  "RoomType": 7,
+  "GuaranteedMapId": 1019191,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 1070103,
+  "Stage": 1,
+  "GroupId": 10701,
+  "Floor": 3,
+  "InteriorCurrencyQuantity": 80,
+  "GuaranteedMapId": 1050112,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 1070104,
+  "Stage": 1,
+  "GroupId": 10701,
+  "Floor": 4,
+  "RoomType": 1,
+  "InteriorCurrencyQuantity": 320,
+  "GuaranteedMapId": 1011041,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 1070105,
+  "Stage": 1,
+  "GroupId": 10701,
+  "Floor": 5,
+  "RoomType": 6,
+  "GuaranteedMapId": 1019201,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 1070106,
+  "Stage": 1,
+  "GroupId": 10701,
+  "Floor": 6,
+  "RoomType": 2,
+  "InteriorCurrencyQuantity": 640,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 1070201,
+  "Stage": 2,
+  "GroupId": 10702,
+  "Floor": 1,
+  "InteriorCurrencyQuantity": 80,
+  "GuaranteedMapId": 1050112,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 1070202,
+  "Stage": 2,
+  "GroupId": 10702,
+  "Floor": 2,
+  "RoomType": 1,
+  "InteriorCurrencyQuantity": 320,
+  "GuaranteedMapId": 1011041,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 1070203,
+  "Stage": 2,
+  "GroupId": 10702,
+  "Floor": 3,
+  "RoomType": 7,
+  "GuaranteedMapId": 1019191,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 1070204,
+  "Stage": 2,
+  "GroupId": 10702,
+  "Floor": 4,
+  "InteriorCurrencyQuantity": 80,
+  "GuaranteedMapId": 1050112,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 1070205,
+  "Stage": 2,
+  "GroupId": 10702,
+  "Floor": 5,
+  "RoomType": 1,
+  "InteriorCurrencyQuantity": 320,
+  "GuaranteedMapId": 1011041,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 1070206,
+  "Stage": 2,
+  "GroupId": 10702,
+  "Floor": 6,
+  "RoomType": 6,
+  "GuaranteedMapId": 1019201,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 1070207,
+  "Stage": 2,
+  "GroupId": 10702,
+  "Floor": 7,
+  "RoomType": 2,
+  "InteriorCurrencyQuantity": 640,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 1070301,
+  "Stage": 3,
+  "GroupId": 10703,
+  "Floor": 1,
+  "InteriorCurrencyQuantity": 80,
+  "GuaranteedMapId": 1050112,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 1070302,
+  "Stage": 3,
+  "GroupId": 10703,
+  "Floor": 2,
+  "RoomType": 1,
+  "InteriorCurrencyQuantity": 320,
+  "GuaranteedMapId": 1011041,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 1070303,
+  "Stage": 3,
+  "GroupId": 10703,
+  "Floor": 3,
+  "RoomType": 7,
+  "GuaranteedMapId": 1019191,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 1070304,
+  "Stage": 3,
+  "GroupId": 10703,
+  "Floor": 4,
+  "InteriorCurrencyQuantity": 80,
+  "GuaranteedMapId": 1050112,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 1070305,
+  "Stage": 3,
+  "GroupId": 10703,
+  "Floor": 5,
+  "RoomType": 1,
+  "InteriorCurrencyQuantity": 320,
+  "GuaranteedMapId": 1011041,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 1070306,
+  "Stage": 3,
+  "GroupId": 10703,
+  "Floor": 6,
+  "RoomType": 6,
+  "GuaranteedMapId": 1019201,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 1070307,
+  "Stage": 3,
+  "GroupId": 10703,
+  "Floor": 7,
+  "RoomType": 3,
+  "InteriorCurrencyQuantity": 640
+ },
+ {
+  "Id": 1080101,
+  "Stage": 1,
+  "GroupId": 10801,
+  "Floor": 1,
+  "InteriorCurrencyQuantity": 80,
+  "GuaranteedMapId": 1050112,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 1080102,
+  "Stage": 1,
+  "GroupId": 10801,
+  "Floor": 2,
+  "RoomType": 7,
+  "GuaranteedMapId": 1019191,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 1080103,
+  "Stage": 1,
+  "GroupId": 10801,
+  "Floor": 3,
+  "InteriorCurrencyQuantity": 80,
+  "GuaranteedMapId": 1050112,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 1080104,
+  "Stage": 1,
+  "GroupId": 10801,
+  "Floor": 4,
+  "RoomType": 1,
+  "InteriorCurrencyQuantity": 320,
+  "GuaranteedMapId": 1011041,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 1080105,
+  "Stage": 1,
+  "GroupId": 10801,
+  "Floor": 5,
+  "RoomType": 6,
+  "GuaranteedMapId": 1019201,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 1080106,
+  "Stage": 1,
+  "GroupId": 10801,
+  "Floor": 6,
+  "RoomType": 2,
+  "InteriorCurrencyQuantity": 660,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 1080201,
+  "Stage": 2,
+  "GroupId": 10802,
+  "Floor": 1,
+  "InteriorCurrencyQuantity": 80,
+  "GuaranteedMapId": 1050112,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 1080202,
+  "Stage": 2,
+  "GroupId": 10802,
+  "Floor": 2,
+  "RoomType": 1,
+  "InteriorCurrencyQuantity": 320,
+  "GuaranteedMapId": 1011041,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 1080203,
+  "Stage": 2,
+  "GroupId": 10802,
+  "Floor": 3,
+  "RoomType": 7,
+  "GuaranteedMapId": 1019191,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 1080204,
+  "Stage": 2,
+  "GroupId": 10802,
+  "Floor": 4,
+  "InteriorCurrencyQuantity": 80,
+  "GuaranteedMapId": 1050112,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 1080205,
+  "Stage": 2,
+  "GroupId": 10802,
+  "Floor": 5,
+  "RoomType": 1,
+  "InteriorCurrencyQuantity": 320,
+  "GuaranteedMapId": 1011041,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 1080206,
+  "Stage": 2,
+  "GroupId": 10802,
+  "Floor": 6,
+  "RoomType": 6,
+  "GuaranteedMapId": 1019201,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 1080207,
+  "Stage": 2,
+  "GroupId": 10802,
+  "Floor": 7,
+  "RoomType": 2,
+  "InteriorCurrencyQuantity": 660,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 1080301,
+  "Stage": 3,
+  "GroupId": 10803,
+  "Floor": 1,
+  "InteriorCurrencyQuantity": 80,
+  "GuaranteedMapId": 1050112,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 1080302,
+  "Stage": 3,
+  "GroupId": 10803,
+  "Floor": 2,
+  "RoomType": 1,
+  "InteriorCurrencyQuantity": 320,
+  "GuaranteedMapId": 1011041,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 1080303,
+  "Stage": 3,
+  "GroupId": 10803,
+  "Floor": 3,
+  "RoomType": 7,
+  "GuaranteedMapId": 1019191,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 1080304,
+  "Stage": 3,
+  "GroupId": 10803,
+  "Floor": 4,
+  "InteriorCurrencyQuantity": 80,
+  "GuaranteedMapId": 1050112,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 1080305,
+  "Stage": 3,
+  "GroupId": 10803,
+  "Floor": 5,
+  "RoomType": 1,
+  "InteriorCurrencyQuantity": 320,
+  "GuaranteedMapId": 1011041,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 1080306,
+  "Stage": 3,
+  "GroupId": 10803,
+  "Floor": 6,
+  "RoomType": 6,
+  "GuaranteedMapId": 1019201,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 1080307,
+  "Stage": 3,
+  "GroupId": 10803,
+  "Floor": 7,
+  "RoomType": 3,
+  "InteriorCurrencyQuantity": 660
+ },
+ {
+  "Id": 1090101,
+  "Stage": 1,
+  "GroupId": 10901,
+  "Floor": 1,
+  "InteriorCurrencyQuantity": 80,
+  "GuaranteedMapId": 1050112,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 1090102,
+  "Stage": 1,
+  "GroupId": 10901,
+  "Floor": 2,
+  "RoomType": 7,
+  "GuaranteedMapId": 1019191,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 1090103,
+  "Stage": 1,
+  "GroupId": 10901,
+  "Floor": 3,
+  "InteriorCurrencyQuantity": 80,
+  "GuaranteedMapId": 1050112,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 1090104,
+  "Stage": 1,
+  "GroupId": 10901,
+  "Floor": 4,
+  "RoomType": 1,
+  "InteriorCurrencyQuantity": 320,
+  "GuaranteedMapId": 1011041,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 1090105,
+  "Stage": 1,
+  "GroupId": 10901,
+  "Floor": 5,
+  "RoomType": 6,
+  "GuaranteedMapId": 1019201,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 1090106,
+  "Stage": 1,
+  "GroupId": 10901,
+  "Floor": 6,
+  "RoomType": 2,
+  "InteriorCurrencyQuantity": 700,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 1090201,
+  "Stage": 2,
+  "GroupId": 10902,
+  "Floor": 1,
+  "InteriorCurrencyQuantity": 80,
+  "GuaranteedMapId": 1050112,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 1090202,
+  "Stage": 2,
+  "GroupId": 10902,
+  "Floor": 2,
+  "RoomType": 1,
+  "InteriorCurrencyQuantity": 320,
+  "GuaranteedMapId": 1011041,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 1090203,
+  "Stage": 2,
+  "GroupId": 10902,
+  "Floor": 3,
+  "RoomType": 7,
+  "GuaranteedMapId": 1019191,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 1090204,
+  "Stage": 2,
+  "GroupId": 10902,
+  "Floor": 4,
+  "InteriorCurrencyQuantity": 80,
+  "GuaranteedMapId": 1050112,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 1090205,
+  "Stage": 2,
+  "GroupId": 10902,
+  "Floor": 5,
+  "RoomType": 1,
+  "InteriorCurrencyQuantity": 320,
+  "GuaranteedMapId": 1011041,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 1090206,
+  "Stage": 2,
+  "GroupId": 10902,
+  "Floor": 6,
+  "RoomType": 6,
+  "GuaranteedMapId": 1019201,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 1090207,
+  "Stage": 2,
+  "GroupId": 10902,
+  "Floor": 7,
+  "RoomType": 2,
+  "InteriorCurrencyQuantity": 700,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 1090301,
+  "Stage": 3,
+  "GroupId": 10903,
+  "Floor": 1,
+  "InteriorCurrencyQuantity": 80,
+  "GuaranteedMapId": 1050112,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 1090302,
+  "Stage": 3,
+  "GroupId": 10903,
+  "Floor": 2,
+  "RoomType": 1,
+  "InteriorCurrencyQuantity": 320,
+  "GuaranteedMapId": 1011041,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 1090303,
+  "Stage": 3,
+  "GroupId": 10903,
+  "Floor": 3,
+  "RoomType": 7,
+  "GuaranteedMapId": 1019191,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 1090304,
+  "Stage": 3,
+  "GroupId": 10903,
+  "Floor": 4,
+  "InteriorCurrencyQuantity": 80,
+  "GuaranteedMapId": 1050112,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 1090305,
+  "Stage": 3,
+  "GroupId": 10903,
+  "Floor": 5,
+  "RoomType": 1,
+  "InteriorCurrencyQuantity": 320,
+  "GuaranteedMapId": 1011041,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 1090306,
+  "Stage": 3,
+  "GroupId": 10903,
+  "Floor": 6,
+  "RoomType": 6,
+  "GuaranteedMapId": 1019201,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 1090307,
+  "Stage": 3,
+  "GroupId": 10903,
+  "Floor": 7,
+  "RoomType": 3,
+  "InteriorCurrencyQuantity": 700
+ },
+ {
+  "Id": 2010101,
+  "Stage": 1,
+  "GroupId": 20101,
+  "Floor": 1,
+  "GuaranteedMapId": 1011011,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 2010102,
+  "Stage": 1,
+  "GroupId": 20101,
+  "Floor": 2,
+  "GuaranteedMapId": 1011011,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 2010103,
+  "Stage": 1,
+  "GroupId": 20101,
+  "Floor": 3,
+  "RoomType": 7,
+  "GuaranteedMapId": 1019191,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 2010104,
+  "Stage": 1,
+  "GroupId": 20101,
+  "Floor": 4,
+  "GuaranteedMapId": 1011011,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 2010105,
+  "Stage": 1,
+  "GroupId": 20101,
+  "Floor": 5,
+  "RoomType": 1,
+  "GuaranteedMapId": 1011041,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 2010106,
+  "Stage": 1,
+  "GroupId": 20101,
+  "Floor": 6,
+  "RoomType": 6,
+  "GuaranteedMapId": 1019201,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 2010107,
+  "Stage": 1,
+  "GroupId": 20101,
+  "Floor": 7,
+  "RoomType": 3,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 2020101,
+  "Stage": 1,
+  "GroupId": 20201,
+  "Floor": 1,
+  "InteriorCurrencyQuantity": 30,
+  "GuaranteedMapId": 2020112,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 2020102,
+  "Stage": 1,
+  "GroupId": 20201,
+  "Floor": 2,
+  "RoomType": 7,
+  "GuaranteedMapId": 1019191,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 2020103,
+  "Stage": 1,
+  "GroupId": 20201,
+  "Floor": 3,
+  "InteriorCurrencyQuantity": 30,
+  "GuaranteedMapId": 2020112,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 2020104,
+  "Stage": 1,
+  "GroupId": 20201,
+  "Floor": 4,
+  "RoomType": 1,
+  "InteriorCurrencyQuantity": 50,
+  "GuaranteedMapId": 1011041,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 2020105,
+  "Stage": 1,
+  "GroupId": 20201,
+  "Floor": 5,
+  "RoomType": 6,
+  "GuaranteedMapId": 1019201,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 2020106,
+  "Stage": 1,
+  "GroupId": 20201,
+  "Floor": 6,
+  "RoomType": 2,
+  "InteriorCurrencyQuantity": 150,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 2020201,
+  "Stage": 2,
+  "GroupId": 20202,
+  "Floor": 1,
+  "InteriorCurrencyQuantity": 30,
+  "GuaranteedMapId": 2020112,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 2020202,
+  "Stage": 2,
+  "GroupId": 20202,
+  "Floor": 2,
+  "RoomType": 7,
+  "GuaranteedMapId": 1019191,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 2020203,
+  "Stage": 2,
+  "GroupId": 20202,
+  "Floor": 3,
+  "InteriorCurrencyQuantity": 30,
+  "GuaranteedMapId": 1011011,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 2020204,
+  "Stage": 2,
+  "GroupId": 20202,
+  "Floor": 4,
+  "RoomType": 1,
+  "InteriorCurrencyQuantity": 50,
+  "GuaranteedMapId": 2020112,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 2020205,
+  "Stage": 2,
+  "GroupId": 20202,
+  "Floor": 5,
+  "RoomType": 6,
+  "GuaranteedMapId": 1019201,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 2020206,
+  "Stage": 2,
+  "GroupId": 20202,
+  "Floor": 6,
+  "RoomType": 3,
+  "InteriorCurrencyQuantity": 150,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 2030101,
+  "Stage": 1,
+  "GroupId": 20301,
+  "Floor": 1,
+  "InteriorCurrencyQuantity": 30,
+  "GuaranteedMapId": 2030112,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 2030102,
+  "Stage": 1,
+  "GroupId": 20301,
+  "Floor": 2,
+  "RoomType": 7,
+  "GuaranteedMapId": 1019191,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 2030103,
+  "Stage": 1,
+  "GroupId": 20301,
+  "Floor": 3,
+  "InteriorCurrencyQuantity": 30,
+  "GuaranteedMapId": 2030112,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 2030104,
+  "Stage": 1,
+  "GroupId": 20301,
+  "Floor": 4,
+  "RoomType": 1,
+  "InteriorCurrencyQuantity": 100,
+  "GuaranteedMapId": 1011041,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 2030105,
+  "Stage": 1,
+  "GroupId": 20301,
+  "Floor": 5,
+  "RoomType": 6,
+  "GuaranteedMapId": 1019201,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 2030106,
+  "Stage": 1,
+  "GroupId": 20301,
+  "Floor": 6,
+  "RoomType": 2,
+  "InteriorCurrencyQuantity": 220,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 2030201,
+  "Stage": 2,
+  "GroupId": 20302,
+  "Floor": 1,
+  "InteriorCurrencyQuantity": 30,
+  "GuaranteedMapId": 2030112,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 2030202,
+  "Stage": 2,
+  "GroupId": 20302,
+  "Floor": 2,
+  "RoomType": 7,
+  "GuaranteedMapId": 1019191,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 2030203,
+  "Stage": 2,
+  "GroupId": 20302,
+  "Floor": 3,
+  "InteriorCurrencyQuantity": 30,
+  "GuaranteedMapId": 2030112,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 2030204,
+  "Stage": 2,
+  "GroupId": 20302,
+  "Floor": 4,
+  "RoomType": 1,
+  "InteriorCurrencyQuantity": 100,
+  "GuaranteedMapId": 1011041,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 2030205,
+  "Stage": 2,
+  "GroupId": 20302,
+  "Floor": 5,
+  "RoomType": 6,
+  "GuaranteedMapId": 1019201,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 2030206,
+  "Stage": 2,
+  "GroupId": 20302,
+  "Floor": 6,
+  "RoomType": 2,
+  "InteriorCurrencyQuantity": 220,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 2030301,
+  "Stage": 3,
+  "GroupId": 20303,
+  "Floor": 1,
+  "InteriorCurrencyQuantity": 30,
+  "GuaranteedMapId": 2030112,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 2030302,
+  "Stage": 3,
+  "GroupId": 20303,
+  "Floor": 2,
+  "RoomType": 7,
+  "GuaranteedMapId": 1019191,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 2030303,
+  "Stage": 3,
+  "GroupId": 20303,
+  "Floor": 3,
+  "InteriorCurrencyQuantity": 30,
+  "GuaranteedMapId": 2030112,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 2030304,
+  "Stage": 3,
+  "GroupId": 20303,
+  "Floor": 4,
+  "RoomType": 1,
+  "InteriorCurrencyQuantity": 100,
+  "GuaranteedMapId": 1011041,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 2030305,
+  "Stage": 3,
+  "GroupId": 20303,
+  "Floor": 5,
+  "RoomType": 6,
+  "GuaranteedMapId": 1019201,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 2030306,
+  "Stage": 3,
+  "GroupId": 20303,
+  "Floor": 6,
+  "RoomType": 3,
+  "InteriorCurrencyQuantity": 220,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 2040101,
+  "Stage": 1,
+  "GroupId": 20401,
+  "Floor": 1,
+  "InteriorCurrencyQuantity": 30,
+  "GuaranteedMapId": 2040112,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 2040102,
+  "Stage": 1,
+  "GroupId": 20401,
+  "Floor": 2,
+  "RoomType": 7,
+  "GuaranteedMapId": 1019191,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 2040103,
+  "Stage": 1,
+  "GroupId": 20401,
+  "Floor": 3,
+  "InteriorCurrencyQuantity": 30,
+  "GuaranteedMapId": 2040112,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 2040104,
+  "Stage": 1,
+  "GroupId": 20401,
+  "Floor": 4,
+  "RoomType": 1,
+  "InteriorCurrencyQuantity": 100,
+  "GuaranteedMapId": 1011041,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 2040105,
+  "Stage": 1,
+  "GroupId": 20401,
+  "Floor": 5,
+  "RoomType": 6,
+  "GuaranteedMapId": 1019201,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 2040106,
+  "Stage": 1,
+  "GroupId": 20401,
+  "Floor": 6,
+  "RoomType": 2,
+  "InteriorCurrencyQuantity": 230,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 2040201,
+  "Stage": 2,
+  "GroupId": 20402,
+  "Floor": 1,
+  "InteriorCurrencyQuantity": 30,
+  "GuaranteedMapId": 2040112,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 2040202,
+  "Stage": 2,
+  "GroupId": 20402,
+  "Floor": 2,
+  "RoomType": 1,
+  "InteriorCurrencyQuantity": 100,
+  "GuaranteedMapId": 1011041,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 2040203,
+  "Stage": 2,
+  "GroupId": 20402,
+  "Floor": 3,
+  "RoomType": 7,
+  "GuaranteedMapId": 1019191,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 2040204,
+  "Stage": 2,
+  "GroupId": 20402,
+  "Floor": 4,
+  "InteriorCurrencyQuantity": 30,
+  "GuaranteedMapId": 2040112,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 2040205,
+  "Stage": 2,
+  "GroupId": 20402,
+  "Floor": 5,
+  "RoomType": 1,
+  "InteriorCurrencyQuantity": 100,
+  "GuaranteedMapId": 1011041,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 2040206,
+  "Stage": 2,
+  "GroupId": 20402,
+  "Floor": 6,
+  "RoomType": 6,
+  "GuaranteedMapId": 1019201,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 2040207,
+  "Stage": 2,
+  "GroupId": 20402,
+  "Floor": 7,
+  "RoomType": 2,
+  "InteriorCurrencyQuantity": 230,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 2040301,
+  "Stage": 3,
+  "GroupId": 20403,
+  "Floor": 1,
+  "InteriorCurrencyQuantity": 30,
+  "GuaranteedMapId": 2040112,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 2040302,
+  "Stage": 3,
+  "GroupId": 20403,
+  "Floor": 2,
+  "RoomType": 7,
+  "GuaranteedMapId": 1019191,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 2040303,
+  "Stage": 3,
+  "GroupId": 20403,
+  "Floor": 3,
+  "InteriorCurrencyQuantity": 30,
+  "GuaranteedMapId": 2040112,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 2040304,
+  "Stage": 3,
+  "GroupId": 20403,
+  "Floor": 4,
+  "RoomType": 1,
+  "InteriorCurrencyQuantity": 100,
+  "GuaranteedMapId": 1011041,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 2040305,
+  "Stage": 3,
+  "GroupId": 20403,
+  "Floor": 5,
+  "RoomType": 6,
+  "GuaranteedMapId": 1019201,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 2040306,
+  "Stage": 3,
+  "GroupId": 20403,
+  "Floor": 6,
+  "RoomType": 3,
+  "InteriorCurrencyQuantity": 230
+ },
+ {
+  "Id": 2050101,
+  "Stage": 1,
+  "GroupId": 20501,
+  "Floor": 1,
+  "InteriorCurrencyQuantity": 50,
+  "GuaranteedMapId": 2050112,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 2050102,
+  "Stage": 1,
+  "GroupId": 20501,
+  "Floor": 2,
+  "RoomType": 7,
+  "GuaranteedMapId": 1019191,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 2050103,
+  "Stage": 1,
+  "GroupId": 20501,
+  "Floor": 3,
+  "InteriorCurrencyQuantity": 50,
+  "GuaranteedMapId": 2050112,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 2050104,
+  "Stage": 1,
+  "GroupId": 20501,
+  "Floor": 4,
+  "RoomType": 1,
+  "InteriorCurrencyQuantity": 150,
+  "GuaranteedMapId": 1011041,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 2050105,
+  "Stage": 1,
+  "GroupId": 20501,
+  "Floor": 5,
+  "RoomType": 6,
+  "GuaranteedMapId": 1019201,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 2050106,
+  "Stage": 1,
+  "GroupId": 20501,
+  "Floor": 6,
+  "RoomType": 2,
+  "InteriorCurrencyQuantity": 280,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 2050201,
+  "Stage": 2,
+  "GroupId": 20502,
+  "Floor": 1,
+  "InteriorCurrencyQuantity": 50,
+  "GuaranteedMapId": 2050112,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 2050202,
+  "Stage": 2,
+  "GroupId": 20502,
+  "Floor": 2,
+  "RoomType": 1,
+  "InteriorCurrencyQuantity": 150,
+  "GuaranteedMapId": 1011041,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 2050203,
+  "Stage": 2,
+  "GroupId": 20502,
+  "Floor": 3,
+  "RoomType": 7,
+  "GuaranteedMapId": 1019191,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 2050204,
+  "Stage": 2,
+  "GroupId": 20502,
+  "Floor": 4,
+  "InteriorCurrencyQuantity": 50,
+  "GuaranteedMapId": 2050112,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 2050205,
+  "Stage": 2,
+  "GroupId": 20502,
+  "Floor": 5,
+  "RoomType": 1,
+  "InteriorCurrencyQuantity": 150,
+  "GuaranteedMapId": 1011041,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 2050206,
+  "Stage": 2,
+  "GroupId": 20502,
+  "Floor": 6,
+  "RoomType": 6,
+  "GuaranteedMapId": 1019201,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 2050207,
+  "Stage": 2,
+  "GroupId": 20502,
+  "Floor": 7,
+  "RoomType": 2,
+  "InteriorCurrencyQuantity": 280,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 2050301,
+  "Stage": 3,
+  "GroupId": 20503,
+  "Floor": 1,
+  "InteriorCurrencyQuantity": 50,
+  "GuaranteedMapId": 2050112,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 2050302,
+  "Stage": 3,
+  "GroupId": 20503,
+  "Floor": 2,
+  "RoomType": 7,
+  "GuaranteedMapId": 1019191,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 2050303,
+  "Stage": 3,
+  "GroupId": 20503,
+  "Floor": 3,
+  "InteriorCurrencyQuantity": 50,
+  "GuaranteedMapId": 2050112,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 2050304,
+  "Stage": 3,
+  "GroupId": 20503,
+  "Floor": 4,
+  "RoomType": 1,
+  "InteriorCurrencyQuantity": 150,
+  "GuaranteedMapId": 1011041,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 2050305,
+  "Stage": 3,
+  "GroupId": 20503,
+  "Floor": 5,
+  "RoomType": 6,
+  "GuaranteedMapId": 1019201,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 2050306,
+  "Stage": 3,
+  "GroupId": 20503,
+  "Floor": 6,
+  "RoomType": 3,
+  "InteriorCurrencyQuantity": 280
+ },
+ {
+  "Id": 2060101,
+  "Stage": 1,
+  "GroupId": 20601,
+  "Floor": 1,
+  "InteriorCurrencyQuantity": 80,
+  "GuaranteedMapId": 2040112,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 2060102,
+  "Stage": 1,
+  "GroupId": 20601,
+  "Floor": 2,
+  "RoomType": 7,
+  "GuaranteedMapId": 1019191,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 2060103,
+  "Stage": 1,
+  "GroupId": 20601,
+  "Floor": 3,
+  "InteriorCurrencyQuantity": 80,
+  "GuaranteedMapId": 2040112,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 2060104,
+  "Stage": 1,
+  "GroupId": 20601,
+  "Floor": 4,
+  "RoomType": 1,
+  "InteriorCurrencyQuantity": 240,
+  "GuaranteedMapId": 1011041,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 2060105,
+  "Stage": 1,
+  "GroupId": 20601,
+  "Floor": 5,
+  "RoomType": 6,
+  "GuaranteedMapId": 1019201,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 2060106,
+  "Stage": 1,
+  "GroupId": 20601,
+  "Floor": 6,
+  "RoomType": 2,
+  "InteriorCurrencyQuantity": 480,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 2060201,
+  "Stage": 2,
+  "GroupId": 20602,
+  "Floor": 1,
+  "InteriorCurrencyQuantity": 80,
+  "GuaranteedMapId": 2040112,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 2060202,
+  "Stage": 2,
+  "GroupId": 20602,
+  "Floor": 2,
+  "RoomType": 1,
+  "InteriorCurrencyQuantity": 240,
+  "GuaranteedMapId": 1011041,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 2060203,
+  "Stage": 2,
+  "GroupId": 20602,
+  "Floor": 3,
+  "RoomType": 7,
+  "GuaranteedMapId": 1019191,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 2060204,
+  "Stage": 2,
+  "GroupId": 20602,
+  "Floor": 4,
+  "InteriorCurrencyQuantity": 80,
+  "GuaranteedMapId": 2040112,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 2060205,
+  "Stage": 2,
+  "GroupId": 20602,
+  "Floor": 5,
+  "RoomType": 1,
+  "InteriorCurrencyQuantity": 240,
+  "GuaranteedMapId": 1011041,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 2060206,
+  "Stage": 2,
+  "GroupId": 20602,
+  "Floor": 6,
+  "RoomType": 6,
+  "GuaranteedMapId": 1019201,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 2060207,
+  "Stage": 2,
+  "GroupId": 20602,
+  "Floor": 7,
+  "RoomType": 2,
+  "InteriorCurrencyQuantity": 480,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 2060301,
+  "Stage": 3,
+  "GroupId": 20603,
+  "Floor": 1,
+  "InteriorCurrencyQuantity": 80,
+  "GuaranteedMapId": 2040112,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 2060302,
+  "Stage": 3,
+  "GroupId": 20603,
+  "Floor": 2,
+  "RoomType": 1,
+  "InteriorCurrencyQuantity": 240,
+  "GuaranteedMapId": 1011041,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 2060303,
+  "Stage": 3,
+  "GroupId": 20603,
+  "Floor": 3,
+  "RoomType": 7,
+  "GuaranteedMapId": 1019191,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 2060304,
+  "Stage": 3,
+  "GroupId": 20603,
+  "Floor": 4,
+  "InteriorCurrencyQuantity": 80,
+  "GuaranteedMapId": 2040112,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 2060305,
+  "Stage": 3,
+  "GroupId": 20603,
+  "Floor": 5,
+  "RoomType": 1,
+  "InteriorCurrencyQuantity": 240,
+  "GuaranteedMapId": 1011041,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 2060306,
+  "Stage": 3,
+  "GroupId": 20603,
+  "Floor": 6,
+  "RoomType": 6,
+  "GuaranteedMapId": 1019201,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 2060307,
+  "Stage": 3,
+  "GroupId": 20603,
+  "Floor": 7,
+  "RoomType": 3,
+  "InteriorCurrencyQuantity": 480
+ },
+ {
+  "Id": 2070101,
+  "Stage": 1,
+  "GroupId": 20701,
+  "Floor": 1,
+  "InteriorCurrencyQuantity": 80,
+  "GuaranteedMapId": 2050112,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 2070102,
+  "Stage": 1,
+  "GroupId": 20701,
+  "Floor": 2,
+  "RoomType": 7,
+  "GuaranteedMapId": 1019191,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 2070103,
+  "Stage": 1,
+  "GroupId": 20701,
+  "Floor": 3,
+  "InteriorCurrencyQuantity": 80,
+  "GuaranteedMapId": 2050112,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 2070104,
+  "Stage": 1,
+  "GroupId": 20701,
+  "Floor": 4,
+  "RoomType": 1,
+  "InteriorCurrencyQuantity": 320,
+  "GuaranteedMapId": 1011041,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 2070105,
+  "Stage": 1,
+  "GroupId": 20701,
+  "Floor": 5,
+  "RoomType": 6,
+  "GuaranteedMapId": 1019201,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 2070106,
+  "Stage": 1,
+  "GroupId": 20701,
+  "Floor": 6,
+  "RoomType": 2,
+  "InteriorCurrencyQuantity": 640,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 2070201,
+  "Stage": 2,
+  "GroupId": 20702,
+  "Floor": 1,
+  "InteriorCurrencyQuantity": 80,
+  "GuaranteedMapId": 2050112,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 2070202,
+  "Stage": 2,
+  "GroupId": 20702,
+  "Floor": 2,
+  "RoomType": 1,
+  "InteriorCurrencyQuantity": 320,
+  "GuaranteedMapId": 1011041,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 2070203,
+  "Stage": 2,
+  "GroupId": 20702,
+  "Floor": 3,
+  "RoomType": 7,
+  "GuaranteedMapId": 1019191,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 2070204,
+  "Stage": 2,
+  "GroupId": 20702,
+  "Floor": 4,
+  "InteriorCurrencyQuantity": 80,
+  "GuaranteedMapId": 2050112,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 2070205,
+  "Stage": 2,
+  "GroupId": 20702,
+  "Floor": 5,
+  "RoomType": 1,
+  "InteriorCurrencyQuantity": 320,
+  "GuaranteedMapId": 1011041,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 2070206,
+  "Stage": 2,
+  "GroupId": 20702,
+  "Floor": 6,
+  "RoomType": 6,
+  "GuaranteedMapId": 1019201,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 2070207,
+  "Stage": 2,
+  "GroupId": 20702,
+  "Floor": 7,
+  "RoomType": 2,
+  "InteriorCurrencyQuantity": 640,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 2070301,
+  "Stage": 3,
+  "GroupId": 20703,
+  "Floor": 1,
+  "InteriorCurrencyQuantity": 80,
+  "GuaranteedMapId": 2050112,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 2070302,
+  "Stage": 3,
+  "GroupId": 20703,
+  "Floor": 2,
+  "RoomType": 1,
+  "InteriorCurrencyQuantity": 320,
+  "GuaranteedMapId": 1011041,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 2070303,
+  "Stage": 3,
+  "GroupId": 20703,
+  "Floor": 3,
+  "RoomType": 7,
+  "GuaranteedMapId": 1019191,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 2070304,
+  "Stage": 3,
+  "GroupId": 20703,
+  "Floor": 4,
+  "InteriorCurrencyQuantity": 80,
+  "GuaranteedMapId": 2050112,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 2070305,
+  "Stage": 3,
+  "GroupId": 20703,
+  "Floor": 5,
+  "RoomType": 1,
+  "InteriorCurrencyQuantity": 320,
+  "GuaranteedMapId": 1011041,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 2070306,
+  "Stage": 3,
+  "GroupId": 20703,
+  "Floor": 6,
+  "RoomType": 6,
+  "GuaranteedMapId": 1019201,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 2070307,
+  "Stage": 3,
+  "GroupId": 20703,
+  "Floor": 7,
+  "RoomType": 3,
+  "InteriorCurrencyQuantity": 640
+ },
+ {
+  "Id": 2080101,
+  "Stage": 1,
+  "GroupId": 20801,
+  "Floor": 1,
+  "InteriorCurrencyQuantity": 80,
+  "GuaranteedMapId": 2050112,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 2080102,
+  "Stage": 1,
+  "GroupId": 20801,
+  "Floor": 2,
+  "RoomType": 7,
+  "GuaranteedMapId": 1019191,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 2080103,
+  "Stage": 1,
+  "GroupId": 20801,
+  "Floor": 3,
+  "InteriorCurrencyQuantity": 80,
+  "GuaranteedMapId": 2050112,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 2080104,
+  "Stage": 1,
+  "GroupId": 20801,
+  "Floor": 4,
+  "RoomType": 1,
+  "InteriorCurrencyQuantity": 320,
+  "GuaranteedMapId": 1011041,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 2080105,
+  "Stage": 1,
+  "GroupId": 20801,
+  "Floor": 5,
+  "RoomType": 6,
+  "GuaranteedMapId": 1019201,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 2080106,
+  "Stage": 1,
+  "GroupId": 20801,
+  "Floor": 6,
+  "RoomType": 2,
+  "InteriorCurrencyQuantity": 660,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 2080201,
+  "Stage": 2,
+  "GroupId": 20802,
+  "Floor": 1,
+  "InteriorCurrencyQuantity": 80,
+  "GuaranteedMapId": 2050112,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 2080202,
+  "Stage": 2,
+  "GroupId": 20802,
+  "Floor": 2,
+  "RoomType": 1,
+  "InteriorCurrencyQuantity": 320,
+  "GuaranteedMapId": 1011041,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 2080203,
+  "Stage": 2,
+  "GroupId": 20802,
+  "Floor": 3,
+  "RoomType": 7,
+  "GuaranteedMapId": 1019191,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 2080204,
+  "Stage": 2,
+  "GroupId": 20802,
+  "Floor": 4,
+  "InteriorCurrencyQuantity": 80,
+  "GuaranteedMapId": 2050112,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 2080205,
+  "Stage": 2,
+  "GroupId": 20802,
+  "Floor": 5,
+  "RoomType": 1,
+  "InteriorCurrencyQuantity": 320,
+  "GuaranteedMapId": 1011041,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 2080206,
+  "Stage": 2,
+  "GroupId": 20802,
+  "Floor": 6,
+  "RoomType": 6,
+  "GuaranteedMapId": 1019201,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 2080207,
+  "Stage": 2,
+  "GroupId": 20802,
+  "Floor": 7,
+  "RoomType": 2,
+  "InteriorCurrencyQuantity": 660,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 2080301,
+  "Stage": 3,
+  "GroupId": 20803,
+  "Floor": 1,
+  "InteriorCurrencyQuantity": 80,
+  "GuaranteedMapId": 2050112,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 2080302,
+  "Stage": 3,
+  "GroupId": 20803,
+  "Floor": 2,
+  "RoomType": 1,
+  "InteriorCurrencyQuantity": 320,
+  "GuaranteedMapId": 1011041,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 2080303,
+  "Stage": 3,
+  "GroupId": 20803,
+  "Floor": 3,
+  "RoomType": 7,
+  "GuaranteedMapId": 1019191,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 2080304,
+  "Stage": 3,
+  "GroupId": 20803,
+  "Floor": 4,
+  "InteriorCurrencyQuantity": 80,
+  "GuaranteedMapId": 2050112,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 2080305,
+  "Stage": 3,
+  "GroupId": 20803,
+  "Floor": 5,
+  "RoomType": 1,
+  "InteriorCurrencyQuantity": 320,
+  "GuaranteedMapId": 1011041,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 2080306,
+  "Stage": 3,
+  "GroupId": 20803,
+  "Floor": 6,
+  "RoomType": 6,
+  "GuaranteedMapId": 1019201,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 2080307,
+  "Stage": 3,
+  "GroupId": 20803,
+  "Floor": 7,
+  "RoomType": 3,
+  "InteriorCurrencyQuantity": 660
+ },
+ {
+  "Id": 2090101,
+  "Stage": 1,
+  "GroupId": 20901,
+  "Floor": 1,
+  "InteriorCurrencyQuantity": 80,
+  "GuaranteedMapId": 2050112,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 2090102,
+  "Stage": 1,
+  "GroupId": 20901,
+  "Floor": 2,
+  "RoomType": 7,
+  "GuaranteedMapId": 1019191,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 2090103,
+  "Stage": 1,
+  "GroupId": 20901,
+  "Floor": 3,
+  "InteriorCurrencyQuantity": 80,
+  "GuaranteedMapId": 2050112,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 2090104,
+  "Stage": 1,
+  "GroupId": 20901,
+  "Floor": 4,
+  "RoomType": 1,
+  "InteriorCurrencyQuantity": 320,
+  "GuaranteedMapId": 1011041,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 2090105,
+  "Stage": 1,
+  "GroupId": 20901,
+  "Floor": 5,
+  "RoomType": 6,
+  "GuaranteedMapId": 1019201,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 2090106,
+  "Stage": 1,
+  "GroupId": 20901,
+  "Floor": 6,
+  "RoomType": 2,
+  "InteriorCurrencyQuantity": 700,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 2090201,
+  "Stage": 2,
+  "GroupId": 20902,
+  "Floor": 1,
+  "InteriorCurrencyQuantity": 80,
+  "GuaranteedMapId": 2050112,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 2090202,
+  "Stage": 2,
+  "GroupId": 20902,
+  "Floor": 2,
+  "RoomType": 1,
+  "InteriorCurrencyQuantity": 320,
+  "GuaranteedMapId": 1011041,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 2090203,
+  "Stage": 2,
+  "GroupId": 20902,
+  "Floor": 3,
+  "RoomType": 7,
+  "GuaranteedMapId": 1019191,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 2090204,
+  "Stage": 2,
+  "GroupId": 20902,
+  "Floor": 4,
+  "InteriorCurrencyQuantity": 80,
+  "GuaranteedMapId": 2050112,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 2090205,
+  "Stage": 2,
+  "GroupId": 20902,
+  "Floor": 5,
+  "RoomType": 1,
+  "InteriorCurrencyQuantity": 320,
+  "GuaranteedMapId": 1011041,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 2090206,
+  "Stage": 2,
+  "GroupId": 20902,
+  "Floor": 6,
+  "RoomType": 6,
+  "GuaranteedMapId": 1019201,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 2090207,
+  "Stage": 2,
+  "GroupId": 20902,
+  "Floor": 7,
+  "RoomType": 2,
+  "InteriorCurrencyQuantity": 700,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 2090301,
+  "Stage": 3,
+  "GroupId": 20903,
+  "Floor": 1,
+  "InteriorCurrencyQuantity": 80,
+  "GuaranteedMapId": 2050112,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 2090302,
+  "Stage": 3,
+  "GroupId": 20903,
+  "Floor": 2,
+  "RoomType": 1,
+  "InteriorCurrencyQuantity": 320,
+  "GuaranteedMapId": 1011041,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 2090303,
+  "Stage": 3,
+  "GroupId": 20903,
+  "Floor": 3,
+  "RoomType": 7,
+  "GuaranteedMapId": 1019191,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 2090304,
+  "Stage": 3,
+  "GroupId": 20903,
+  "Floor": 4,
+  "InteriorCurrencyQuantity": 80,
+  "GuaranteedMapId": 2050112,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 2090305,
+  "Stage": 3,
+  "GroupId": 20903,
+  "Floor": 5,
+  "RoomType": 1,
+  "InteriorCurrencyQuantity": 320,
+  "GuaranteedMapId": 1011041,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 2090306,
+  "Stage": 3,
+  "GroupId": 20903,
+  "Floor": 6,
+  "RoomType": 6,
+  "GuaranteedMapId": 1019201,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 2090307,
+  "Stage": 3,
+  "GroupId": 20903,
+  "Floor": 7,
+  "RoomType": 3,
+  "InteriorCurrencyQuantity": 700
+ },
+ {
+  "Id": 3010101,
+  "Stage": 1,
+  "GroupId": 30101,
+  "Floor": 1,
+  "GuaranteedMapId": 1010011,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 3010102,
+  "Stage": 1,
+  "GroupId": 30101,
+  "Floor": 2,
+  "GuaranteedMapId": 1010011,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 3010103,
+  "Stage": 1,
+  "GroupId": 30101,
+  "Floor": 3,
+  "RoomType": 7,
+  "GuaranteedMapId": 1022627,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 3010104,
+  "Stage": 1,
+  "GroupId": 30101,
+  "Floor": 4,
+  "GuaranteedMapId": 1010011,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 3010105,
+  "Stage": 1,
+  "GroupId": 30101,
+  "Floor": 5,
+  "RoomType": 1,
+  "GuaranteedMapId": 1011041,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 3010106,
+  "Stage": 1,
+  "GroupId": 30101,
+  "Floor": 6,
+  "RoomType": 6,
+  "GuaranteedMapId": 1019201,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 3010107,
+  "Stage": 1,
+  "GroupId": 30101,
+  "Floor": 7,
+  "RoomType": 3,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 3020101,
+  "Stage": 1,
+  "GroupId": 30201,
+  "Floor": 1,
+  "InteriorCurrencyQuantity": 30,
+  "GuaranteedMapId": 1020112,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 3020102,
+  "Stage": 1,
+  "GroupId": 30201,
+  "Floor": 2,
+  "RoomType": 7,
+  "GuaranteedMapId": 1022627,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 3020103,
+  "Stage": 1,
+  "GroupId": 30201,
+  "Floor": 3,
+  "InteriorCurrencyQuantity": 30,
+  "GuaranteedMapId": 1020112,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 3020104,
+  "Stage": 1,
+  "GroupId": 30201,
+  "Floor": 4,
+  "RoomType": 1,
+  "InteriorCurrencyQuantity": 50,
+  "GuaranteedMapId": 1020773,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 3020105,
+  "Stage": 1,
+  "GroupId": 30201,
+  "Floor": 5,
+  "RoomType": 6,
+  "GuaranteedMapId": 1022538,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 3020106,
+  "Stage": 1,
+  "GroupId": 30201,
+  "Floor": 6,
+  "RoomType": 2,
+  "InteriorCurrencyQuantity": 150,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 3020201,
+  "Stage": 2,
+  "GroupId": 30202,
+  "Floor": 1,
+  "InteriorCurrencyQuantity": 30,
+  "GuaranteedMapId": 1020112,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 3020202,
+  "Stage": 2,
+  "GroupId": 30202,
+  "Floor": 2,
+  "RoomType": 7,
+  "GuaranteedMapId": 1019191,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 3020203,
+  "Stage": 2,
+  "GroupId": 30202,
+  "Floor": 3,
+  "InteriorCurrencyQuantity": 30,
+  "GuaranteedMapId": 1020112,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 3020204,
+  "Stage": 2,
+  "GroupId": 30202,
+  "Floor": 4,
+  "RoomType": 1,
+  "InteriorCurrencyQuantity": 50,
+  "GuaranteedMapId": 1020112,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 3020205,
+  "Stage": 2,
+  "GroupId": 30202,
+  "Floor": 5,
+  "RoomType": 6,
+  "GuaranteedMapId": 1019201,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 3020206,
+  "Stage": 2,
+  "GroupId": 30202,
+  "Floor": 6,
+  "RoomType": 3,
+  "InteriorCurrencyQuantity": 150,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 3030101,
+  "Stage": 1,
+  "GroupId": 30301,
+  "Floor": 1,
+  "InteriorCurrencyQuantity": 30,
+  "GuaranteedMapId": 1030112,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 3030102,
+  "Stage": 1,
+  "GroupId": 30301,
+  "Floor": 2,
+  "RoomType": 7,
+  "GuaranteedMapId": 1019191,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 3030103,
+  "Stage": 1,
+  "GroupId": 30301,
+  "Floor": 3,
+  "InteriorCurrencyQuantity": 30,
+  "GuaranteedMapId": 1030112,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 3030104,
+  "Stage": 1,
+  "GroupId": 30301,
+  "Floor": 4,
+  "RoomType": 1,
+  "InteriorCurrencyQuantity": 100,
+  "GuaranteedMapId": 1011041,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 3030105,
+  "Stage": 1,
+  "GroupId": 30301,
+  "Floor": 5,
+  "RoomType": 6,
+  "GuaranteedMapId": 1019201,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 3030106,
+  "Stage": 1,
+  "GroupId": 30301,
+  "Floor": 6,
+  "RoomType": 2,
+  "InteriorCurrencyQuantity": 220,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 3030201,
+  "Stage": 2,
+  "GroupId": 30302,
+  "Floor": 1,
+  "InteriorCurrencyQuantity": 30,
+  "GuaranteedMapId": 1030112,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 3030202,
+  "Stage": 2,
+  "GroupId": 30302,
+  "Floor": 2,
+  "RoomType": 7,
+  "GuaranteedMapId": 1019191,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 3030203,
+  "Stage": 2,
+  "GroupId": 30302,
+  "Floor": 3,
+  "InteriorCurrencyQuantity": 30,
+  "GuaranteedMapId": 1030112,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 3030204,
+  "Stage": 2,
+  "GroupId": 30302,
+  "Floor": 4,
+  "RoomType": 1,
+  "InteriorCurrencyQuantity": 100,
+  "GuaranteedMapId": 1011041,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 3030205,
+  "Stage": 2,
+  "GroupId": 30302,
+  "Floor": 5,
+  "RoomType": 6,
+  "GuaranteedMapId": 1019201,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 3030206,
+  "Stage": 2,
+  "GroupId": 30302,
+  "Floor": 6,
+  "RoomType": 2,
+  "InteriorCurrencyQuantity": 220,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 3030301,
+  "Stage": 3,
+  "GroupId": 30303,
+  "Floor": 1,
+  "InteriorCurrencyQuantity": 30,
+  "GuaranteedMapId": 1030112,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 3030302,
+  "Stage": 3,
+  "GroupId": 30303,
+  "Floor": 2,
+  "RoomType": 7,
+  "GuaranteedMapId": 1019191,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 3030303,
+  "Stage": 3,
+  "GroupId": 30303,
+  "Floor": 3,
+  "InteriorCurrencyQuantity": 30,
+  "GuaranteedMapId": 1030112,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 3030304,
+  "Stage": 3,
+  "GroupId": 30303,
+  "Floor": 4,
+  "RoomType": 1,
+  "InteriorCurrencyQuantity": 100,
+  "GuaranteedMapId": 1011041,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 3030305,
+  "Stage": 3,
+  "GroupId": 30303,
+  "Floor": 5,
+  "RoomType": 6,
+  "GuaranteedMapId": 1019201,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 3030306,
+  "Stage": 3,
+  "GroupId": 30303,
+  "Floor": 6,
+  "RoomType": 3,
+  "InteriorCurrencyQuantity": 220,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 3040101,
+  "Stage": 1,
+  "GroupId": 30401,
+  "Floor": 1,
+  "InteriorCurrencyQuantity": 30,
+  "GuaranteedMapId": 1040112,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 3040102,
+  "Stage": 1,
+  "GroupId": 30401,
+  "Floor": 2,
+  "RoomType": 7,
+  "GuaranteedMapId": 1019191,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 3040103,
+  "Stage": 1,
+  "GroupId": 30401,
+  "Floor": 3,
+  "InteriorCurrencyQuantity": 30,
+  "GuaranteedMapId": 1040112,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 3040104,
+  "Stage": 1,
+  "GroupId": 30401,
+  "Floor": 4,
+  "RoomType": 1,
+  "InteriorCurrencyQuantity": 100,
+  "GuaranteedMapId": 1011041,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 3040105,
+  "Stage": 1,
+  "GroupId": 30401,
+  "Floor": 5,
+  "RoomType": 6,
+  "GuaranteedMapId": 1019201,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 3040106,
+  "Stage": 1,
+  "GroupId": 30401,
+  "Floor": 6,
+  "RoomType": 2,
+  "InteriorCurrencyQuantity": 230,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 3040201,
+  "Stage": 2,
+  "GroupId": 30402,
+  "Floor": 1,
+  "InteriorCurrencyQuantity": 30,
+  "GuaranteedMapId": 1040112,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 3040202,
+  "Stage": 2,
+  "GroupId": 30402,
+  "Floor": 2,
+  "RoomType": 1,
+  "InteriorCurrencyQuantity": 100,
+  "GuaranteedMapId": 1011041,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 3040203,
+  "Stage": 2,
+  "GroupId": 30402,
+  "Floor": 3,
+  "RoomType": 7,
+  "GuaranteedMapId": 1019191,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 3040204,
+  "Stage": 2,
+  "GroupId": 30402,
+  "Floor": 4,
+  "InteriorCurrencyQuantity": 30,
+  "GuaranteedMapId": 1040112,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 3040205,
+  "Stage": 2,
+  "GroupId": 30402,
+  "Floor": 5,
+  "RoomType": 1,
+  "InteriorCurrencyQuantity": 100,
+  "GuaranteedMapId": 1011041,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 3040206,
+  "Stage": 2,
+  "GroupId": 30402,
+  "Floor": 6,
+  "RoomType": 6,
+  "GuaranteedMapId": 1019201,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 3040207,
+  "Stage": 2,
+  "GroupId": 30402,
+  "Floor": 7,
+  "RoomType": 2,
+  "InteriorCurrencyQuantity": 230,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 3040301,
+  "Stage": 3,
+  "GroupId": 30403,
+  "Floor": 1,
+  "InteriorCurrencyQuantity": 30,
+  "GuaranteedMapId": 1040112,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 3040302,
+  "Stage": 3,
+  "GroupId": 30403,
+  "Floor": 2,
+  "RoomType": 7,
+  "GuaranteedMapId": 1019191,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 3040303,
+  "Stage": 3,
+  "GroupId": 30403,
+  "Floor": 3,
+  "InteriorCurrencyQuantity": 30,
+  "GuaranteedMapId": 1040112,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 3040304,
+  "Stage": 3,
+  "GroupId": 30403,
+  "Floor": 4,
+  "RoomType": 1,
+  "InteriorCurrencyQuantity": 100,
+  "GuaranteedMapId": 1011041,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 3040305,
+  "Stage": 3,
+  "GroupId": 30403,
+  "Floor": 5,
+  "RoomType": 6,
+  "GuaranteedMapId": 1019201,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 3040306,
+  "Stage": 3,
+  "GroupId": 30403,
+  "Floor": 6,
+  "RoomType": 3,
+  "InteriorCurrencyQuantity": 230
+ },
+ {
+  "Id": 3050101,
+  "Stage": 1,
+  "GroupId": 30501,
+  "Floor": 1,
+  "InteriorCurrencyQuantity": 50,
+  "GuaranteedMapId": 1050112,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 3050102,
+  "Stage": 1,
+  "GroupId": 30501,
+  "Floor": 2,
+  "RoomType": 7,
+  "GuaranteedMapId": 1019191,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 3050103,
+  "Stage": 1,
+  "GroupId": 30501,
+  "Floor": 3,
+  "InteriorCurrencyQuantity": 50,
+  "GuaranteedMapId": 1050112,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 3050104,
+  "Stage": 1,
+  "GroupId": 30501,
+  "Floor": 4,
+  "RoomType": 1,
+  "InteriorCurrencyQuantity": 150,
+  "GuaranteedMapId": 1011041,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 3050105,
+  "Stage": 1,
+  "GroupId": 30501,
+  "Floor": 5,
+  "RoomType": 6,
+  "GuaranteedMapId": 1019201,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 3050106,
+  "Stage": 1,
+  "GroupId": 30501,
+  "Floor": 6,
+  "RoomType": 2,
+  "InteriorCurrencyQuantity": 280,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 3050201,
+  "Stage": 2,
+  "GroupId": 30502,
+  "Floor": 1,
+  "InteriorCurrencyQuantity": 50,
+  "GuaranteedMapId": 1050112,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 3050202,
+  "Stage": 2,
+  "GroupId": 30502,
+  "Floor": 2,
+  "RoomType": 1,
+  "InteriorCurrencyQuantity": 150,
+  "GuaranteedMapId": 1011041,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 3050203,
+  "Stage": 2,
+  "GroupId": 30502,
+  "Floor": 3,
+  "RoomType": 7,
+  "GuaranteedMapId": 1019191,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 3050204,
+  "Stage": 2,
+  "GroupId": 30502,
+  "Floor": 4,
+  "InteriorCurrencyQuantity": 50,
+  "GuaranteedMapId": 1050112,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 3050205,
+  "Stage": 2,
+  "GroupId": 30502,
+  "Floor": 5,
+  "RoomType": 1,
+  "InteriorCurrencyQuantity": 150,
+  "GuaranteedMapId": 1011041,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 3050206,
+  "Stage": 2,
+  "GroupId": 30502,
+  "Floor": 6,
+  "RoomType": 6,
+  "GuaranteedMapId": 1019201,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 3050207,
+  "Stage": 2,
+  "GroupId": 30502,
+  "Floor": 7,
+  "RoomType": 2,
+  "InteriorCurrencyQuantity": 280,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 3050301,
+  "Stage": 3,
+  "GroupId": 30503,
+  "Floor": 1,
+  "InteriorCurrencyQuantity": 50,
+  "GuaranteedMapId": 1050112,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 3050302,
+  "Stage": 3,
+  "GroupId": 30503,
+  "Floor": 2,
+  "RoomType": 7,
+  "GuaranteedMapId": 1019191,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 3050303,
+  "Stage": 3,
+  "GroupId": 30503,
+  "Floor": 3,
+  "InteriorCurrencyQuantity": 50,
+  "GuaranteedMapId": 1050112,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 3050304,
+  "Stage": 3,
+  "GroupId": 30503,
+  "Floor": 4,
+  "RoomType": 1,
+  "InteriorCurrencyQuantity": 150,
+  "GuaranteedMapId": 1011041,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 3050305,
+  "Stage": 3,
+  "GroupId": 30503,
+  "Floor": 5,
+  "RoomType": 6,
+  "GuaranteedMapId": 1019201,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 3050306,
+  "Stage": 3,
+  "GroupId": 30503,
+  "Floor": 6,
+  "RoomType": 3,
+  "InteriorCurrencyQuantity": 280
+ },
+ {
+  "Id": 3060101,
+  "Stage": 1,
+  "GroupId": 30601,
+  "Floor": 1,
+  "InteriorCurrencyQuantity": 80,
+  "GuaranteedMapId": 1040112,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 3060102,
+  "Stage": 1,
+  "GroupId": 30601,
+  "Floor": 2,
+  "RoomType": 7,
+  "GuaranteedMapId": 1019191,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 3060103,
+  "Stage": 1,
+  "GroupId": 30601,
+  "Floor": 3,
+  "InteriorCurrencyQuantity": 80,
+  "GuaranteedMapId": 1040112,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 3060104,
+  "Stage": 1,
+  "GroupId": 30601,
+  "Floor": 4,
+  "RoomType": 1,
+  "InteriorCurrencyQuantity": 240,
+  "GuaranteedMapId": 1011041,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 3060105,
+  "Stage": 1,
+  "GroupId": 30601,
+  "Floor": 5,
+  "RoomType": 6,
+  "GuaranteedMapId": 1019201,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 3060106,
+  "Stage": 1,
+  "GroupId": 30601,
+  "Floor": 6,
+  "RoomType": 2,
+  "InteriorCurrencyQuantity": 480,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 3060201,
+  "Stage": 2,
+  "GroupId": 30602,
+  "Floor": 1,
+  "InteriorCurrencyQuantity": 80,
+  "GuaranteedMapId": 1040112,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 3060202,
+  "Stage": 2,
+  "GroupId": 30602,
+  "Floor": 2,
+  "RoomType": 1,
+  "InteriorCurrencyQuantity": 240,
+  "GuaranteedMapId": 1011041,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 3060203,
+  "Stage": 2,
+  "GroupId": 30602,
+  "Floor": 3,
+  "RoomType": 7,
+  "GuaranteedMapId": 1019191,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 3060204,
+  "Stage": 2,
+  "GroupId": 30602,
+  "Floor": 4,
+  "InteriorCurrencyQuantity": 80,
+  "GuaranteedMapId": 1040112,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 3060205,
+  "Stage": 2,
+  "GroupId": 30602,
+  "Floor": 5,
+  "RoomType": 1,
+  "InteriorCurrencyQuantity": 240,
+  "GuaranteedMapId": 1011041,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 3060206,
+  "Stage": 2,
+  "GroupId": 30602,
+  "Floor": 6,
+  "RoomType": 6,
+  "GuaranteedMapId": 1019201,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 3060207,
+  "Stage": 2,
+  "GroupId": 30602,
+  "Floor": 7,
+  "RoomType": 2,
+  "InteriorCurrencyQuantity": 480,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 3060301,
+  "Stage": 3,
+  "GroupId": 30603,
+  "Floor": 1,
+  "InteriorCurrencyQuantity": 80,
+  "GuaranteedMapId": 1040112,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 3060302,
+  "Stage": 3,
+  "GroupId": 30603,
+  "Floor": 2,
+  "RoomType": 1,
+  "InteriorCurrencyQuantity": 240,
+  "GuaranteedMapId": 1011041,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 3060303,
+  "Stage": 3,
+  "GroupId": 30603,
+  "Floor": 3,
+  "RoomType": 7,
+  "GuaranteedMapId": 1019191,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 3060304,
+  "Stage": 3,
+  "GroupId": 30603,
+  "Floor": 4,
+  "InteriorCurrencyQuantity": 80,
+  "GuaranteedMapId": 1040112,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 3060305,
+  "Stage": 3,
+  "GroupId": 30603,
+  "Floor": 5,
+  "RoomType": 1,
+  "InteriorCurrencyQuantity": 240,
+  "GuaranteedMapId": 1011041,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 3060306,
+  "Stage": 3,
+  "GroupId": 30603,
+  "Floor": 6,
+  "RoomType": 6,
+  "GuaranteedMapId": 1019201,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 3060307,
+  "Stage": 3,
+  "GroupId": 30603,
+  "Floor": 7,
+  "RoomType": 3,
+  "InteriorCurrencyQuantity": 480
+ },
+ {
+  "Id": 3070101,
+  "Stage": 1,
+  "GroupId": 30701,
+  "Floor": 1,
+  "InteriorCurrencyQuantity": 80,
+  "GuaranteedMapId": 1050112,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 3070102,
+  "Stage": 1,
+  "GroupId": 30701,
+  "Floor": 2,
+  "RoomType": 7,
+  "GuaranteedMapId": 1019191,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 3070103,
+  "Stage": 1,
+  "GroupId": 30701,
+  "Floor": 3,
+  "InteriorCurrencyQuantity": 80,
+  "GuaranteedMapId": 1050112,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 3070104,
+  "Stage": 1,
+  "GroupId": 30701,
+  "Floor": 4,
+  "RoomType": 1,
+  "InteriorCurrencyQuantity": 320,
+  "GuaranteedMapId": 1011041,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 3070105,
+  "Stage": 1,
+  "GroupId": 30701,
+  "Floor": 5,
+  "RoomType": 6,
+  "GuaranteedMapId": 1019201,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 3070106,
+  "Stage": 1,
+  "GroupId": 30701,
+  "Floor": 6,
+  "RoomType": 2,
+  "InteriorCurrencyQuantity": 640,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 3070201,
+  "Stage": 2,
+  "GroupId": 30702,
+  "Floor": 1,
+  "InteriorCurrencyQuantity": 80,
+  "GuaranteedMapId": 1050112,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 3070202,
+  "Stage": 2,
+  "GroupId": 30702,
+  "Floor": 2,
+  "RoomType": 1,
+  "InteriorCurrencyQuantity": 320,
+  "GuaranteedMapId": 1011041,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 3070203,
+  "Stage": 2,
+  "GroupId": 30702,
+  "Floor": 3,
+  "RoomType": 7,
+  "GuaranteedMapId": 1019191,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 3070204,
+  "Stage": 2,
+  "GroupId": 30702,
+  "Floor": 4,
+  "InteriorCurrencyQuantity": 80,
+  "GuaranteedMapId": 1050112,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 3070205,
+  "Stage": 2,
+  "GroupId": 30702,
+  "Floor": 5,
+  "RoomType": 1,
+  "InteriorCurrencyQuantity": 320,
+  "GuaranteedMapId": 1011041,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 3070206,
+  "Stage": 2,
+  "GroupId": 30702,
+  "Floor": 6,
+  "RoomType": 6,
+  "GuaranteedMapId": 1019201,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 3070207,
+  "Stage": 2,
+  "GroupId": 30702,
+  "Floor": 7,
+  "RoomType": 2,
+  "InteriorCurrencyQuantity": 640,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 3070301,
+  "Stage": 3,
+  "GroupId": 30703,
+  "Floor": 1,
+  "InteriorCurrencyQuantity": 80,
+  "GuaranteedMapId": 1050112,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 3070302,
+  "Stage": 3,
+  "GroupId": 30703,
+  "Floor": 2,
+  "RoomType": 1,
+  "InteriorCurrencyQuantity": 320,
+  "GuaranteedMapId": 1011041,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 3070303,
+  "Stage": 3,
+  "GroupId": 30703,
+  "Floor": 3,
+  "RoomType": 7,
+  "GuaranteedMapId": 1019191,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 3070304,
+  "Stage": 3,
+  "GroupId": 30703,
+  "Floor": 4,
+  "InteriorCurrencyQuantity": 80,
+  "GuaranteedMapId": 1050112,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 3070305,
+  "Stage": 3,
+  "GroupId": 30703,
+  "Floor": 5,
+  "RoomType": 1,
+  "InteriorCurrencyQuantity": 320,
+  "GuaranteedMapId": 1011041,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 3070306,
+  "Stage": 3,
+  "GroupId": 30703,
+  "Floor": 6,
+  "RoomType": 6,
+  "GuaranteedMapId": 1019201,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 3070307,
+  "Stage": 3,
+  "GroupId": 30703,
+  "Floor": 7,
+  "RoomType": 3,
+  "InteriorCurrencyQuantity": 640
+ },
+ {
+  "Id": 3080101,
+  "Stage": 1,
+  "GroupId": 30801,
+  "Floor": 1,
+  "InteriorCurrencyQuantity": 80,
+  "GuaranteedMapId": 1050112,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 3080102,
+  "Stage": 1,
+  "GroupId": 30801,
+  "Floor": 2,
+  "RoomType": 7,
+  "GuaranteedMapId": 1019191,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 3080103,
+  "Stage": 1,
+  "GroupId": 30801,
+  "Floor": 3,
+  "InteriorCurrencyQuantity": 80,
+  "GuaranteedMapId": 1050112,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 3080104,
+  "Stage": 1,
+  "GroupId": 30801,
+  "Floor": 4,
+  "RoomType": 1,
+  "InteriorCurrencyQuantity": 320,
+  "GuaranteedMapId": 1011041,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 3080105,
+  "Stage": 1,
+  "GroupId": 30801,
+  "Floor": 5,
+  "RoomType": 6,
+  "GuaranteedMapId": 1019201,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 3080106,
+  "Stage": 1,
+  "GroupId": 30801,
+  "Floor": 6,
+  "RoomType": 2,
+  "InteriorCurrencyQuantity": 660,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 3080201,
+  "Stage": 2,
+  "GroupId": 30802,
+  "Floor": 1,
+  "InteriorCurrencyQuantity": 80,
+  "GuaranteedMapId": 1050112,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 3080202,
+  "Stage": 2,
+  "GroupId": 30802,
+  "Floor": 2,
+  "RoomType": 1,
+  "InteriorCurrencyQuantity": 320,
+  "GuaranteedMapId": 1011041,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 3080203,
+  "Stage": 2,
+  "GroupId": 30802,
+  "Floor": 3,
+  "RoomType": 7,
+  "GuaranteedMapId": 1019191,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 3080204,
+  "Stage": 2,
+  "GroupId": 30802,
+  "Floor": 4,
+  "InteriorCurrencyQuantity": 80,
+  "GuaranteedMapId": 1050112,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 3080205,
+  "Stage": 2,
+  "GroupId": 30802,
+  "Floor": 5,
+  "RoomType": 1,
+  "InteriorCurrencyQuantity": 320,
+  "GuaranteedMapId": 1011041,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 3080206,
+  "Stage": 2,
+  "GroupId": 30802,
+  "Floor": 6,
+  "RoomType": 6,
+  "GuaranteedMapId": 1019201,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 3080207,
+  "Stage": 2,
+  "GroupId": 30802,
+  "Floor": 7,
+  "RoomType": 2,
+  "InteriorCurrencyQuantity": 660,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 3080301,
+  "Stage": 3,
+  "GroupId": 30803,
+  "Floor": 1,
+  "InteriorCurrencyQuantity": 80,
+  "GuaranteedMapId": 1050112,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 3080302,
+  "Stage": 3,
+  "GroupId": 30803,
+  "Floor": 2,
+  "RoomType": 1,
+  "InteriorCurrencyQuantity": 320,
+  "GuaranteedMapId": 1011041,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 3080303,
+  "Stage": 3,
+  "GroupId": 30803,
+  "Floor": 3,
+  "RoomType": 7,
+  "GuaranteedMapId": 1019191,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 3080304,
+  "Stage": 3,
+  "GroupId": 30803,
+  "Floor": 4,
+  "InteriorCurrencyQuantity": 80,
+  "GuaranteedMapId": 1050112,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 3080305,
+  "Stage": 3,
+  "GroupId": 30803,
+  "Floor": 5,
+  "RoomType": 1,
+  "InteriorCurrencyQuantity": 320,
+  "GuaranteedMapId": 1011041,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 3080306,
+  "Stage": 3,
+  "GroupId": 30803,
+  "Floor": 6,
+  "RoomType": 6,
+  "GuaranteedMapId": 1019201,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 3080307,
+  "Stage": 3,
+  "GroupId": 30803,
+  "Floor": 7,
+  "RoomType": 3,
+  "InteriorCurrencyQuantity": 660
+ },
+ {
+  "Id": 3090101,
+  "Stage": 1,
+  "GroupId": 30901,
+  "Floor": 1,
+  "InteriorCurrencyQuantity": 80,
+  "GuaranteedMapId": 1050112,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 3090102,
+  "Stage": 1,
+  "GroupId": 30901,
+  "Floor": 2,
+  "RoomType": 7,
+  "GuaranteedMapId": 1019191,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 3090103,
+  "Stage": 1,
+  "GroupId": 30901,
+  "Floor": 3,
+  "InteriorCurrencyQuantity": 80,
+  "GuaranteedMapId": 1050112,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 3090104,
+  "Stage": 1,
+  "GroupId": 30901,
+  "Floor": 4,
+  "RoomType": 1,
+  "InteriorCurrencyQuantity": 320,
+  "GuaranteedMapId": 1011041,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 3090105,
+  "Stage": 1,
+  "GroupId": 30901,
+  "Floor": 5,
+  "RoomType": 6,
+  "GuaranteedMapId": 1019201,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 3090106,
+  "Stage": 1,
+  "GroupId": 30901,
+  "Floor": 6,
+  "RoomType": 2,
+  "InteriorCurrencyQuantity": 700,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 3090201,
+  "Stage": 2,
+  "GroupId": 30902,
+  "Floor": 1,
+  "InteriorCurrencyQuantity": 80,
+  "GuaranteedMapId": 1050112,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 3090202,
+  "Stage": 2,
+  "GroupId": 30902,
+  "Floor": 2,
+  "RoomType": 1,
+  "InteriorCurrencyQuantity": 320,
+  "GuaranteedMapId": 1011041,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 3090203,
+  "Stage": 2,
+  "GroupId": 30902,
+  "Floor": 3,
+  "RoomType": 7,
+  "GuaranteedMapId": 1019191,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 3090204,
+  "Stage": 2,
+  "GroupId": 30902,
+  "Floor": 4,
+  "InteriorCurrencyQuantity": 80,
+  "GuaranteedMapId": 1050112,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 3090205,
+  "Stage": 2,
+  "GroupId": 30902,
+  "Floor": 5,
+  "RoomType": 1,
+  "InteriorCurrencyQuantity": 320,
+  "GuaranteedMapId": 1011041,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 3090206,
+  "Stage": 2,
+  "GroupId": 30902,
+  "Floor": 6,
+  "RoomType": 6,
+  "GuaranteedMapId": 1019201,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 3090207,
+  "Stage": 2,
+  "GroupId": 30902,
+  "Floor": 7,
+  "RoomType": 2,
+  "InteriorCurrencyQuantity": 700,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 3090301,
+  "Stage": 3,
+  "GroupId": 30903,
+  "Floor": 1,
+  "InteriorCurrencyQuantity": 80,
+  "GuaranteedMapId": 1050112,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 3090302,
+  "Stage": 3,
+  "GroupId": 30903,
+  "Floor": 2,
+  "RoomType": 1,
+  "InteriorCurrencyQuantity": 320,
+  "GuaranteedMapId": 1011041,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 3090303,
+  "Stage": 3,
+  "GroupId": 30903,
+  "Floor": 3,
+  "RoomType": 7,
+  "GuaranteedMapId": 1019191,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 3090304,
+  "Stage": 3,
+  "GroupId": 30903,
+  "Floor": 4,
+  "InteriorCurrencyQuantity": 80,
+  "GuaranteedMapId": 1050112,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 3090305,
+  "Stage": 3,
+  "GroupId": 30903,
+  "Floor": 5,
+  "RoomType": 1,
+  "InteriorCurrencyQuantity": 320,
+  "GuaranteedMapId": 1011041,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 3090306,
+  "Stage": 3,
+  "GroupId": 30903,
+  "Floor": 6,
+  "RoomType": 6,
+  "GuaranteedMapId": 1019201,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 3090307,
+  "Stage": 3,
+  "GroupId": 30903,
+  "Floor": 7,
+  "RoomType": 3,
+  "InteriorCurrencyQuantity": 700
+ },
+ {
+  "Id": 4010101,
+  "Stage": 1,
+  "GroupId": 40101,
+  "Floor": 1,
+  "InteriorCurrencyQuantity": 30,
+  "GuaranteedMapId": 1011011,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 4010102,
+  "Stage": 1,
+  "GroupId": 40101,
+  "Floor": 2,
+  "RoomType": 7,
+  "GuaranteedMapId": 1019191,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 4010103,
+  "Stage": 1,
+  "GroupId": 40101,
+  "Floor": 3,
+  "InteriorCurrencyQuantity": 30,
+  "GuaranteedMapId": 1011011,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 4010104,
+  "Stage": 1,
+  "GroupId": 40101,
+  "Floor": 4,
+  "RoomType": 6,
+  "GuaranteedMapId": 1019201,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 4010105,
+  "Stage": 1,
+  "GroupId": 40101,
+  "Floor": 5,
+  "RoomType": 3,
+  "InteriorCurrencyQuantity": 140,
+  "GuaranteedMonsterPlanId": 10104
+ },
+ {
+  "Id": 9990101,
+  "Stage": 1,
+  "GroupId": 99901,
+  "Floor": 1
+ },
+ {
+  "Id": 9990102,
+  "Stage": 1,
+  "GroupId": 99901,
+  "Floor": 2
+ },
+ {
+  "Id": 9990103,
+  "Stage": 1,
+  "GroupId": 99901,
+  "Floor": 3
+ },
+ {
+  "Id": 9990104,
+  "Stage": 1,
+  "GroupId": 99901,
+  "Floor": 4
+ },
+ {
+  "Id": 9990105,
+  "Stage": 1,
+  "GroupId": 99901,
+  "Floor": 5,
+  "RoomType": 7
+ }
+]

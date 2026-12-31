@@ -1,0 +1,3581 @@
+[
+ {
+  "Id": 101,
+  "OptionsRulesId": 101,
+  "Desc": "交易-潜能",
+  "EventType": 4,
+  "GuaranteedMapId": 201114,
+  "RelatedNPCs": [
+   9133,
+   9172,
+   9173,
+   9174
+  ],
+  "Name": null,
+  "Options": [
+   {
+    "Id": 10101,
+    "Desc": "EventOptions.10101.1",
+    "EventOptionTag": [
+     2,
+     5
+    ],
+    "DescText": "消耗100<sprite name=item_11_small>，获得1个随机普通潜能",
+    "Tags": [
+     {
+      "id": 2,
+      "name": "标准"
+     },
+     {
+      "id": 5,
+      "name": "普通潜能"
+     }
+    ],
+    "Results": [
+     {
+      "Id": 1010101,
+      "Effect1": {
+       "type": 5,
+       "name": "ExpendStarCoin",
+       "params": [
+        100
+       ]
+      },
+      "Effect2": {
+       "type": 3,
+       "name": "GetPotential",
+       "params": [
+        103,
+        0
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "Id": 10102,
+    "Desc": "EventOptions.10102.1",
+    "EventOptionTag": [
+     3,
+     5,
+     8,
+     7,
+     6
+    ],
+    "DescText": "消耗120<sprite name=item_11_small>，获得1个随机潜能",
+    "Tags": [
+     {
+      "id": 3,
+      "name": "激进"
+     },
+     {
+      "id": 5,
+      "name": "普通潜能"
+     },
+     {
+      "id": 8,
+      "name": "援护潜能"
+     },
+     {
+      "id": 7,
+      "name": "主控潜能"
+     },
+     {
+      "id": 6,
+      "name": "稀有潜能"
+     }
+    ],
+    "Results": [
+     {
+      "Id": 1010201,
+      "Effect1": {
+       "type": 5,
+       "name": "ExpendStarCoin",
+       "params": [
+        120
+       ]
+      },
+      "Effect2": {
+       "type": 3,
+       "name": "GetPotential",
+       "params": [
+        101,
+        0
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "Id": 10103,
+    "Desc": "EventOptions.10103.1",
+    "EventOptionTag": [
+     18
+    ],
+    "DescText": "获得30<sprite name=item_11_small>",
+    "Tags": [
+     {
+      "id": 18,
+      "name": "辉光币"
+     }
+    ],
+    "Results": [
+     {
+      "Id": 1010301,
+      "Effect1": {
+       "type": 1,
+       "name": "GetStarCoin",
+       "params": [
+        30
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "Id": 102,
+  "OptionsRulesId": 102,
+  "Desc": "交易-潜能",
+  "EventType": 4,
+  "GuaranteedMapId": 201114,
+  "RelatedNPCs": [
+   9133,
+   9172,
+   9173,
+   9174
+  ],
+  "Name": null,
+  "Options": [
+   {
+    "Id": 10201,
+    "Desc": "EventOptions.10201.1",
+    "EventOptionTag": [
+     2,
+     8
+    ],
+    "DescText": "消耗120<sprite name=item_11_small>，获得1个随机援护潜能",
+    "Tags": [
+     {
+      "id": 2,
+      "name": "标准"
+     },
+     {
+      "id": 8,
+      "name": "援护潜能"
+     }
+    ],
+    "Results": [
+     {
+      "Id": 1020101,
+      "Effect1": {
+       "type": 5,
+       "name": "ExpendStarCoin",
+       "params": [
+        120
+       ]
+      },
+      "Effect2": {
+       "type": 3,
+       "name": "GetPotential",
+       "params": [
+        101,
+        2
+       ]
+      }
+     },
+     {
+      "Id": 1020102,
+      "Effect1": {
+       "type": 5,
+       "name": "ExpendStarCoin",
+       "params": [
+        120
+       ]
+      },
+      "Effect2": {
+       "type": 3,
+       "name": "GetPotential",
+       "params": [
+        101,
+        3
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "Id": 10202,
+    "Desc": "EventOptions.10202.1",
+    "EventOptionTag": [
+     7
+    ],
+    "DescText": "消耗160<sprite name=item_11_small>，获得1个随机主控潜能",
+    "Tags": [
+     {
+      "id": 7,
+      "name": "主控潜能"
+     }
+    ],
+    "Results": [
+     {
+      "Id": 1020201,
+      "Effect1": {
+       "type": 5,
+       "name": "ExpendStarCoin",
+       "params": [
+        160
+       ]
+      },
+      "Effect2": {
+       "type": 3,
+       "name": "GetPotential",
+       "params": [
+        101,
+        1
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "Id": 10203,
+    "Desc": "EventOptions.10203.1",
+    "EventOptionTag": [
+     6
+    ],
+    "DescText": "消耗200<sprite name=item_11_small>，获得1个随机稀有潜能",
+    "Tags": [
+     {
+      "id": 6,
+      "name": "稀有潜能"
+     }
+    ],
+    "Results": [
+     {
+      "Id": 1020301,
+      "Effect1": {
+       "type": 5,
+       "name": "ExpendStarCoin",
+       "params": [
+        200
+       ]
+      },
+      "Effect2": {
+       "type": 3,
+       "name": "GetPotential",
+       "params": [
+        104,
+        0
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "Id": 10204,
+    "Desc": "EventOptions.10204.1",
+    "EventOptionTag": [
+     18
+    ],
+    "DescText": "获得30<sprite name=item_11_small>",
+    "Tags": [
+     {
+      "id": 18,
+      "name": "辉光币"
+     }
+    ],
+    "Results": [
+     {
+      "Id": 1020401,
+      "Effect1": {
+       "type": 1,
+       "name": "GetStarCoin",
+       "params": [
+        30
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "Id": 103,
+  "OptionsRulesId": 103,
+  "Desc": "获取辉光币",
+  "EventType": 4,
+  "GuaranteedMapId": 201114,
+  "RelatedNPCs": [
+   9133,
+   9172,
+   9173,
+   9174
+  ],
+  "EventResType": 2,
+  "Name": null,
+  "Options": [
+   {
+    "Id": 10301,
+    "Desc": "EventOptions.10301.1",
+    "EventOptionTag": [
+     3,
+     2,
+     18
+    ],
+    "DescText": "消耗5个随机音符，获得150<sprite name=item_11_small>",
+    "Tags": [
+     {
+      "id": 3,
+      "name": "激进"
+     },
+     {
+      "id": 2,
+      "name": "标准"
+     },
+     {
+      "id": 18,
+      "name": "辉光币"
+     }
+    ],
+    "Results": [
+     {
+      "Id": 1030101,
+      "Effect1": {
+       "type": 19,
+       "name": "LossRandomSubNodeSkill",
+       "params": [
+        5
+       ]
+      },
+      "Effect2": {
+       "type": 1,
+       "name": "GetStarCoin",
+       "params": [
+        150
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "Id": 10302,
+    "Desc": "EventOptions.10302.1",
+    "EventOptionTag": [
+     1,
+     18
+    ],
+    "DescText": "获得30<sprite name=item_11_small>",
+    "Tags": [
+     {
+      "id": 1,
+      "name": "保守"
+     },
+     {
+      "id": 18,
+      "name": "辉光币"
+     }
+    ],
+    "Results": [
+     {
+      "Id": 1030201,
+      "Effect1": {
+       "type": 1,
+       "name": "GetStarCoin",
+       "params": [
+        30
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "Id": 104,
+  "OptionsRulesId": 104,
+  "Desc": "获取潜能",
+  "EventType": 4,
+  "GuaranteedMapId": 201114,
+  "RelatedNPCs": [
+   9133,
+   9172,
+   9173,
+   9174
+  ],
+  "EventResType": 2,
+  "Name": null,
+  "Options": [
+   {
+    "Id": 10401,
+    "Desc": "EventOptions.10401.1",
+    "EventOptionTag": [
+     6
+    ],
+    "DescText": "消耗10个随机音符，获得1个随机稀有潜能",
+    "Tags": [
+     {
+      "id": 6,
+      "name": "稀有潜能"
+     }
+    ],
+    "Results": [
+     {
+      "Id": 1040101,
+      "Effect1": {
+       "type": 19,
+       "name": "LossRandomSubNodeSkill",
+       "params": [
+        10
+       ]
+      },
+      "Effect2": {
+       "type": 3,
+       "name": "GetPotential",
+       "params": [
+        104,
+        0
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "Id": 10402,
+    "Desc": "EventOptions.10402.1",
+    "EventOptionTag": [
+     3,
+     6
+    ],
+    "DescText": "消耗200<sprite name=item_11_small>，获得1个随机稀有潜能",
+    "Tags": [
+     {
+      "id": 3,
+      "name": "激进"
+     },
+     {
+      "id": 6,
+      "name": "稀有潜能"
+     }
+    ],
+    "Results": [
+     {
+      "Id": 1040201,
+      "Effect1": {
+       "type": 5,
+       "name": "ExpendStarCoin",
+       "params": [
+        200
+       ]
+      },
+      "Effect2": {
+       "type": 3,
+       "name": "GetPotential",
+       "params": [
+        104,
+        0
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "Id": 10403,
+    "Desc": "EventOptions.10403.1",
+    "EventOptionTag": [
+     2,
+     1,
+     18
+    ],
+    "DescText": "获得30<sprite name=item_11_small>",
+    "Tags": [
+     {
+      "id": 2,
+      "name": "标准"
+     },
+     {
+      "id": 1,
+      "name": "保守"
+     },
+     {
+      "id": 18,
+      "name": "辉光币"
+     }
+    ],
+    "Results": [
+     {
+      "Id": 1040301,
+      "Effect1": {
+       "type": 1,
+       "name": "GetStarCoin",
+       "params": [
+        30
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "Id": 105,
+  "OptionsRulesId": 105,
+  "Desc": "赌辉光币",
+  "EventType": 4,
+  "GuaranteedMapId": 201114,
+  "RelatedNPCs": [
+   9133,
+   9172,
+   9173,
+   9174
+  ],
+  "Name": null,
+  "Options": [
+   {
+    "Id": 10501,
+    "Desc": "EventOptions.10501.1",
+    "EventOptionTag": [
+     18
+    ],
+    "DescText": "50%概率获得200<sprite name=item_11_small>，50%概率失去100<sprite name=item_11_small>",
+    "Tags": [
+     {
+      "id": 18,
+      "name": "辉光币"
+     }
+    ],
+    "Results": [
+     {
+      "Id": 1050101,
+      "Effect1": {
+       "type": 1,
+       "name": "GetStarCoin",
+       "params": [
+        200
+       ]
+      }
+     },
+     {
+      "Id": 1050102,
+      "Effect1": {
+       "type": 5,
+       "name": "ExpendStarCoin",
+       "params": [
+        100
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "Id": 10502,
+    "Desc": "EventOptions.10502.1",
+    "EventOptionTag": [
+     2,
+     3,
+     18
+    ],
+    "DescText": "{0}%概率获得650<sprite name=item_11_small>，{1}%概率失去200<sprite name=item_11_small>",
+    "Tags": [
+     {
+      "id": 2,
+      "name": "标准"
+     },
+     {
+      "id": 3,
+      "name": "激进"
+     },
+     {
+      "id": 18,
+      "name": "辉光币"
+     }
+    ],
+    "Results": [
+     {
+      "Id": 1050201,
+      "Effect1": {
+       "type": 1,
+       "name": "GetStarCoin",
+       "params": [
+        650
+       ]
+      }
+     },
+     {
+      "Id": 1050202,
+      "Effect1": {
+       "type": 5,
+       "name": "ExpendStarCoin",
+       "params": [
+        200
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "Id": 10503,
+    "Desc": "EventOptions.10503.1",
+    "EventOptionTag": [
+     1,
+     18
+    ],
+    "DescText": "获得30<sprite name=item_11_small>",
+    "Tags": [
+     {
+      "id": 1,
+      "name": "保守"
+     },
+     {
+      "id": 18,
+      "name": "辉光币"
+     }
+    ],
+    "Results": [
+     {
+      "Id": 1050301,
+      "Effect1": {
+       "type": 1,
+       "name": "GetStarCoin",
+       "params": [
+        30
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "Id": 106,
+  "OptionsRulesId": 106,
+  "Desc": "赌潜能",
+  "EventType": 4,
+  "GuaranteedMapId": 201114,
+  "RelatedNPCs": [
+   9133,
+   9172,
+   9173,
+   9174
+  ],
+  "Name": null,
+  "Options": [
+   {
+    "Id": 10601,
+    "Desc": "EventOptions.10601.1",
+    "EventOptionTag": [
+     3,
+     6
+    ],
+    "DescText": "消耗20%最大生命，50%概率获得1个随机稀有潜能",
+    "Tags": [
+     {
+      "id": 3,
+      "name": "激进"
+     },
+     {
+      "id": 6,
+      "name": "稀有潜能"
+     }
+    ],
+    "Results": [
+     {
+      "Id": 1060101,
+      "Effect1": {
+       "type": 14,
+       "name": "RecoveryHP",
+       "params": [
+        989981
+       ]
+      },
+      "Effect2": {
+       "type": 3,
+       "name": "GetPotential",
+       "params": [
+        104,
+        0
+       ]
+      }
+     },
+     {
+      "Id": 1060102,
+      "Effect1": {
+       "type": 14,
+       "name": "RecoveryHP",
+       "params": [
+        989981
+       ]
+      },
+      "Effect2": {
+       "type": 16,
+       "name": "NoIssue",
+       "params": [
+        108030102
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "Id": 10602,
+    "Desc": "EventOptions.10602.1",
+    "EventOptionTag": [
+     2,
+     5
+    ],
+    "DescText": "消耗40%最大生命，获得1个随机普通潜能",
+    "Tags": [
+     {
+      "id": 2,
+      "name": "标准"
+     },
+     {
+      "id": 5,
+      "name": "普通潜能"
+     }
+    ],
+    "Results": [
+     {
+      "Id": 1060201,
+      "Effect1": {
+       "type": 14,
+       "name": "RecoveryHP",
+       "params": [
+        989983
+       ]
+      },
+      "Effect2": {
+       "type": 3,
+       "name": "GetPotential",
+       "params": [
+        103,
+        0
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "Id": 10603,
+    "Desc": "EventOptions.10603.1",
+    "EventOptionTag": [
+     1,
+     18
+    ],
+    "DescText": "获得30<sprite name=item_11_small>",
+    "Tags": [
+     {
+      "id": 1,
+      "name": "保守"
+     },
+     {
+      "id": 18,
+      "name": "辉光币"
+     }
+    ],
+    "Results": [
+     {
+      "Id": 1060301,
+      "Effect1": {
+       "type": 1,
+       "name": "GetStarCoin",
+       "params": [
+        30
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "Id": 107,
+  "OptionsRulesId": 107,
+  "Desc": "获取音符",
+  "EventType": 4,
+  "GuaranteedMapId": 201114,
+  "RelatedNPCs": [
+   9133,
+   9172,
+   9173,
+   9174
+  ],
+  "EventResType": 2,
+  "Name": null,
+  "Options": [
+   {
+    "Id": 10701,
+    "Desc": "EventOptions.10701.1",
+    "EventOptionTag": [
+     11
+    ],
+    "DescText": "获得5个强攻之音<sprite name=note_90011_S>",
+    "Tags": [
+     {
+      "id": 11,
+      "name": "强攻之音"
+     }
+    ],
+    "Results": [
+     {
+      "Id": 1070101,
+      "Effect1": {
+       "type": 18,
+       "name": "GetSpecificSubNodeSkill",
+       "params": [
+        90011,
+        5
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "Id": 10702,
+    "Desc": "EventOptions.10702.1",
+    "EventOptionTag": [
+     12
+    ],
+    "DescText": "获得5个幸运之音<sprite name=note_90012_S>",
+    "Tags": [
+     {
+      "id": 12,
+      "name": "幸运之音"
+     }
+    ],
+    "Results": [
+     {
+      "Id": 1070201,
+      "Effect1": {
+       "type": 18,
+       "name": "GetSpecificSubNodeSkill",
+       "params": [
+        90012,
+        5
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "Id": 10703,
+    "Desc": "EventOptions.10703.1",
+    "EventOptionTag": [
+     13
+    ],
+    "DescText": "获得5个暴发之音<sprite name=note_90013_S>",
+    "Tags": [
+     {
+      "id": 13,
+      "name": "暴发之音"
+     }
+    ],
+    "Results": [
+     {
+      "Id": 1070301,
+      "Effect1": {
+       "type": 18,
+       "name": "GetSpecificSubNodeSkill",
+       "params": [
+        90013,
+        5
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "Id": 10704,
+    "Desc": "EventOptions.10704.1",
+    "EventOptionTag": [
+     14
+    ],
+    "DescText": "获得5个体力之音<sprite name=note_90014_S>",
+    "Tags": [
+     {
+      "id": 14,
+      "name": "体力之音"
+     }
+    ],
+    "Results": [
+     {
+      "Id": 1070401,
+      "Effect1": {
+       "type": 18,
+       "name": "GetSpecificSubNodeSkill",
+       "params": [
+        90014,
+        5
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "Id": 10705,
+    "Desc": "EventOptions.10705.1",
+    "EventOptionTag": [
+     15
+    ],
+    "DescText": "获得5个专注之音<sprite name=note_90015_S>",
+    "Tags": [
+     {
+      "id": 15,
+      "name": "专注之音"
+     }
+    ],
+    "Results": [
+     {
+      "Id": 1070501,
+      "Effect1": {
+       "type": 18,
+       "name": "GetSpecificSubNodeSkill",
+       "params": [
+        90015,
+        5
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "Id": 10706,
+    "Desc": "EventOptions.10706.1",
+    "EventOptionTag": [
+     16
+    ],
+    "DescText": "获得5个技巧之音<sprite name=note_90016_S>",
+    "Tags": [
+     {
+      "id": 16,
+      "name": "技巧之音"
+     }
+    ],
+    "Results": [
+     {
+      "Id": 1070601,
+      "Effect1": {
+       "type": 18,
+       "name": "GetSpecificSubNodeSkill",
+       "params": [
+        90016,
+        5
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "Id": 10707,
+    "Desc": "EventOptions.10707.1",
+    "EventOptionTag": [
+     17
+    ],
+    "DescText": "获得5个绝招之音<sprite name=note_90017_S>",
+    "Tags": [
+     {
+      "id": 17,
+      "name": "绝招之音"
+     }
+    ],
+    "Results": [
+     {
+      "Id": 1070701,
+      "Effect1": {
+       "type": 18,
+       "name": "GetSpecificSubNodeSkill",
+       "params": [
+        90017,
+        5
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "Id": 10708,
+    "Desc": "EventOptions.10708.1",
+    "EventOptionTag": [
+     10
+    ],
+    "DescText": "获得5个随机音符",
+    "Tags": [
+     {
+      "id": 10,
+      "name": "随机音符"
+     }
+    ],
+    "Results": [
+     {
+      "Id": 1070801,
+      "Effect1": {
+       "type": 17,
+       "name": "GetRandomSubNodeSkill",
+       "params": [
+        5,
+        1
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "Id": 108,
+  "OptionsRulesId": 108,
+  "Desc": "交易音符",
+  "EventType": 4,
+  "GuaranteedMapId": 201114,
+  "RelatedNPCs": [
+   9133,
+   9172,
+   9173,
+   9174
+  ],
+  "EventResType": 2,
+  "Name": null,
+  "Options": [
+   {
+    "Id": 10801,
+    "Desc": "EventOptions.10801.1",
+    "EventOptionTag": [
+     11
+    ],
+    "DescText": "消耗140<sprite name=item_11_small>，获得10个强攻之音<sprite name=note_90011_S>",
+    "Tags": [
+     {
+      "id": 11,
+      "name": "强攻之音"
+     }
+    ],
+    "Results": [
+     {
+      "Id": 1080101,
+      "Effect1": {
+       "type": 5,
+       "name": "ExpendStarCoin",
+       "params": [
+        140
+       ]
+      },
+      "Effect2": {
+       "type": 18,
+       "name": "GetSpecificSubNodeSkill",
+       "params": [
+        90011,
+        10
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "Id": 10802,
+    "Desc": "EventOptions.10802.1",
+    "EventOptionTag": [
+     12
+    ],
+    "DescText": "消耗140<sprite name=item_11_small>，获得10个幸运之音<sprite name=note_90012_S>",
+    "Tags": [
+     {
+      "id": 12,
+      "name": "幸运之音"
+     }
+    ],
+    "Results": [
+     {
+      "Id": 1080201,
+      "Effect1": {
+       "type": 5,
+       "name": "ExpendStarCoin",
+       "params": [
+        140
+       ]
+      },
+      "Effect2": {
+       "type": 18,
+       "name": "GetSpecificSubNodeSkill",
+       "params": [
+        90012,
+        10
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "Id": 10803,
+    "Desc": "EventOptions.10803.1",
+    "EventOptionTag": [
+     13
+    ],
+    "DescText": "消耗140<sprite name=item_11_small>，获得10个暴发之音<sprite name=note_90013_S>",
+    "Tags": [
+     {
+      "id": 13,
+      "name": "暴发之音"
+     }
+    ],
+    "Results": [
+     {
+      "Id": 1080301,
+      "Effect1": {
+       "type": 5,
+       "name": "ExpendStarCoin",
+       "params": [
+        140
+       ]
+      },
+      "Effect2": {
+       "type": 18,
+       "name": "GetSpecificSubNodeSkill",
+       "params": [
+        90013,
+        10
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "Id": 10804,
+    "Desc": "EventOptions.10804.1",
+    "EventOptionTag": [
+     14
+    ],
+    "DescText": "消耗140<sprite name=item_11_small>，获得10个体力之音<sprite name=note_90014_S>",
+    "Tags": [
+     {
+      "id": 14,
+      "name": "体力之音"
+     }
+    ],
+    "Results": [
+     {
+      "Id": 1080401,
+      "Effect1": {
+       "type": 5,
+       "name": "ExpendStarCoin",
+       "params": [
+        140
+       ]
+      },
+      "Effect2": {
+       "type": 18,
+       "name": "GetSpecificSubNodeSkill",
+       "params": [
+        90014,
+        10
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "Id": 10805,
+    "Desc": "EventOptions.10805.1",
+    "EventOptionTag": [
+     15
+    ],
+    "DescText": "消耗140<sprite name=item_11_small>，获得10个专注之音<sprite name=note_90015_S>",
+    "Tags": [
+     {
+      "id": 15,
+      "name": "专注之音"
+     }
+    ],
+    "Results": [
+     {
+      "Id": 1080501,
+      "Effect1": {
+       "type": 5,
+       "name": "ExpendStarCoin",
+       "params": [
+        140
+       ]
+      },
+      "Effect2": {
+       "type": 18,
+       "name": "GetSpecificSubNodeSkill",
+       "params": [
+        90015,
+        10
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "Id": 10806,
+    "Desc": "EventOptions.10806.1",
+    "EventOptionTag": [
+     16
+    ],
+    "DescText": "消耗140<sprite name=item_11_small>，获得10个技巧之音<sprite name=note_90016_S>",
+    "Tags": [
+     {
+      "id": 16,
+      "name": "技巧之音"
+     }
+    ],
+    "Results": [
+     {
+      "Id": 1080601,
+      "Effect1": {
+       "type": 5,
+       "name": "ExpendStarCoin",
+       "params": [
+        140
+       ]
+      },
+      "Effect2": {
+       "type": 18,
+       "name": "GetSpecificSubNodeSkill",
+       "params": [
+        90016,
+        10
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "Id": 10807,
+    "Desc": "EventOptions.10807.1",
+    "EventOptionTag": [
+     17
+    ],
+    "DescText": "消耗140<sprite name=item_11_small>，获得10个绝招之音<sprite name=note_90017_S>",
+    "Tags": [
+     {
+      "id": 17,
+      "name": "绝招之音"
+     }
+    ],
+    "Results": [
+     {
+      "Id": 1080701,
+      "Effect1": {
+       "type": 5,
+       "name": "ExpendStarCoin",
+       "params": [
+        140
+       ]
+      },
+      "Effect2": {
+       "type": 18,
+       "name": "GetSpecificSubNodeSkill",
+       "params": [
+        90017,
+        10
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "Id": 10808,
+    "Desc": "EventOptions.10808.1",
+    "EventOptionTag": [
+     10
+    ],
+    "DescText": "消耗90<sprite name=item_11_small>，获得10个随机音符",
+    "Tags": [
+     {
+      "id": 10,
+      "name": "随机音符"
+     }
+    ],
+    "Results": [
+     {
+      "Id": 1080801,
+      "Effect1": {
+       "type": 5,
+       "name": "ExpendStarCoin",
+       "params": [
+        90
+       ]
+      },
+      "Effect2": {
+       "type": 17,
+       "name": "GetRandomSubNodeSkill",
+       "params": [
+        10,
+        1
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "Id": 10809,
+    "Desc": "EventOptions.10809.1",
+    "EventOptionTag": [
+     1,
+     18
+    ],
+    "DescText": "获得30<sprite name=item_11_small>",
+    "Tags": [
+     {
+      "id": 1,
+      "name": "保守"
+     },
+     {
+      "id": 18,
+      "name": "辉光币"
+     }
+    ],
+    "Results": [
+     {
+      "Id": 1080901,
+      "Effect1": {
+       "type": 1,
+       "name": "GetStarCoin",
+       "params": [
+        30
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "Id": 109,
+  "OptionsRulesId": 109,
+  "Desc": "购买随机",
+  "EventType": 4,
+  "GuaranteedMapId": 201114,
+  "RelatedNPCs": [
+   9133,
+   9172,
+   9173,
+   9174
+  ],
+  "Name": null,
+  "Options": [
+   {
+    "Id": 10901,
+    "Desc": "EventOptions.10901.1",
+    "EventOptionTag": [
+     2,
+     3,
+     5,
+     8,
+     7,
+     6,
+     18
+    ],
+    "DescText": "50%获得100<sprite name=item_11_small>，50%获得1个随机潜能",
+    "Tags": [
+     {
+      "id": 2,
+      "name": "标准"
+     },
+     {
+      "id": 3,
+      "name": "激进"
+     },
+     {
+      "id": 5,
+      "name": "普通潜能"
+     },
+     {
+      "id": 8,
+      "name": "援护潜能"
+     },
+     {
+      "id": 7,
+      "name": "主控潜能"
+     },
+     {
+      "id": 6,
+      "name": "稀有潜能"
+     },
+     {
+      "id": 18,
+      "name": "辉光币"
+     }
+    ],
+    "Results": [
+     {
+      "Id": 1090101,
+      "Effect1": {
+       "type": 1,
+       "name": "GetStarCoin",
+       "params": [
+        100
+       ]
+      }
+     },
+     {
+      "Id": 1090102,
+      "Effect1": {
+       "type": 3,
+       "name": "GetPotential",
+       "params": [
+        103,
+        0
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "Id": 10902,
+    "Desc": "EventOptions.10902.1",
+    "EventOptionTag": [
+     1,
+     5,
+     8,
+     7,
+     6
+    ],
+    "DescText": "消耗120<sprite name=item_11_small>，获得1个随机潜能",
+    "Tags": [
+     {
+      "id": 1,
+      "name": "保守"
+     },
+     {
+      "id": 5,
+      "name": "普通潜能"
+     },
+     {
+      "id": 8,
+      "name": "援护潜能"
+     },
+     {
+      "id": 7,
+      "name": "主控潜能"
+     },
+     {
+      "id": 6,
+      "name": "稀有潜能"
+     }
+    ],
+    "Results": [
+     {
+      "Id": 1090201,
+      "Effect1": {
+       "type": 5,
+       "name": "ExpendStarCoin",
+       "params": [
+        120
+       ]
+      },
+      "Effect2": {
+       "type": 3,
+       "name": "GetPotential",
+       "params": [
+        101,
+        0
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "Id": 110,
+  "OptionsRulesId": 110,
+  "Desc": "购买随机",
+  "EventType": 4,
+  "GuaranteedMapId": 201114,
+  "RelatedNPCs": [
+   9133,
+   9172,
+   9173,
+   9174
+  ],
+  "Name": null,
+  "Options": [
+   {
+    "Id": 11001,
+    "Desc": "EventOptions.11001.1",
+    "EventOptionTag": [
+     2,
+     3,
+     6,
+     18
+    ],
+    "DescText": "50%获得120<sprite name=item_11_small>，50%获得1个随机稀有潜能",
+    "Tags": [
+     {
+      "id": 2,
+      "name": "标准"
+     },
+     {
+      "id": 3,
+      "name": "激进"
+     },
+     {
+      "id": 6,
+      "name": "稀有潜能"
+     },
+     {
+      "id": 18,
+      "name": "辉光币"
+     }
+    ],
+    "Results": [
+     {
+      "Id": 1100101,
+      "Effect1": {
+       "type": 1,
+       "name": "GetStarCoin",
+       "params": [
+        120
+       ]
+      }
+     },
+     {
+      "Id": 1100102,
+      "Effect1": {
+       "type": 3,
+       "name": "GetPotential",
+       "params": [
+        104,
+        0
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "Id": 11002,
+    "Desc": "EventOptions.11002.1",
+    "EventOptionTag": [
+     1,
+     6
+    ],
+    "DescText": "消耗160<sprite name=item_11_small>，获得1个随机稀有潜能",
+    "Tags": [
+     {
+      "id": 1,
+      "name": "保守"
+     },
+     {
+      "id": 6,
+      "name": "稀有潜能"
+     }
+    ],
+    "Results": [
+     {
+      "Id": 1100201,
+      "Effect1": {
+       "type": 5,
+       "name": "ExpendStarCoin",
+       "params": [
+        160
+       ]
+      },
+      "Effect2": {
+       "type": 3,
+       "name": "GetPotential",
+       "params": [
+        104,
+        0
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "Id": 111,
+  "OptionsRulesId": 111,
+  "Desc": "恢复or潜能",
+  "EventType": 4,
+  "GuaranteedMapId": 201114,
+  "RelatedNPCs": [
+   9133,
+   9172,
+   9173,
+   9174
+  ],
+  "Name": null,
+  "Options": [
+   {
+    "Id": 11101,
+    "Desc": "EventOptions.11101.1",
+    "DescText": "恢复20%生命",
+    "Tags": [],
+    "Results": [
+     {
+      "Id": 1110101,
+      "Effect1": {
+       "type": 14,
+       "name": "RecoveryHP",
+       "params": [
+        989991
+       ]
+      },
+      "Effect2": {
+       "type": 16,
+       "name": "NoIssue",
+       "params": [
+        1110101
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "Id": 11102,
+    "Desc": "EventOptions.11102.1",
+    "EventOptionTag": [
+     4
+    ],
+    "DescText": "消耗20%生命，获得1个随机普通潜能",
+    "Tags": [
+     {
+      "id": 4,
+      "name": "正确"
+     }
+    ],
+    "Results": [
+     {
+      "Id": 1110201,
+      "Effect1": {
+       "type": 14,
+       "name": "RecoveryHP",
+       "params": [
+        989981
+       ]
+      },
+      "Effect2": {
+       "type": 3,
+       "name": "GetPotential",
+       "params": [
+        103,
+        0
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "Id": 112,
+  "OptionsRulesId": 112,
+  "Desc": "恢复or潜能",
+  "EventType": 4,
+  "GuaranteedMapId": 201114,
+  "RelatedNPCs": [
+   9133,
+   9172,
+   9173,
+   9174
+  ],
+  "Name": null,
+  "Options": [
+   {
+    "Id": 11201,
+    "Desc": "EventOptions.11201.1",
+    "DescText": "恢复20%生命",
+    "Tags": [],
+    "Results": [
+     {
+      "Id": 1120101,
+      "Effect1": {
+       "type": 14,
+       "name": "RecoveryHP",
+       "params": [
+        989991
+       ]
+      },
+      "Effect2": {
+       "type": 16,
+       "name": "NoIssue",
+       "params": [
+        1110101
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "Id": 11202,
+    "Desc": "EventOptions.11202.1",
+    "EventOptionTag": [
+     4
+    ],
+    "DescText": "消耗30%生命，获得1个随机潜能",
+    "Tags": [
+     {
+      "id": 4,
+      "name": "正确"
+     }
+    ],
+    "Results": [
+     {
+      "Id": 1120201,
+      "Effect1": {
+       "type": 14,
+       "name": "RecoveryHP",
+       "params": [
+        989982
+       ]
+      },
+      "Effect2": {
+       "type": 3,
+       "name": "GetPotential",
+       "params": [
+        101,
+        0
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "Id": 113,
+  "OptionsRulesId": 113,
+  "Desc": "恢复or潜能",
+  "EventType": 4,
+  "GuaranteedMapId": 201114,
+  "RelatedNPCs": [
+   9133,
+   9172,
+   9173,
+   9174
+  ],
+  "Name": null,
+  "Options": [
+   {
+    "Id": 11301,
+    "Desc": "EventOptions.11301.1",
+    "DescText": "恢复20%生命",
+    "Tags": [],
+    "Results": [
+     {
+      "Id": 1130101,
+      "Effect1": {
+       "type": 14,
+       "name": "RecoveryHP",
+       "params": [
+        989991
+       ]
+      },
+      "Effect2": {
+       "type": 16,
+       "name": "NoIssue",
+       "params": [
+        1110101
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "Id": 11302,
+    "Desc": "EventOptions.11302.1",
+    "EventOptionTag": [
+     1,
+     5,
+     8,
+     7,
+     6
+    ],
+    "DescText": "消耗30%生命，获得1个随机潜能",
+    "Tags": [
+     {
+      "id": 1,
+      "name": "保守"
+     },
+     {
+      "id": 5,
+      "name": "普通潜能"
+     },
+     {
+      "id": 8,
+      "name": "援护潜能"
+     },
+     {
+      "id": 7,
+      "name": "主控潜能"
+     },
+     {
+      "id": 6,
+      "name": "稀有潜能"
+     }
+    ],
+    "Results": [
+     {
+      "Id": 1130201,
+      "Effect1": {
+       "type": 14,
+       "name": "RecoveryHP",
+       "params": [
+        989982
+       ]
+      },
+      "Effect2": {
+       "type": 3,
+       "name": "GetPotential",
+       "params": [
+        101,
+        0
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "Id": 11303,
+    "Desc": "EventOptions.11303.1",
+    "EventOptionTag": [
+     2,
+     3,
+     6
+    ],
+    "DescText": "消耗50%生命，获得1个随机稀有潜能",
+    "Tags": [
+     {
+      "id": 2,
+      "name": "标准"
+     },
+     {
+      "id": 3,
+      "name": "激进"
+     },
+     {
+      "id": 6,
+      "name": "稀有潜能"
+     }
+    ],
+    "Results": [
+     {
+      "Id": 1130301,
+      "Effect1": {
+       "type": 14,
+       "name": "RecoveryHP",
+       "params": [
+        989984
+       ]
+      },
+      "Effect2": {
+       "type": 3,
+       "name": "GetPotential",
+       "params": [
+        104,
+        0
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "Id": 114,
+  "OptionsRulesId": 114,
+  "Desc": "获取音符",
+  "EventType": 4,
+  "GuaranteedMapId": 201114,
+  "RelatedNPCs": [
+   9133,
+   9172,
+   9173,
+   9174
+  ],
+  "EventResType": 2,
+  "Name": null,
+  "Options": [
+   {
+    "Id": 11401,
+    "Desc": "EventOptions.11401.1",
+    "DescText": "选择正确回答，将获得10个随机音符！",
+    "Tags": [],
+    "Results": [
+     {
+      "Id": 1140101,
+      "Effect1": {
+       "type": 16,
+       "name": "NoIssue",
+       "params": [
+        100140101
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "Id": 11402,
+    "Desc": "EventOptions.11402.1",
+    "DescText": "选择正确回答，将获得10个随机音符！",
+    "Tags": [],
+    "Results": [
+     {
+      "Id": 1140201,
+      "Effect1": {
+       "type": 16,
+       "name": "NoIssue",
+       "params": [
+        100140101
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "Id": 11403,
+    "Desc": "EventOptions.11403.1",
+    "EventOptionTag": [
+     4
+    ],
+    "DescText": "选择正确回答，将获得10个随机音符！",
+    "Tags": [
+     {
+      "id": 4,
+      "name": "正确"
+     }
+    ],
+    "Results": [
+     {
+      "Id": 1140301,
+      "Effect1": {
+       "type": 17,
+       "name": "GetRandomSubNodeSkill",
+       "params": [
+        10,
+        1
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "Id": 11404,
+    "Desc": "EventOptions.11404.1",
+    "DescText": "选择正确回答，将获得10个随机音符！",
+    "Tags": [],
+    "Results": [
+     {
+      "Id": 1140401,
+      "Effect1": {
+       "type": 16,
+       "name": "NoIssue",
+       "params": [
+        100140101
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "Id": 11405,
+    "Desc": "EventOptions.11405.1",
+    "DescText": "选择正确回答，将获得10个随机音符！",
+    "Tags": [],
+    "Results": [
+     {
+      "Id": 1140501,
+      "Effect1": {
+       "type": 16,
+       "name": "NoIssue",
+       "params": [
+        100140101
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "Id": 115,
+  "OptionsRulesId": 115,
+  "Desc": "获取潜能",
+  "EventType": 4,
+  "GuaranteedMapId": 201114,
+  "RelatedNPCs": [
+   9133,
+   9172,
+   9173,
+   9174
+  ],
+  "Name": null,
+  "Options": [
+   {
+    "Id": 11501,
+    "Desc": "EventOptions.11501.1",
+    "DescText": "选择正确回答，将获得1个随机潜能！",
+    "Tags": [],
+    "Results": [
+     {
+      "Id": 1150101,
+      "Effect1": {
+       "type": 16,
+       "name": "NoIssue",
+       "params": [
+        100140101
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "Id": 11502,
+    "Desc": "EventOptions.11502.1",
+    "DescText": "选择正确回答，将获得1个随机潜能！",
+    "Tags": [],
+    "Results": [
+     {
+      "Id": 1150201,
+      "Effect1": {
+       "type": 16,
+       "name": "NoIssue",
+       "params": [
+        100140101
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "Id": 11503,
+    "Desc": "EventOptions.11503.1",
+    "EventOptionTag": [
+     4
+    ],
+    "DescText": "选择正确回答，将获得1个随机潜能！",
+    "Tags": [
+     {
+      "id": 4,
+      "name": "正确"
+     }
+    ],
+    "Results": [
+     {
+      "Id": 1150301,
+      "Effect1": {
+       "type": 3,
+       "name": "GetPotential",
+       "params": [
+        101,
+        0
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "Id": 11504,
+    "Desc": "EventOptions.11504.1",
+    "DescText": "选择正确回答，将获得1个随机潜能！",
+    "Tags": [],
+    "Results": [
+     {
+      "Id": 1150401,
+      "Effect1": {
+       "type": 16,
+       "name": "NoIssue",
+       "params": [
+        100140101
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "Id": 11505,
+    "Desc": "EventOptions.11505.1",
+    "DescText": "选择正确回答，将获得1个随机潜能！",
+    "Tags": [],
+    "Results": [
+     {
+      "Id": 1150501,
+      "Effect1": {
+       "type": 16,
+       "name": "NoIssue",
+       "params": [
+        100140101
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "Id": 116,
+  "OptionsRulesId": 116,
+  "Desc": "获取潜能",
+  "EventType": 4,
+  "GuaranteedMapId": 201114,
+  "RelatedNPCs": [
+   9133,
+   9172,
+   9173,
+   9174
+  ],
+  "Name": null,
+  "Options": [
+   {
+    "Id": 11601,
+    "Desc": "EventOptions.11601.1",
+    "DescText": "选择正确回答，将获得1个随机稀有潜能！",
+    "Tags": [],
+    "Results": [
+     {
+      "Id": 1160101,
+      "Effect1": {
+       "type": 16,
+       "name": "NoIssue",
+       "params": [
+        100140101
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "Id": 11602,
+    "Desc": "EventOptions.11602.1",
+    "DescText": "选择正确回答，将获得1个随机稀有潜能！",
+    "Tags": [],
+    "Results": [
+     {
+      "Id": 1160201,
+      "Effect1": {
+       "type": 16,
+       "name": "NoIssue",
+       "params": [
+        100140101
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "Id": 11603,
+    "Desc": "EventOptions.11603.1",
+    "EventOptionTag": [
+     4
+    ],
+    "DescText": "选择正确回答，将获得1个随机稀有潜能！",
+    "Tags": [
+     {
+      "id": 4,
+      "name": "正确"
+     }
+    ],
+    "Results": [
+     {
+      "Id": 1160301,
+      "Effect1": {
+       "type": 3,
+       "name": "GetPotential",
+       "params": [
+        104,
+        0
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "Id": 11604,
+    "Desc": "EventOptions.11604.1",
+    "DescText": "选择正确回答，将获得1个随机稀有潜能！",
+    "Tags": [],
+    "Results": [
+     {
+      "Id": 1160401,
+      "Effect1": {
+       "type": 16,
+       "name": "NoIssue",
+       "params": [
+        100140101
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "Id": 11605,
+    "Desc": "EventOptions.11605.1",
+    "DescText": "选择正确回答，将获得1个随机稀有潜能！",
+    "Tags": [],
+    "Results": [
+     {
+      "Id": 1160501,
+      "Effect1": {
+       "type": 16,
+       "name": "NoIssue",
+       "params": [
+        100140101
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "Id": 117,
+  "OptionsRulesId": 117,
+  "Desc": "随机货币",
+  "EventType": 4,
+  "GuaranteedMapId": 201114,
+  "RelatedNPCs": [
+   9133,
+   9172,
+   9173,
+   9174
+  ],
+  "Name": null,
+  "Options": [
+   {
+    "Id": 11701,
+    "Desc": "EventOptions.11701.1",
+    "EventOptionTag": [
+     2,
+     3,
+     18
+    ],
+    "DescText": "<sprite name=item_11_small>或生命值发生随机变化！",
+    "Tags": [
+     {
+      "id": 2,
+      "name": "标准"
+     },
+     {
+      "id": 3,
+      "name": "激进"
+     },
+     {
+      "id": 18,
+      "name": "辉光币"
+     }
+    ],
+    "Results": [
+     {
+      "Id": 1170101,
+      "Effect1": {
+       "type": 1,
+       "name": "GetStarCoin",
+       "params": [
+        100
+       ]
+      }
+     },
+     {
+      "Id": 1170102,
+      "Effect1": {
+       "type": 6,
+       "name": "LossStarCoin",
+       "params": [
+        100
+       ]
+      }
+     },
+     {
+      "Id": 1170103,
+      "Effect1": {
+       "type": 14,
+       "name": "RecoveryHP",
+       "params": [
+        989992
+       ]
+      },
+      "Effect2": {
+       "type": 16,
+       "name": "NoIssue",
+       "params": [
+        1110101
+       ]
+      }
+     },
+     {
+      "Id": 1170104,
+      "Effect1": {
+       "type": 14,
+       "name": "RecoveryHP",
+       "params": [
+        989982
+       ]
+      },
+      "Effect2": {
+       "type": 16,
+       "name": "NoIssue",
+       "params": [
+        1110102
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "Id": 11702,
+    "Desc": "EventOptions.11702.1",
+    "EventOptionTag": [
+     1,
+     18
+    ],
+    "DescText": "获得30<sprite name=item_11_small>",
+    "Tags": [
+     {
+      "id": 1,
+      "name": "保守"
+     },
+     {
+      "id": 18,
+      "name": "辉光币"
+     }
+    ],
+    "Results": [
+     {
+      "Id": 1170201,
+      "Effect1": {
+       "type": 1,
+       "name": "GetStarCoin",
+       "params": [
+        30
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "Id": 118,
+  "OptionsRulesId": 118,
+  "Desc": "随机货币&潜能",
+  "EventType": 4,
+  "GuaranteedMapId": 201114,
+  "RelatedNPCs": [
+   9133,
+   9172,
+   9173,
+   9174
+  ],
+  "Name": null,
+  "Options": [
+   {
+    "Id": 11801,
+    "Desc": "EventOptions.11801.1",
+    "EventOptionTag": [
+     5,
+     8,
+     7,
+     6
+    ],
+    "DescText": "<sprite name=item_11_small>或生命值或潜能发生随机变化！",
+    "Tags": [
+     {
+      "id": 5,
+      "name": "普通潜能"
+     },
+     {
+      "id": 8,
+      "name": "援护潜能"
+     },
+     {
+      "id": 7,
+      "name": "主控潜能"
+     },
+     {
+      "id": 6,
+      "name": "稀有潜能"
+     }
+    ],
+    "Results": [
+     {
+      "Id": 1180101,
+      "Effect1": {
+       "type": 1,
+       "name": "GetStarCoin",
+       "params": [
+        100
+       ]
+      }
+     },
+     {
+      "Id": 1180102,
+      "Effect1": {
+       "type": 6,
+       "name": "LossStarCoin",
+       "params": [
+        100
+       ]
+      }
+     },
+     {
+      "Id": 1180103,
+      "Effect1": {
+       "type": 14,
+       "name": "RecoveryHP",
+       "params": [
+        989992
+       ]
+      },
+      "Effect2": {
+       "type": 16,
+       "name": "NoIssue",
+       "params": [
+        1110101
+       ]
+      }
+     },
+     {
+      "Id": 1180104,
+      "Effect1": {
+       "type": 14,
+       "name": "RecoveryHP",
+       "params": [
+        989982
+       ]
+      },
+      "Effect2": {
+       "type": 16,
+       "name": "NoIssue",
+       "params": [
+        1110102
+       ]
+      }
+     },
+     {
+      "Id": 1180105,
+      "Effect1": {
+       "type": 3,
+       "name": "GetPotential",
+       "params": [
+        101,
+        0
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "Id": 11802,
+    "Desc": "EventOptions.11802.1",
+    "EventOptionTag": [
+     1,
+     18
+    ],
+    "DescText": "获得30<sprite name=item_11_small>",
+    "Tags": [
+     {
+      "id": 1,
+      "name": "保守"
+     },
+     {
+      "id": 18,
+      "name": "辉光币"
+     }
+    ],
+    "Results": [
+     {
+      "Id": 1180201,
+      "Effect1": {
+       "type": 1,
+       "name": "GetStarCoin",
+       "params": [
+        30
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "Id": 119,
+  "OptionsRulesId": 119,
+  "Desc": "随机货币&潜能",
+  "EventType": 4,
+  "GuaranteedMapId": 201114,
+  "RelatedNPCs": [
+   9133,
+   9172,
+   9173,
+   9174
+  ],
+  "Name": null,
+  "Options": [
+   {
+    "Id": 11901,
+    "Desc": "EventOptions.11901.1",
+    "EventOptionTag": [
+     18,
+     5,
+     8,
+     7,
+     6
+    ],
+    "DescText": "<sprite name=item_11_small>或潜能发生随机变化！",
+    "Tags": [
+     {
+      "id": 18,
+      "name": "辉光币"
+     },
+     {
+      "id": 5,
+      "name": "普通潜能"
+     },
+     {
+      "id": 8,
+      "name": "援护潜能"
+     },
+     {
+      "id": 7,
+      "name": "主控潜能"
+     },
+     {
+      "id": 6,
+      "name": "稀有潜能"
+     }
+    ],
+    "Results": [
+     {
+      "Id": 1190101,
+      "Effect1": {
+       "type": 1,
+       "name": "GetStarCoin",
+       "params": [
+        120
+       ]
+      }
+     },
+     {
+      "Id": 1190102,
+      "Effect1": {
+       "type": 6,
+       "name": "LossStarCoin",
+       "params": [
+        120
+       ]
+      }
+     },
+     {
+      "Id": 1190103,
+      "Effect1": {
+       "type": 3,
+       "name": "GetPotential",
+       "params": [
+        104,
+        0
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "Id": 11902,
+    "Desc": "EventOptions.11902.1",
+    "EventOptionTag": [
+     1,
+     18
+    ],
+    "DescText": "获得30<sprite name=item_11_small>",
+    "Tags": [
+     {
+      "id": 1,
+      "name": "保守"
+     },
+     {
+      "id": 18,
+      "name": "辉光币"
+     }
+    ],
+    "Results": [
+     {
+      "Id": 1190201,
+      "Effect1": {
+       "type": 1,
+       "name": "GetStarCoin",
+       "params": [
+        30
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "Id": 120,
+  "OptionsRulesId": 120,
+  "Desc": "随机音符",
+  "EventType": 4,
+  "GuaranteedMapId": 201114,
+  "RelatedNPCs": [
+   9133,
+   9172,
+   9173,
+   9174
+  ],
+  "EventResType": 2,
+  "Name": null,
+  "Options": [
+   {
+    "Id": 12001,
+    "Desc": "EventOptions.12001.1",
+    "EventOptionTag": [
+     10
+    ],
+    "DescText": "消耗50<sprite name=item_11_small>，获得5个随机音符",
+    "Tags": [
+     {
+      "id": 10,
+      "name": "随机音符"
+     }
+    ],
+    "Results": [
+     {
+      "Id": 1200101,
+      "Effect1": {
+       "type": 5,
+       "name": "ExpendStarCoin",
+       "params": [
+        50
+       ]
+      },
+      "Effect2": {
+       "type": 17,
+       "name": "GetRandomSubNodeSkill",
+       "params": [
+        5,
+        1
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "Id": 12002,
+    "Desc": "EventOptions.12002.1",
+    "EventOptionTag": [
+     3,
+     10
+    ],
+    "DescText": "50%概率恢复30%生命，50%概率获得5个随机音符",
+    "Tags": [
+     {
+      "id": 3,
+      "name": "激进"
+     },
+     {
+      "id": 10,
+      "name": "随机音符"
+     }
+    ],
+    "Results": [
+     {
+      "Id": 1200201,
+      "Effect1": {
+       "type": 14,
+       "name": "RecoveryHP",
+       "params": [
+        989992
+       ]
+      },
+      "Effect2": {
+       "type": 16,
+       "name": "NoIssue",
+       "params": [
+        1110101
+       ]
+      }
+     },
+     {
+      "Id": 1200202,
+      "Effect1": {
+       "type": 17,
+       "name": "GetRandomSubNodeSkill",
+       "params": [
+        5,
+        1
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "Id": 121,
+  "OptionsRulesId": 121,
+  "Desc": "随机潜能",
+  "EventType": 4,
+  "GuaranteedMapId": 201114,
+  "RelatedNPCs": [
+   9133,
+   9172,
+   9173,
+   9174
+  ],
+  "Name": null,
+  "Options": [
+   {
+    "Id": 12101,
+    "Desc": "EventOptions.12101.1",
+    "EventOptionTag": [
+     5,
+     8,
+     7,
+     6
+    ],
+    "DescText": "消耗100<sprite name=item_11_small>，获得1个随机潜能",
+    "Tags": [
+     {
+      "id": 5,
+      "name": "普通潜能"
+     },
+     {
+      "id": 8,
+      "name": "援护潜能"
+     },
+     {
+      "id": 7,
+      "name": "主控潜能"
+     },
+     {
+      "id": 6,
+      "name": "稀有潜能"
+     }
+    ],
+    "Results": [
+     {
+      "Id": 1210101,
+      "Effect1": {
+       "type": 5,
+       "name": "ExpendStarCoin",
+       "params": [
+        100
+       ]
+      },
+      "Effect2": {
+       "type": 3,
+       "name": "GetPotential",
+       "params": [
+        101,
+        0
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "Id": 12102,
+    "Desc": "EventOptions.12102.1",
+    "EventOptionTag": [
+     3,
+     5,
+     8,
+     7,
+     6
+    ],
+    "DescText": "50%概率恢复30%生命，50%概率获得1个随机潜能",
+    "Tags": [
+     {
+      "id": 3,
+      "name": "激进"
+     },
+     {
+      "id": 5,
+      "name": "普通潜能"
+     },
+     {
+      "id": 8,
+      "name": "援护潜能"
+     },
+     {
+      "id": 7,
+      "name": "主控潜能"
+     },
+     {
+      "id": 6,
+      "name": "稀有潜能"
+     }
+    ],
+    "Results": [
+     {
+      "Id": 1210201,
+      "Effect1": {
+       "type": 14,
+       "name": "RecoveryHP",
+       "params": [
+        989992
+       ]
+      },
+      "Effect2": {
+       "type": 16,
+       "name": "NoIssue",
+       "params": [
+        1110101
+       ]
+      }
+     },
+     {
+      "Id": 1210202,
+      "Effect1": {
+       "type": 3,
+       "name": "GetPotential",
+       "params": [
+        101,
+        0
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "Id": 122,
+  "OptionsRulesId": 122,
+  "Desc": "随机潜能",
+  "EventType": 4,
+  "GuaranteedMapId": 201114,
+  "RelatedNPCs": [
+   9133,
+   9172,
+   9173,
+   9174
+  ],
+  "Name": null,
+  "Options": [
+   {
+    "Id": 12201,
+    "Desc": "EventOptions.12201.1",
+    "EventOptionTag": [
+     1,
+     2,
+     6
+    ],
+    "DescText": "消耗180<sprite name=item_11_small>，获得1个随机稀有潜能",
+    "Tags": [
+     {
+      "id": 1,
+      "name": "保守"
+     },
+     {
+      "id": 2,
+      "name": "标准"
+     },
+     {
+      "id": 6,
+      "name": "稀有潜能"
+     }
+    ],
+    "Results": [
+     {
+      "Id": 1220101,
+      "Effect1": {
+       "type": 5,
+       "name": "ExpendStarCoin",
+       "params": [
+        180
+       ]
+      },
+      "Effect2": {
+       "type": 3,
+       "name": "GetPotential",
+       "params": [
+        104,
+        0
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "Id": 12202,
+    "Desc": "EventOptions.12202.1",
+    "EventOptionTag": [
+     3,
+     6
+    ],
+    "DescText": "50%概率恢复30%生命，50%概率获得1个随机稀有潜能",
+    "Tags": [
+     {
+      "id": 3,
+      "name": "激进"
+     },
+     {
+      "id": 6,
+      "name": "稀有潜能"
+     }
+    ],
+    "Results": [
+     {
+      "Id": 1220201,
+      "Effect1": {
+       "type": 14,
+       "name": "RecoveryHP",
+       "params": [
+        989992
+       ]
+      },
+      "Effect2": {
+       "type": 16,
+       "name": "NoIssue",
+       "params": [
+        1110101
+       ]
+      }
+     },
+     {
+      "Id": 1220202,
+      "Effect1": {
+       "type": 3,
+       "name": "GetPotential",
+       "params": [
+        104,
+        0
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "Id": 123,
+  "OptionsRulesId": 123,
+  "Desc": "随机潜能",
+  "EventType": 4,
+  "GuaranteedMapId": 201114,
+  "RelatedNPCs": [
+   9133,
+   9172,
+   9173,
+   9174
+  ],
+  "Name": null,
+  "Options": [
+   {
+    "Id": 12301,
+    "Desc": "EventOptions.12301.1",
+    "DescText": "消耗50<sprite name=item_11_small>，恢复20%生命",
+    "Tags": [],
+    "Results": [
+     {
+      "Id": 1230101,
+      "Effect1": {
+       "type": 5,
+       "name": "ExpendStarCoin",
+       "params": [
+        50
+       ]
+      },
+      "Effect2": {
+       "type": 14,
+       "name": "RecoveryHP",
+       "params": [
+        989991
+       ]
+      },
+      "Effect3": {
+       "type": 16,
+       "name": "NoIssue",
+       "params": [
+        1110101
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "Id": 12302,
+    "Desc": "EventOptions.12302.1",
+    "EventOptionTag": [
+     4
+    ],
+    "DescText": "消耗30%最大生命，获得1个随机潜能",
+    "Tags": [
+     {
+      "id": 4,
+      "name": "正确"
+     }
+    ],
+    "Results": [
+     {
+      "Id": 1230201,
+      "Effect1": {
+       "type": 14,
+       "name": "RecoveryHP",
+       "params": [
+        989982
+       ]
+      },
+      "Effect2": {
+       "type": 3,
+       "name": "GetPotential",
+       "params": [
+        101,
+        0
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "Id": 124,
+  "OptionsRulesId": 124,
+  "Desc": "随机潜能",
+  "EventType": 4,
+  "GuaranteedMapId": 201114,
+  "RelatedNPCs": [
+   9133,
+   9172,
+   9173,
+   9174
+  ],
+  "Name": null,
+  "Options": [
+   {
+    "Id": 12401,
+    "Desc": "EventOptions.12401.1",
+    "EventOptionTag": [
+     3,
+     5,
+     8,
+     7,
+     6
+    ],
+    "DescText": "33%获得1个潜能，33%恢复20%生命，33%损失30%生命",
+    "Tags": [
+     {
+      "id": 3,
+      "name": "激进"
+     },
+     {
+      "id": 5,
+      "name": "普通潜能"
+     },
+     {
+      "id": 8,
+      "name": "援护潜能"
+     },
+     {
+      "id": 7,
+      "name": "主控潜能"
+     },
+     {
+      "id": 6,
+      "name": "稀有潜能"
+     }
+    ],
+    "Results": [
+     {
+      "Id": 1240101,
+      "Effect1": {
+       "type": 3,
+       "name": "GetPotential",
+       "params": [
+        101,
+        0
+       ]
+      }
+     },
+     {
+      "Id": 1240102,
+      "Effect1": {
+       "type": 14,
+       "name": "RecoveryHP",
+       "params": [
+        989991
+       ]
+      },
+      "Effect2": {
+       "type": 16,
+       "name": "NoIssue",
+       "params": [
+        1110101
+       ]
+      }
+     },
+     {
+      "Id": 1240103,
+      "Effect1": {
+       "type": 14,
+       "name": "RecoveryHP",
+       "params": [
+        989982
+       ]
+      },
+      "Effect2": {
+       "type": 16,
+       "name": "NoIssue",
+       "params": [
+        1110102
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "Id": 12402,
+    "Desc": "EventOptions.12402.1",
+    "EventOptionTag": [
+     2,
+     1,
+     18
+    ],
+    "DescText": "获得30<sprite name=item_11_small>",
+    "Tags": [
+     {
+      "id": 2,
+      "name": "标准"
+     },
+     {
+      "id": 1,
+      "name": "保守"
+     },
+     {
+      "id": 18,
+      "name": "辉光币"
+     }
+    ],
+    "Results": [
+     {
+      "Id": 1240201,
+      "Effect1": {
+       "type": 1,
+       "name": "GetStarCoin",
+       "params": [
+        30
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "Id": 125,
+  "OptionsRulesId": 125,
+  "Desc": "随机潜能",
+  "EventType": 4,
+  "GuaranteedMapId": 201114,
+  "RelatedNPCs": [
+   9133,
+   9172,
+   9173,
+   9174
+  ],
+  "Name": null,
+  "Options": [
+   {
+    "Id": 12501,
+    "Desc": "EventOptions.12501.1",
+    "EventOptionTag": [
+     5
+    ],
+    "DescText": "33%获得1个普通潜能，33%恢复20%生命，33%损失20%生命",
+    "Tags": [
+     {
+      "id": 5,
+      "name": "普通潜能"
+     }
+    ],
+    "Results": [
+     {
+      "Id": 1250101,
+      "Effect1": {
+       "type": 3,
+       "name": "GetPotential",
+       "params": [
+        103,
+        0
+       ]
+      }
+     },
+     {
+      "Id": 1250102,
+      "Effect1": {
+       "type": 14,
+       "name": "RecoveryHP",
+       "params": [
+        989991
+       ]
+      },
+      "Effect2": {
+       "type": 16,
+       "name": "NoIssue",
+       "params": [
+        1110101
+       ]
+      }
+     },
+     {
+      "Id": 1250103,
+      "Effect1": {
+       "type": 14,
+       "name": "RecoveryHP",
+       "params": [
+        989981
+       ]
+      },
+      "Effect2": {
+       "type": 16,
+       "name": "NoIssue",
+       "params": [
+        1110102
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "Id": 12502,
+    "Desc": "EventOptions.12502.1",
+    "EventOptionTag": [
+     6
+    ],
+    "DescText": "33%获得1个稀有潜能，33%恢复30%生命，33%损失50%生命",
+    "Tags": [
+     {
+      "id": 6,
+      "name": "稀有潜能"
+     }
+    ],
+    "Results": [
+     {
+      "Id": 1250201,
+      "Effect1": {
+       "type": 3,
+       "name": "GetPotential",
+       "params": [
+        104,
+        0
+       ]
+      }
+     },
+     {
+      "Id": 1250202,
+      "Effect1": {
+       "type": 14,
+       "name": "RecoveryHP",
+       "params": [
+        989992
+       ]
+      },
+      "Effect2": {
+       "type": 16,
+       "name": "NoIssue",
+       "params": [
+        1110101
+       ]
+      }
+     },
+     {
+      "Id": 1250203,
+      "Effect1": {
+       "type": 14,
+       "name": "RecoveryHP",
+       "params": [
+        989984
+       ]
+      },
+      "Effect2": {
+       "type": 16,
+       "name": "NoIssue",
+       "params": [
+        1110102
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "Id": 12503,
+    "Desc": "EventOptions.12503.1",
+    "EventOptionTag": [
+     2,
+     1,
+     18
+    ],
+    "DescText": "获得30<sprite name=item_11_small>",
+    "Tags": [
+     {
+      "id": 2,
+      "name": "标准"
+     },
+     {
+      "id": 1,
+      "name": "保守"
+     },
+     {
+      "id": 18,
+      "name": "辉光币"
+     }
+    ],
+    "Results": [
+     {
+      "Id": 1250301,
+      "Effect1": {
+       "type": 1,
+       "name": "GetStarCoin",
+       "params": [
+        30
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "Id": 126,
+  "OptionsRulesId": 126,
+  "Desc": "随机潜能",
+  "EventType": 4,
+  "GuaranteedMapId": 201114,
+  "RelatedNPCs": [
+   9133,
+   9172,
+   9173,
+   9174
+  ],
+  "Name": null,
+  "Options": [
+   {
+    "Id": 12601,
+    "Desc": "EventOptions.12601.1",
+    "EventOptionTag": [
+     4
+    ],
+    "DescText": "获得1个随机援护角色的普通潜能",
+    "Tags": [
+     {
+      "id": 4,
+      "name": "正确"
+     }
+    ],
+    "Results": [
+     {
+      "Id": 1260101,
+      "Effect1": {
+       "type": 3,
+       "name": "GetPotential",
+       "params": [
+        103,
+        2
+       ]
+      }
+     },
+     {
+      "Id": 1260102,
+      "Effect1": {
+       "type": 3,
+       "name": "GetPotential",
+       "params": [
+        103,
+        3
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "Id": 12602,
+    "Desc": "EventOptions.12602.1",
+    "DescText": "恢复20%生命",
+    "Tags": [],
+    "Results": [
+     {
+      "Id": 1260201,
+      "Effect1": {
+       "type": 14,
+       "name": "RecoveryHP",
+       "params": [
+        989991
+       ]
+      },
+      "Effect2": {
+       "type": 16,
+       "name": "NoIssue",
+       "params": [
+        1110101
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "Id": 127,
+  "OptionsRulesId": 127,
+  "Desc": "随机潜能&音符",
+  "EventType": 4,
+  "GuaranteedMapId": 201114,
+  "RelatedNPCs": [
+   9133,
+   9172,
+   9173,
+   9174
+  ],
+  "EventResType": 2,
+  "Name": null,
+  "Options": [
+   {
+    "Id": 12701,
+    "Desc": "EventOptions.12701.1",
+    "EventOptionTag": [
+     8
+    ],
+    "DescText": "获得1个随机援护角色潜能",
+    "Tags": [
+     {
+      "id": 8,
+      "name": "援护潜能"
+     }
+    ],
+    "Results": [
+     {
+      "Id": 1270101,
+      "Effect1": {
+       "type": 3,
+       "name": "GetPotential",
+       "params": [
+        101,
+        2
+       ]
+      }
+     },
+     {
+      "Id": 1270102,
+      "Effect1": {
+       "type": 3,
+       "name": "GetPotential",
+       "params": [
+        101,
+        3
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "Id": 12702,
+    "Desc": "EventOptions.12702.1",
+    "EventOptionTag": [
+     10
+    ],
+    "DescText": "获得5个随机音符",
+    "Tags": [
+     {
+      "id": 10,
+      "name": "随机音符"
+     }
+    ],
+    "Results": [
+     {
+      "Id": 1270201,
+      "Effect1": {
+       "type": 17,
+       "name": "GetRandomSubNodeSkill",
+       "params": [
+        5,
+        1
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "Id": 128,
+  "OptionsRulesId": 128,
+  "Desc": "随机潜能&货币",
+  "EventType": 4,
+  "GuaranteedMapId": 201114,
+  "RelatedNPCs": [
+   9133,
+   9172,
+   9173,
+   9174
+  ],
+  "Name": null,
+  "Options": [
+   {
+    "Id": 12801,
+    "Desc": "EventOptions.12801.1",
+    "EventOptionTag": [
+     8,
+     6
+    ],
+    "DescText": "获得1个随机援护角色的稀有潜能",
+    "Tags": [
+     {
+      "id": 8,
+      "name": "援护潜能"
+     },
+     {
+      "id": 6,
+      "name": "稀有潜能"
+     }
+    ],
+    "Results": [
+     {
+      "Id": 1280101,
+      "Effect1": {
+       "type": 3,
+       "name": "GetPotential",
+       "params": [
+        104,
+        2
+       ]
+      }
+     },
+     {
+      "Id": 1280102,
+      "Effect1": {
+       "type": 3,
+       "name": "GetPotential",
+       "params": [
+        104,
+        3
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "Id": 12802,
+    "Desc": "EventOptions.12802.1",
+    "EventOptionTag": [
+     18
+    ],
+    "DescText": "获得30<sprite name=item_11_small>",
+    "Tags": [
+     {
+      "id": 18,
+      "name": "辉光币"
+     }
+    ],
+    "Results": [
+     {
+      "Id": 1280201,
+      "Effect1": {
+       "type": 1,
+       "name": "GetStarCoin",
+       "params": [
+        30
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ }
+]

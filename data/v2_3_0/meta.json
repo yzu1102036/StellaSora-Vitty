@@ -1,0 +1,475 @@
+{
+ "package": "StellaSora StarTower roguelike — offline RL simulator development kit",
+ "scope": "StarTower (星塔肉鸽 / engine name FixedRoguelike, FormationEnterType=2) ONLY. Other tower modes (InfinityTower/ScoreBoss/TravelerDuel/WeekBoss/RegionBoss) are intentionally excluded.",
+ "data_version": "v2.3.0+calibration",
+ "extracted_at": "2026-12-27T11:52:19",
+ "source": {
+  "game_config": "StellaSoraData @ 1c6436d (Auto-Update TW[164], 2026-12-22) — CN/bin/*.json + CN/language/zh_CN/*.json",
+  "client_lua": "ss-lua @ 016dd2e (update: 2.3.0, 2026-12-24)",
+ "server_emulator": "Nebula @ bccdb91 (2026-12-25) — Java reference implementation of tower state machine/economy/drops",
+ "calibration_state_space": "StellaSora-Tower-Research (beichen24a1) Background/StateSpace.md — model state_space_e6_l49_npc_event_v3; working hypotheses (not ground truth), see CALIBRATION.md",
+ "calibration_empirical": "StellaSoraAutoTower (Yukikumo10/SuperVita) sim/calibration_report.md — 160 real runs, profile 1.0.0; validation targets + note-drop solve, see CALIBRATION.md",
+ "note": "v2.2.0->v2.3.0 added character 166 (小禾·圣夜, EET4/Class1), +29 potentials, +80 secondary skills, +8 discs; core tower mechanics UNCHANGED. +calibration layer: 8 SPEC corrections merged from real-run calibration (CALIBRATION.md §15); where conflict, CALIBRATION.md wins over Nebula inference."
+ },
+ "precision_constants": {
+  "IntFloatPrecision": {
+   "value": 0.0001,
+   "source": "ss-lua/Lua/GameCore/Data/ConfigData.lua:6",
+   "meaning": "Skill/buff coefficient raw integers are multiplied by 1e-4 to get the real ratio; UI then x100 and appends '%'. e.g. raw 540000 -> 0.54 -> '54%'. NOT 540%/5400%."
+  },
+  "percent_display": "raw * IntFloatPrecision * 100, append '%'"
+ },
+ "gameplay_constants": {
+ "initial_coins": {
+  "value": 200,
+  "source": "Config.StarTowerInitialCornNumber",
+  "confidence": "confirmed",
+  "calibrated_max_tech": 400,
+  "note": "Base 200 + tech EnterTowerGetCoins(eff11) nodes (+50/+100/+200 on different branches: 10103 pre None / 10403 pre[10301] / 10702 pre[10601,10602]). Max-tech calibrated default 400 (Tower-Research/SuperVita). Nebula omits base 200 (known bug); simulator MUST add it. See CALIBRATION.md §3."
+ },
+  "strengthen_machine_cost_array": {
+   "value": [
+    120,
+    180,
+    240,
+    320,
+    400,
+    600,
+    800
+   ],
+   "source": "Config.StrengthenMachineGoldConsume",
+   "confidence": "confirmed",
+  "note": "Base cost per successive use: 120,180,240,320,400,600,800. Node 10801 makes FIRST use of the WHOLE run free; node 30402 discounts each by 60 (30102 by 30) -> effective sequence 0,60,120,180,260,340,540,740. IMPORTANT: paidIndex RESETS to 0 on each new shop entry (only the run's very first use is free; free-use count does not reset). Paid tiers 60/120/180/260/340/540/740 cap. SuperVita 97/120 runs restart at 60 per shop. Nebula uses a linear approx that diverges from 4th use. See CALIBRATION.md §6.3."
+  },
+  "strengthen_machine_discount": {
+   "value": 60,
+   "source": "StarTowerGrowthNode.30402",
+   "confidence": "confirmed"
+  },
+  "post_battle_recovery": {
+   "value": {
+    "normal_prob": 100,
+    "elite_prob": 100,
+    "boss_prob": 100,
+    "final_boss_prob": 100,
+    "effect_id": 989970,
+    "elite_hp_energy_fraction": 0.5
+   },
+   "source": "Config (four Prob=100) + EffectValue.json:58286 (989971 Param1='0.5')",
+   "confidence": "confirmed",
+   "note": "100% PROBABILITY to trigger; elite restores 50% HP + 50% energy (NOT '100% heal')."
+  },
+  "build_auto_lock_score": {
+   "value": 5800,
+   "source": "Config",
+   "confidence": "confirmed"
+  },
+  "build_max_count": {
+   "value": 100,
+   "source": "Config",
+   "confidence": "confirmed"
+  },
+  "build_create_floor": {
+   "value": 1,
+   "source": "Config",
+   "confidence": "confirmed"
+  },
+  "team_level_cap": {
+   "value": 20,
+   "source": "StarTowerTeamExp.json (20 rows)",
+   "confidence": "confirmed"
+  },
+  "potential_max_level_normal": {
+   "value": 9,
+   "source": "Potential.BuildScore max 540 = 60*9",
+   "confidence": "confirmed"
+  },
+  "special_potential_per_char_cap": {
+   "value": 2,
+   "source": "client PotentialSelectCtrl / Nebula",
+   "confidence": "confirmed"
+  },
+  "note_score_per_level": {
+   "value": 15,
+   "source": "StarTowerBuild.calculateScore (Nebula)",
+   "confidence": "confirmed"
+  },
+  "concerto_score_per_level": {
+   "value": 120,
+   "source": "SecondarySkill.Score=120/level (Nebula calculateScore)",
+   "confidence": "confirmed"
+  },
+  "normal_potential_score_per_level": {
+   "value": 60,
+   "source": "Potential.BuildScore=60*level",
+   "confidence": "confirmed"
+  },
+  "special_potential_score": {
+   "value": 180,
+   "source": "Potential.BuildScore special=180 flat",
+   "confidence": "confirmed"
+  },
+  "build_score_formula": {
+   "value": "score = sum(potential.BuildScore) + sum(note_level*15) + sum(active_concerto.Score[120*level])",
+   "source": "Nebula StarTowerBuild.calculateScore",
+   "confidence": "confirmed"
+  },
+  "build_rank_thresholds": {
+   "value": {
+    "L31": 9000,
+    "L36": 10650,
+    "L40": 12000
+   },
+   "source": "StarTowerBuildRank.json (40 tiers)",
+   "confidence": "confirmed",
+   "note": "Community '保31/36级' = score>=9000/10650. Full 40-tier table in data/build_rank.json."
+  },
+  "ticket_reset": {
+   "value": "weekly Monday 00:00 (nWeek==1)",
+   "source": "PlayerStarTowerData.lua:824-831,745-775",
+   "confidence": "confirmed",
+   "note": "NOT daily. Cap = WorldClass.RewardLimit + tech nodes."
+  },
+  "note_primary_drop_probe": {
+   "value": 8000,
+   "source": "Config.SubNotePrimaryDropProbe",
+   "confidence": "confirmed",
+   "note": "8000 = probe weight for primary note drop; weighting algorithm not exported (see unknowns)."
+  },
+  "disc_extra_sub_slot_count": {
+   "value": 1,
+   "source": "Config",
+   "confidence": "confirmed"
+  },
+  "build_generator_note_budget": {
+   "value": {
+    "0": 80,
+    "1": 80,
+    "2": 80,
+    "3": 80,
+    "4": 80,
+    "5": 80,
+    "6": 90,
+    "7": 100,
+    "8": 100,
+    "9": 100
+   },
+   "source": "Config (v2.3.0)",
+   "confidence": "confirmed",
+   "note": "Out-of-run trial-build generator note budget by difficulty; changed in v2.3.0."
+  },
+  "first_pick_guaranteed_special": {
+   "value": true,
+   "source": "Nebula StarTowerBattleCase.java:83-95 ('always special')",
+   "confidence": "confirmed",
+   "note": "Floor-1 first potential pick AND first pick after each Boss are guaranteed SPECIAL; other picks ~12.5% special."
+  },
+ "shop_reroll_max": {
+  "value": 2,
+  "source": "StarTowerGrowthNode 20902 (unlock <=1) + 30601 (+1); SuperVita 53/53 runs",
+  "confidence": "confirmed",
+  "cost_per_reroll": 100,
+  "note": "Restock 100 coins/time, max 2/run (base 1 via node 20902 + node 30601 adds 1). SuperVita 53/53 observed deduct 100 (corrects community 50-coin assumption). Potential reroll governed by tech node 1 (ReRollPotential), cost 40 coins, unlimited (coin-bound). See CALIBRATION.md §5.2/§7."
+ },
+ "potential_reroll_cost": {
+  "value": 40,
+  "source": "Tower-Research StateSpace / SuperVita",
+  "confidence": "calibrated",
+  "note": "Potential reroll costs 40 coins, unlimited uses (coin-bound); not allowed when options contain a special potential. CALIBRATION.md §5.2."
+ },
+ "note_drop_base_calibrated": {
+  "value": { "normal": 3.47, "elite": 5.55, "boss": 7.97 },
+  "source": "SuperVita 160-run aligned-equation solve (72.48 base notes over 14 battle floors)",
+  "confidence": "calibrated",
+  "note": "Base note drop amounts; elite/boss exceed community prior range — treat as real-run calibrated but flag disputed. CALIBRATION.md §13."
+ },
+ "strengthen_plus2_pity": {
+  "value": "b_E(g,f)=min(3(f+1),10)/10 (3/10 -> 3/5 -> 9/10 -> 1), cap 5",
+  "source": "Tower-Research StateSpace (hidden counter pity)",
+  "confidence": "calibrated",
+  "note": "Strengthen +2 is a hidden-counter pity, NOT independent 30%. All-candidates 5->6 needs Bayesian posterior. CALIBRATION.md §6.1/§6.2/§10."
+ },
+ "event_105_gamble_pity": {
+  "value": "three-draw pity 30% -> 65% -> 100%, reset on win; stationary win rate 51.41%",
+  "source": "Tower-Research StateSpace (official); simplified single-run marginal 50/99",
+  "confidence": "calibrated",
+  "note": "Event 105 (650 gamble) appears only before F5. events.json 10502 placeholder filled per this. CALIBRATION.md §9.5."
+ }
+},
+ "room_type_map": {
+  "note": "StarTowerStage rows have NO explicit RoomType for battle rooms (default 0). Room semantics derived from Stage/Floor + GuaranteedMapId/GuaranteedMonsterPlanId and client BaseRoom/BattleRoom/EventRoom.",
+  "battle_normal": "LevelType 1 — normal monster room",
+  "battle_elite_boss": "LevelType 2 — elite/boss room (every 10th floor in InfinityTower; StarTower uses Stage/FloorSet)",
+  "event": "StarTowerEvent room (Treasure1/Strengthen2/Exchange3/Basics4 per starTowerEventType)",
+  "shop": "StarTowerShopGoods room",
+  "strengthen_machine": "强化机 room (cost array above)",
+  "potential_pick": "potential 3-choose-1 (after battle / special rooms)",
+  "note_pick": "note package selection",
+  "fate_card": "命运卡 room"
+ },
+ "decision_points": [
+  {
+   "id": "potential_select",
+   "action": "choose 1 of 3 potentials (or reroll)",
+   "legality": "special not rerollable; maxed potentials excluded; per-char special<=2"
+  },
+  {
+   "id": "potential_reroll",
+   "action": "reroll potential options",
+   "legality": "tech ReRollPotential unlocked; coins>=reroll cost; no special in options"
+  },
+  {
+   "id": "note_select",
+   "action": "choose note package",
+   "legality": "per drop group"
+  },
+  {
+   "id": "shop_buy",
+   "action": "buy goods",
+   "legality": "not sold out; coins>=price"
+  },
+  {
+   "id": "shop_reroll",
+   "action": "restock shop",
+   "legality": "restock count>0; coins>=100 & (final floor or coins>reserve)"
+  },
+  {
+   "id": "shop_entry",
+   "action": "enter shop vs strengthen machine first",
+   "legality": "final-floor 'spend all' / UpgradeFirst rules"
+  },
+  {
+   "id": "strengthen_machine",
+   "action": "use strengthen machine",
+   "legality": "unlocked (node 7); cost array; first-free/discount nodes"
+  },
+  {
+   "id": "event_select",
+   "action": "choose event option",
+   "legality": "one-time; quiz correct option always present; <=4 options sampled without replacement"
+  },
+  {
+   "id": "fate_card",
+   "action": "select/activate fate card",
+   "legality": "tech/event triggered; drop rate config=0 (see unknowns)"
+  },
+  {
+   "id": "leave_skip",
+   "action": "leave/skip optional room",
+   "legality": "mode-dependent"
+  }
+ ],
+ "enums_file": "data/enums.json (name->value maps extracted from GAME_ENUM_DEFINE.lua)",
+ "key_enums": {
+  "elementType": "WE1水 FE2火 SE3土 AE4风 LE5光 DE6暗 NONE7全 (INHERIT0)",
+  "BranchType": "Master1 Assist2 Common3 (potential branch / build slot)",
+  "charPotentialType": "Special1 Basics2",
+  "starTowerEventType": "Treasure1 Strengthen2 Exchange3 Basics4",
+  "starTowerOptionsEffect": "event Effect1 codes: GetStarCoin1 GetPotential3 GetFateCard4 ExpendStarCoin5 LossStarCoin6 ExpendPotential9 LossPotential10 LossFateCard11 ActivateFateCard12 StrengthenPotential13 RecoveryHP14 RecycleFateCard15 NoIssue16 GetRandomSubNodeSkill17 GetSpecificSubNodeSkill18 LossRandomSubNodeSkill19",
+  "towerGrowthEffect": "tech node Effect codes 0..35 (ReRollPotential1 ... StrengthStrengthMachine35); see enums.json",
+  "towerEventResType": "Common0 FateCard1 SubNoteSkill2 Potential3"
+ },
+ "unknowns_and_assumptions": [
+  {
+   "topic": "C# damage formula internals",
+   "status": "partition structure confirmed; multiplicative pipeline inferred",
+   "assumption": "use reconstructed pipeline (master doc §7.2); calibrate coefficients vs BattleThreshold"
+  },
+  {
+   "topic": "difficulty->monster level mapping",
+   "status": "in C#, not exported",
+   "assumption": "use FloorSet.MonsterLv + BornGroup substitution table"
+  },
+  {
+  "topic": "official event weights / floor conditions",
+  "status": "EventOptionsRules server-side; two competing calibrated models now available",
+  "assumption": "Tower-Research k-increment min(30k,100)/101 (F1/3/10/14/17 + 3 fixed events) OR SuperVita 30% post-battle event per room (11 rooms, expected 6.23 ~ observed 6.18). Competing hypotheses, see CALIBRATION.md §8.3/§14."
+  },
+  {
+   "topic": "multi-result event probabilities",
+   "status": "some text states 50/50 or 33x3; others silent",
+   "assumption": "uniform where unspecified [inferred]"
+  },
+  {
+   "topic": "note generation weighting",
+   "status": "Probe8000/WeightArea params exist; algorithm not exported",
+   "assumption": "uniform random Id (Nebula) or sensitivity analysis over WeightArea"
+  },
+  {
+   "topic": "fate card acquisition algorithm",
+   "status": "Config drop rate=0; Nebula unimplemented",
+   "assumption": "tech/event triggered only; distribution [not found]"
+  },
+  {
+   "topic": "Boss time-limit seconds",
+   "status": "StarTowerLimitReward table missing",
+   "assumption": "no time limit or parameterize"
+  },
+  {
+   "topic": "special-mode scoring weights",
+   "status": "StarTowerSpMode boolean switches; C# algorithm",
+   "assumption": "do not model special modes initially"
+  },
+  {
+  "topic": "shop discount stacking",
+  "status": "node text vs Nebula tier impl differ; Tower-Research E6 joint kernel available",
+  "assumption": "E6 joint kernel (Y/B ten-vote joint, X=min(2,Binom(4,0.65-0.05Y)), discount 4/8, D=min(2,Binom(3,p_D))); see CALIBRATION.md §7. Else follow Nebula tiers."
+  },
+  {
+  "topic": "base note drop probability",
+  "status": "Nebula base 1.0 (guaranteed); SuperVita calibrated base amounts normal 3.47 / elite 5.55 / boss 7.97",
+  "assumption": "use calibrated drop amounts (CALIBRATION.md §13); tech bonus nodes inactive at low difficulty"
+  }
+ ],
+ "nebula_known_bugs": [
+  "strengthen machine cost linear approx (use official array)",
+  "initial coins missing base 200",
+  "elite exp always 100 (official stage2+ = 200)",
+  "new-potential detection bug (getItemCount==0 always true)",
+  "tech unlock ignores PreNodes/group-lock/world-class",
+  "node trigger-count caps / note weighting / fate-card algorithm unimplemented",
+  "scratch-card 10802 impl +30 (desc +50)",
+  "event pool only 13/28; option effects hardcoded switch diverges from EventResult (103/10401 TODO, 106 no HP deduct)",
+  "map generation skipped (receives client MapId)",
+  "ticket weekly cap simplified to base 2000 (official = WorldClass.RewardLimit + tech)",
+  "affinity +100 skips weekly cap"
+ ],
+ "config_constants": {
+  "InfinityTowerSeasonPrevLevelId": 11090,
+  "InfinityTowerSeasonEndRemindTime": 24,
+  "StarTowerReconnMaxCnt": 99999,
+  "FateCardDropBasicProb": 0,
+  "FateCardDropIncrementProb": 0,
+  "FateCardDropCountMax": 0,
+  "FateCardGiveUpCompensation": {
+   "11": 30
+  },
+  "HighRiskRoomWeightList": [
+   30,
+   70
+  ],
+  "HighRiskRoomAppearMinFloor": 99,
+  "EndOfBossBattleRecoveryHPEffectId": 989970,
+  "StrengthenMachineGoldConsume": [
+   120,
+   180,
+   240,
+   320,
+   400,
+   600,
+   800
+  ],
+  "EndOfBossBattleRecoveryHPProb": 100,
+  "StarTowerBuildNumberMax": 100,
+  "StarTowerBuildAutoLockScore": 5800,
+  "StarTowerBuildTransformParas": [
+   100,
+   3,
+   100
+  ],
+  "StarTowerFloorOfCreateBuild": 1,
+  "StarTowerHistoryMapLimit": 3,
+  "StarTowerPlayerVoiceDelay": 0.5,
+  "StarTowerBuildDeleteReturnItemId": 12,
+  "EliteBattleRoomAppearRecoveryHPProb": 100,
+  "EndOfEliteBattleRecoveryHPEffectId": 989970,
+  "DangerRoomAppearRecoveryHPProb": 100,
+  "EndOfDangerBattleRecoveryHPEffectId": 989970,
+  "HorrorRoomAppearRecoveryHPProb": 100,
+  "EndOfHorrorBattleRecoveryHPEffectId": 989970,
+  "BuildPassiveSkillRarityScores": [
+   200,
+   150,
+   100,
+   100,
+   100
+  ],
+  "StarTowerInitialCornNumber": 200,
+  "StarTowerDiscExtraSubSlotCount": 1,
+  "SubNoteSkillGroupNumber": 3,
+  "SubNotePrimaryDropProbe": 8000,
+  "SubNotePrimaryWeightArea": [
+   100,
+   150
+  ],
+  "SubNoteSecondaryWeightArea": [
+   100,
+   200
+  ],
+  "TowerVitaOptionMax": 5,
+  "TowerVitaEnergyId": 42,
+  "TowerVitaEnergyMax": 10000,
+  "TowerVitaEnergyPurchasedPrice": [
+   2,
+   10
+  ],
+  "TowerVitaEnergyPurchasedValue": 3000,
+  "TowerVitaEachActionConsumedEnergy": 15,
+  "BuildModifierScoreMin": 5800,
+  "BuildPotentialModifierItem": [
+   35012,
+   1
+  ],
+  "BuildPotentialModifierPointMax": 5,
+  "BuildNoteModifierItem": [
+   35013,
+   1
+  ],
+  "BuildNoteModifierPointMax": 15,
+  "BuildGeneratorDifficultyToNoteCount": {
+   "0": 80,
+   "1": 80,
+   "2": 80,
+   "3": 80,
+   "4": 80,
+   "5": 80,
+   "6": 90,
+   "7": 100,
+   "8": 100,
+   "9": 100
+  },
+  "BuildGeneratorConsumeItem": [
+   30,
+   2
+  ],
+  "BuildGeneratorMasterPotentialTypeCount": 8,
+  "BuildGeneratorAssistPotentialTypeCount": 7,
+  "TowerExtraRewardItemId": 33001,
+  "TowerExtraRewardQuantityWithWeight": {
+   "0": 80,
+   "1": 10,
+   "2": 10
+  },
+  "TowerExtraRewardWeeklyLimit": 10,
+  "StarTowerGrowthItemIds": 51,
+  "FateCardBookToVampireTalentPoint": 5,
+  "VampireAutoSelectFateCardTime": 3,
+  "DiscStrengthenGoldFactor": [
+   250,
+   250,
+   250,
+   250,
+   250
+  ],
+  "DiscRarityLimitBreakMax": [
+   5,
+   5,
+   5,
+   5,
+   5
+  ],
+  "DiscStoryReadLimit": 1,
+  "DiscSubNoteSkillMaxLevel": 99,
+  "DiscL2dUnlock": 2,
+  "DiscAVGStoryReadLimit": 2,
+  "DormFurnitureBuildDisItemId": 701,
+  "PotentialShowDetail": 1,
+  "NewPlayerStarTowerTicket": 3,
+  "SelectRole_InfinityTower": "SelectRole_InfinityTower",
+  "DiscDragThreshold": 200,
+  "PotentialPreselectionMaxCount": 50,
+  "PotentialPreselectionMaxLevel": 6,
+  "PotentialAllSwitchRecomm": 1
+ },
+ "manifest": "_manifest.json (per-file row counts + source table names)"
+}

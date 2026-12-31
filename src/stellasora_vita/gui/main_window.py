@@ -1,0 +1,960 @@
+"""Flagship Windows 11 Fluent GUI (PySide6-Fluent-Widgets) for StellaSora-Vita.
+
+Features:
+- Frameless Windows 11 Mica glass window with integrated title bar.
+- Step 1 -> Step 2 -> Step 3 clear card layout, zero emoji clutter, vector FluentIcons.
+- Single source of truth: paste game preset code, pick party 1..6 (persists only last state).
+- Modern SwitchButtons, clean 2-row Step 3 (zero button overflow), morphing Green/Red button.
+- Pure-capsule floating HUD + optional Windows bottom-right toast notification on run completion.
+- Official 5-tier record color badges (彩/金/紫/蓝/绿) matching data/v2_3_0/build_rank.json.
+"""
+
+from __future__ import annotations
+
+import json
+import os
+import sys
+from collections.abc import Callable
+from pathlib import Path
+from typing import Any
+
+from PySide6.QtCore import Qt, Signal
+from PySide6.QtWidgets import (
+    QApplication,
+    QButtonGroup,
+    QFrame,
+    QHBoxLayout,
+    QLabel,
+    QPushButton,
+    QSizePolicy,
+    QSpinBox,
+    QStackedWidget,
+    QStyle,
+    QSystemTrayIcon,
+    QVBoxLayout,
+    QWidget,
+)
+from qfluentwidgets import (
+    BodyLabel,
+    CardWidget,
+    FluentIcon,
+    IconWidget,
+    InfoBar,
+    InfoBarPosition,
+    LineEdit,
+    MessageBox,
+    PlainTextEdit,
+    PrimaryPushButton,
+    PushButton,
+    SegmentedWidget,
+    SmoothScrollArea,
+    StrongBodyLabel,
+    SwitchButton,
+    TogglePushButton,
+    ToolButton,
+    TransparentPushButton,
+)
+from qframelesswindow import FramelessWindow, StandardTitleBar
+
+from stellasora_vita.gui.backdrop import relaunch_gui_as_admin
+from stellasora_vita.gui.hud import FloatingHudWindow
+from stellasora_vita.maa_bridge import resolve_user_data_root
+from stellasora_vita.service import (
+    TowerJobManager,
+    TowerRunRequest,
+    check_environment,
+    decode_preset_info,
+    default_log_dir,
+    inspect_checkpoint,
+    parse_recent_reports,
+)
+
+# Brand configuration
+APP_BRAND_NAME = "维维塔 / Vitty"
+
+_EXTRA_QSS = """
+QLabel#BrandLogo {
+    background-color: #2563eb;
+    color: #ffffff;
+    font-weight: 800;
+    font-size: 11px;
+    border-radius: 6px;
+    padding: 3px 7px;
+}
+QLabel#BrandName {
+    font-size: 14px;
+    font-weight: 700;
+    color: #0f172a;
+}
+QLabel#StepBadge1 {
+    background-color: rgba(16, 185, 129, 28);
+    color: #047857;
+    border: 1px solid rgba(16, 185, 129, 100);
+    border-radius: 6px;
+    padding: 3px 10px;
+    min-height: 20px;
+    font-size: 12px;
+    font-weight: 700;
+}
+QLabel#StepBadge2 {
+    background-color: rgba(37, 99, 235, 24);
+    color: #1d4ed8;
+    border: 1px solid rgba(37, 99, 235, 95);
+    border-radius: 6px;
+    padding: 3px 10px;
+    min-height: 20px;
+    font-size: 12px;
+    font-weight: 700;
+}
+QLabel#StepBadge3 {
+    background-color: rgba(217, 119, 6, 26);
+    color: #b45309;
+    border: 1px solid rgba(217, 119, 6, 100);
+    border-radius: 6px;
+    padding: 3px 10px;
+    min-height: 20px;
+    font-size: 12px;
+    font-weight: 700;
+}
+QLabel#MainRoleTag {
+    background-color: #eff6ff;
+    color: #1d4ed8;
+    border: 1px solid #bfdbfe;
+    border-radius: 5px;
+    padding: 2px 8px;
+    min-height: 18px;
+    font-size: 11px;
+    font-weight: 700;
+}
+QFrame#PreviewStrip {
+    background-color: rgba(248, 250, 252, 220);
+    border: 1px solid rgba(203, 213, 225, 180);
+    border-radius: 8px;
+}
+QFrame#ReportRow {
+    background-color: rgba(248, 250, 252, 230);
+    border: 1px solid rgba(226, 232, 240, 220);
+    border-radius: 8px;
+}
+QFrame#CheckpointBanner {
+    background-color: #fffbeb;
+    border: 1px solid #f59e0b;
+    border-radius: 8px;
+}
+QSpinBox#RunsSpin {
+    background-color: #ffffff;
+    color: #0f172a;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    padding: 3px 4px;
+    font-size: 13px;
+    font-weight: 700;
+}
+QPushButton#ActionStart {
+    background: qlineargradient(x1:0,y1:0,x2:1,y2:0, stop:0 #059669, stop:1 #10b981);
+    color: #ffffff;
+    border: none;
+    border-radius: 9px;
+    padding: 10px 20px;
+    font-size: 14px;
+    font-weight: 700;
+}
+QPushButton#ActionStart:hover {
+    background: qlineargradient(x1:0,y1:0,x2:1,y2:0, stop:0 #047857, stop:1 #059669);
+}
+QPushButton#ActionStart:disabled {
+    background: #cbd5e1;
+    color: #64748b;
+}
+QPushButton#ActionStop {
+    background: qlineargradient(x1:0,y1:0,x2:1,y2:0, stop:0 #dc2626, stop:1 #ef4444);
+    color: #ffffff;
+    border: none;
+    border-radius: 9px;
+    padding: 10px 20px;
+    font-size: 14px;
+    font-weight: 700;
+}
+QPushButton#ActionStop:hover {
+    background: qlineargradient(x1:0,y1:0,x2:1,y2:0, stop:0 #b91c1c, stop:1 #dc2626);
+}
+"""
+
+
+def _record_tier_style(score: int, level: int) -> tuple[str, str]:
+    """Return ``(badge_prefix, stylesheet)`` matching official ``build_rank.json`` tiers.
+
+    Pure gradient styling with no emojis:
+    - Rarity 1 (Lv.31+ / >=9000): 彩录 (Rainbow multi-stop gradient)
+    - Rarity 2 (Lv.21..30 / 5800..8999): 金录 (Gold)
+    - Rarity 3 (Lv.11..20 / 4000..5799): 紫录 (Purple)
+    - Rarity 4 (Lv.6..10 / 2300..3999): 蓝录 (Blue)
+    - Rarity 5 (Lv.1..5 / <2300): 绿录 (Green)
+    """
+    if score >= 9000 or level >= 31:
+        return (
+            "",
+            "background: qlineargradient(x1:0,y1:0,x2:1,y2:0, "
+            "stop:0 #fecdd3, stop:0.25 #fef08a, stop:0.5 #bbf7d0, stop:0.75 #bae6fd, stop:1 #e9d5ff);"
+            "color: #4c1d95; border: 1px solid #db2777; border-radius: 6px;"
+            "padding: 2px 11px; font-family: Consolas; font-size: 12px; font-weight: 800;",
+        )
+    if score >= 5800 or level >= 21:
+        return (
+            "",
+            "background: qlineargradient(x1:0,y1:0,x2:1,y2:0, stop:0 #fef3c7, stop:1 #fcd34d);"
+            "color: #92400e; border: 1.5px solid #f59e0b; border-radius: 6px;"
+            "padding: 2px 11px; font-family: Consolas; font-size: 12px; font-weight: 800;",
+        )
+    if score >= 4000 or level >= 11:
+        return (
+            "",
+            "background-color: #f3e8ff; color: #7e22ce; border: 1.5px solid #a855f7; border-radius: 6px;"
+            "padding: 2px 11px; font-family: Consolas; font-size: 12px; font-weight: 800;",
+        )
+    if score >= 2300 or level >= 6:
+        return (
+            "",
+            "background-color: #e0f2fe; color: #0369a1; border: 1.5px solid #38bdf8; border-radius: 6px;"
+            "padding: 2px 11px; font-family: Consolas; font-size: 12px; font-weight: 800;",
+        )
+    return (
+        "",
+        "background-color: #dcfce7; color: #15803d; border: 1.5px solid #4ade80; border-radius: 6px;"
+        "padding: 2px 11px; font-family: Consolas; font-size: 12px; font-weight: 800;",
+    )
+
+
+class MainWindow(FramelessWindow):
+    """Frameless Win11 Fluent Mica window with Step 1->2->3 workflow."""
+
+    _event_received = Signal(str, dict)
+
+    def __init__(
+        self,
+        *,
+        job_manager: TowerJobManager | None = None,
+        env_checker: Callable[[], dict[str, Any]] | None = None,
+        log_dir: Path | None = None,
+        state_path: Path | None = None,
+    ) -> None:
+        super().__init__()
+        self._log_dir = Path(log_dir) if log_dir is not None else default_log_dir()
+        self._state_path = (
+            Path(state_path)
+            if state_path is not None
+            else (resolve_user_data_root() / "config" / "gui_last_state.json")
+        )
+        self._manager = job_manager or TowerJobManager(log_dir=self._log_dir)
+        self._env_checker = env_checker or check_environment
+        self._preset_valid = False
+        self._checkpoint_resumable = False
+        self._is_running = False
+        self._selected_party = 1
+        self._drawer_expanded = True
+        self._expanded_height = 670
+        self._loading_state = False
+        self._run_completed_count = 0
+        self._run_total_count = 1
+        self._last_notified_report_ts = ""
+
+        self.setTitleBar(StandardTitleBar(self))
+        self.titleBar.titleLabel.hide()
+        self.setWindowTitle(APP_BRAND_NAME)
+        self.resize(700, 670)
+        self.setMinimumWidth(660)
+        self.setStyleSheet(_EXTRA_QSS)
+
+        # Enable native Win11 Mica backdrop on live Windows desktop (skip offscreen tests)
+        if sys.platform == "win32" and os.environ.get("QT_QPA_PLATFORM") != "offscreen":
+            try:
+                self.windowEffect.setMicaEffect(self.winId(), isDarkMode=False)
+            except Exception:
+                pass
+
+        self.hud = FloatingHudWindow()
+        self.hud.stop_requested.connect(self._on_stop_clicked)
+        self.hud.expand_requested.connect(self._restore_from_hud)
+
+        self._tray_icon: QSystemTrayIcon | None = None
+        if QSystemTrayIcon.isSystemTrayAvailable():
+            tray = QSystemTrayIcon(self)
+            tray.setIcon(self.style().standardIcon(QStyle.StandardPixmap.SP_ComputerIcon))
+            tray.setToolTip(APP_BRAND_NAME)
+            tray.show()
+            self._tray_icon = tray
+
+        self._build_ui()
+        self._event_received.connect(self._handle_job_event)
+        self._manager.add_listener(self._on_manager_event)
+
+        self._load_last_state()
+        self.refresh_environment()
+        self.refresh_reports()
+        self._refresh_controls()
+
+    # ------------------------------------------------------------------
+    # UI layout
+    # ------------------------------------------------------------------
+    def _build_ui(self) -> None:
+        root = QVBoxLayout(self)
+        root.setContentsMargins(18, 6, 18, 16)
+        root.setSpacing(12)
+        self._body_layout = root
+
+        # Top brand bar vertically centered with StandardTitleBar controls
+        top_row = QHBoxLayout()
+        top_row.setContentsMargins(0, 0, 140, 2)
+        top_row.setSpacing(8)
+        top_row.setAlignment(Qt.AlignmentFlag.AlignVCenter)
+        self.brand_name_label = QLabel(APP_BRAND_NAME)
+        self.brand_name_label.setObjectName("BrandName")
+        top_row.addWidget(self.brand_name_label)
+        top_row.addStretch(1)
+
+        self.to_hud_btn = TransparentPushButton(FluentIcon.MINIMIZE, "切回悬浮窗")
+        self.to_hud_btn.setVisible(False)
+        self.to_hud_btn.clicked.connect(self._minimize_to_hud)
+        top_row.addWidget(self.to_hud_btn)
+
+        self.tutorial_btn = TransparentPushButton(FluentIcon.HELP, "使用教程")
+        self.tutorial_btn.clicked.connect(self._show_tutorial_dialog)
+        top_row.addWidget(self.tutorial_btn)
+        root.addLayout(top_row)
+
+        # Step 1: Environment Card
+        step1 = CardWidget(self)
+        s1_lay = QHBoxLayout(step1)
+        s1_lay.setContentsMargins(16, 12, 14, 12)
+        s1_lay.setSpacing(10)
+
+        b1 = QLabel("第1步")
+        b1.setObjectName("StepBadge1")
+        self.env_icon = IconWidget(FluentIcon.INFO, step1)
+        self.env_icon.setFixedSize(16, 16)
+        self.env_status_label = BodyLabel("检测中...", step1)
+        self.env_status_label.setWordWrap(True)
+
+        self.admin_relaunch_btn = PrimaryPushButton(FluentIcon.CERTIFICATE, "以管理员重启", step1)
+        self.admin_relaunch_btn.setVisible(False)
+        self.admin_relaunch_btn.clicked.connect(self._on_relaunch_admin)
+
+        self.env_refresh_btn = ToolButton(FluentIcon.SYNC, step1)
+        self.env_refresh_btn.setToolTip("重新检测")
+        self.env_refresh_btn.clicked.connect(self.refresh_environment)
+
+        s1_lay.addWidget(b1)
+        s1_lay.addWidget(self.env_icon)
+        s1_lay.addWidget(self.env_status_label, 1)
+        s1_lay.addWidget(self.admin_relaunch_btn)
+        s1_lay.addWidget(self.env_refresh_btn)
+        root.addWidget(step1)
+
+        # Step 2: Preset & Party Slot Card
+        step2 = CardWidget(self)
+        s2_lay = QVBoxLayout(step2)
+        s2_lay.setContentsMargins(16, 14, 16, 14)
+        s2_lay.setSpacing(10)
+
+        s2_hdr = QHBoxLayout()
+        b2 = QLabel("第2步")
+        b2.setObjectName("StepBadge2")
+        t2 = StrongBodyLabel("导入预设 & 选择编队", step2)
+        s2_hdr.addWidget(b2)
+        s2_hdr.addWidget(t2)
+        s2_hdr.addStretch(1)
+        s2_lay.addLayout(s2_hdr)
+
+        inp_row = QHBoxLayout()
+        inp_row.setSpacing(8)
+        self.preset_input = LineEdit(step2)
+        self.preset_input.setPlaceholderText("粘贴游戏内导出的潜能预设码")
+        self.preset_input.setClearButtonEnabled(True)
+        self.preset_input.textChanged.connect(self._on_preset_changed)
+
+        self.paste_btn = PushButton(FluentIcon.PASTE, "粘贴", step2)
+        self.paste_btn.clicked.connect(self._on_paste_clicked)
+        inp_row.addWidget(self.preset_input, 1)
+        inp_row.addWidget(self.paste_btn)
+        s2_lay.addLayout(inp_row)
+
+        preview_box = QFrame(step2)
+        preview_box.setObjectName("PreviewStrip")
+        pv_lay = QHBoxLayout(preview_box)
+        pv_lay.setContentsMargins(12, 8, 12, 8)
+        pv_lay.setSpacing(8)
+        self.main_role_tag = QLabel("主控")
+        self.main_role_tag.setObjectName("MainRoleTag")
+        self.main_role_tag.setVisible(False)
+        self.preview_label = QLabel("等待粘贴预设码")
+        self.preview_label.setStyleSheet("color: #64748b; font-size: 12px;")
+        pv_lay.addWidget(self.main_role_tag)
+        pv_lay.addWidget(self.preview_label, 1)
+        s2_lay.addWidget(preview_box)
+
+        slot_row = QHBoxLayout()
+        slot_row.setSpacing(8)
+        self.party_group = QButtonGroup(self)
+        self.party_group.setExclusive(True)
+        self.party_buttons: dict[int, TogglePushButton] = {}
+        for slot in range(1, 7):
+            btn = TogglePushButton(f"编队 {slot}", step2)
+            if slot == 1:
+                btn.setChecked(True)
+            self.party_group.addButton(btn, slot)
+            self.party_buttons[slot] = btn
+            slot_row.addWidget(btn, 1)
+        self.party_group.idClicked.connect(self._on_party_selected)
+        s2_lay.addLayout(slot_row)
+        root.addWidget(step2)
+
+        # Step 3: Clean 3-row Settings Card (header + evenly spaced toggles + action button)
+        step3 = CardWidget(self)
+        s3_lay = QVBoxLayout(step3)
+        s3_lay.setContentsMargins(16, 14, 16, 14)
+        s3_lay.setSpacing(12)
+
+        # Row 1: Step badge + title on left, Runs stepper on right
+        s3_hdr = QHBoxLayout()
+        s3_hdr.setSpacing(10)
+        b3 = QLabel("第3步")
+        b3.setObjectName("StepBadge3")
+        t3 = StrongBodyLabel("启动设置", step3)
+        s3_hdr.addWidget(b3)
+        s3_hdr.addWidget(t3)
+        s3_hdr.addStretch(1)
+
+        s3_hdr.addWidget(BodyLabel("运行局数", step3))
+        self.runs_dec_btn = ToolButton(FluentIcon.REMOVE, step3)
+        self.runs_dec_btn.setFixedSize(28, 28)
+        self.runs_spin = QSpinBox(step3)
+        self.runs_spin.setObjectName("RunsSpin")
+        self.runs_spin.setRange(1, 99)
+        self.runs_spin.setValue(1)
+        self.runs_spin.setButtonSymbols(QSpinBox.ButtonSymbols.NoButtons)
+        self.runs_spin.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        self.runs_spin.setFixedSize(46, 28)
+        self.runs_inc_btn = ToolButton(FluentIcon.ADD, step3)
+        self.runs_inc_btn.setFixedSize(28, 28)
+        self.runs_dec_btn.clicked.connect(lambda: self.runs_spin.setValue(max(1, self.runs_spin.value() - 1)))
+        self.runs_inc_btn.clicked.connect(lambda: self.runs_spin.setValue(min(99, self.runs_spin.value() + 1)))
+        self.runs_spin.valueChanged.connect(lambda _: self._save_last_state())
+
+        stepper_lay = QHBoxLayout()
+        stepper_lay.setSpacing(4)
+        stepper_lay.addWidget(self.runs_dec_btn)
+        stepper_lay.addWidget(self.runs_spin)
+        stepper_lay.addWidget(self.runs_inc_btn)
+        s3_hdr.addLayout(stepper_lay)
+        s3_lay.addLayout(s3_hdr)
+
+        # Row 2: 2 spacious toggle switches (clean & zero clutter)
+        s3_toggles = QHBoxLayout()
+        s3_toggles.setSpacing(28)
+        self.abort_650_switch = self._make_switch("650 未中重开", False, step3)
+        self.notify_switch = self._make_switch("完成通知", True, step3)
+        for lbl, sw in (
+            ("650 未中重开", self.abort_650_switch),
+            ("完成通知", self.notify_switch),
+        ):
+            grp = QHBoxLayout()
+            grp.setSpacing(8)
+            lbl_w = BodyLabel(lbl, step3)
+            lbl_w.setMinimumWidth(lbl_w.sizeHint().width() + 4)
+            grp.addWidget(lbl_w)
+            grp.addWidget(sw)
+            s3_toggles.addLayout(grp)
+        s3_toggles.addStretch(1)
+        s3_lay.addLayout(s3_toggles)
+
+        # Row 3: Clean green/red morphing primary button + smart hidden Resume button
+        action_row = QHBoxLayout()
+        action_row.setSpacing(10)
+        self.action_btn = QPushButton(" 开始爬塔", step3)
+        self.action_btn.setObjectName("ActionStart")
+        self.action_btn.setIcon(FluentIcon.PLAY.icon(color="#ffffff"))
+        self.action_btn.setMinimumHeight(42)
+        self.action_btn.setCursor(Qt.CursorShape.PointingHandCursor)
+        self.action_btn.clicked.connect(self._on_action_clicked)
+
+        self.resume_btn = PushButton(FluentIcon.HISTORY, "继续上次进度", step3)
+        self.resume_btn.setMinimumHeight(42)
+        self.resume_btn.setCursor(Qt.CursorShape.PointingHandCursor)
+        self.resume_btn.setVisible(False)
+        self.resume_btn.clicked.connect(self._on_resume_clicked)
+
+        action_row.addWidget(self.action_btn, 2)
+        action_row.addWidget(self.resume_btn, 1)
+        s3_lay.addLayout(action_row)
+        root.addWidget(step3)
+
+        # Bottom Collapsible Drawer: SegmentedWidget (最近战报 | 实时日志)
+        self.drawer_card = CardWidget(self)
+        d_lay = QVBoxLayout(self.drawer_card)
+        d_lay.setContentsMargins(14, 10, 14, 10)
+        d_lay.setSpacing(8)
+        d_lay.setAlignment(Qt.AlignmentFlag.AlignTop)
+
+        d_hdr = QHBoxLayout()
+        self.drawer_pivot = SegmentedWidget(self.drawer_card)
+        self.drawer_pivot.addItem("reports", "最近战报", onClick=lambda: self._select_drawer_tab(0))
+        self.drawer_pivot.addItem("logs", "实时日志", onClick=lambda: self._select_drawer_tab(1))
+        self.drawer_pivot.setCurrentItem("reports")
+
+        self.collapse_drawer_btn = TransparentPushButton(FluentIcon.UP, "收起", self.drawer_card)
+        self.collapse_drawer_btn.clicked.connect(self._toggle_drawer)
+
+        d_hdr.addWidget(self.drawer_pivot)
+        d_hdr.addStretch(1)
+        d_hdr.addWidget(self.collapse_drawer_btn)
+        d_lay.addLayout(d_hdr)
+
+        self.drawer_stack = QStackedWidget(self.drawer_card)
+
+        self.reports_scroll = SmoothScrollArea(self.drawer_card)
+        self.reports_scroll.setWidgetResizable(True)
+        self.reports_scroll.setMinimumHeight(140)
+        self.reports_scroll.setStyleSheet("QScrollArea { background: transparent; border: none; }")
+        self.reports_container = QWidget()
+        self.reports_container.setStyleSheet("background: transparent;")
+        self.reports_layout = QVBoxLayout(self.reports_container)
+        self.reports_layout.setContentsMargins(0, 0, 6, 0)
+        self.reports_layout.setSpacing(6)
+        self.reports_scroll.setWidget(self.reports_container)
+        self.drawer_stack.addWidget(self.reports_scroll)
+
+        self.log_view = PlainTextEdit(self.drawer_card)
+        self.log_view.setReadOnly(True)
+        self.log_view.setMaximumBlockCount(400)
+        self.log_view.setMinimumHeight(140)
+        self.drawer_stack.addWidget(self.log_view)
+
+        d_lay.addWidget(self.drawer_stack, 1)
+        root.addWidget(self.drawer_card, 1)
+
+        self._bottom_spacer = QWidget(self)
+        self._bottom_spacer.setStyleSheet("background: transparent;")
+        self._bottom_spacer.setVisible(False)
+        root.addWidget(self._bottom_spacer, 0)
+
+    def _make_switch(self, _label: str, default: bool, parent: QWidget) -> SwitchButton:
+        sw = SwitchButton(parent)
+        sw.setOnText("")
+        sw.setOffText("")
+        sw.setFixedWidth(44)
+        sw.setChecked(default)
+        sw.checkedChanged.connect(lambda _: self._save_last_state())
+        return sw
+
+    # ------------------------------------------------------------------
+    # State persistence (last-used only) & Preset decoding
+    # ------------------------------------------------------------------
+    def _load_last_state(self) -> None:
+        if not self._state_path.is_file():
+            return
+        self._loading_state = True
+        try:
+            data = json.loads(self._state_path.read_text(encoding="utf-8"))
+            if not isinstance(data, dict):
+                return
+            slot = int(data.get("party_index", 1))
+            if slot in self.party_buttons:
+                self._selected_party = slot
+                self.party_buttons[slot].setChecked(True)
+            self.runs_spin.setValue(max(1, min(99, int(data.get("runs", 1)))))
+            self.abort_650_switch.setChecked(bool(data.get("enable_650_abort", False)))
+            self.notify_switch.setChecked(bool(data.get("notify_on_complete", True)))
+            code = str(data.get("preset_code") or "").strip()
+            if code:
+                self.preset_input.setText(code)
+        except Exception:
+            pass
+        finally:
+            self._loading_state = False
+
+    def _save_last_state(self) -> None:
+        if self._loading_state:
+            return
+        try:
+            self._state_path.parent.mkdir(parents=True, exist_ok=True)
+            payload = {
+                "preset_code": self.preset_input.text().strip(),
+                "party_index": int(self._selected_party),
+                "runs": int(self.runs_spin.value()),
+                "enable_650_abort": bool(self.abort_650_switch.isChecked()),
+                "notify_on_complete": bool(self.notify_switch.isChecked()),
+            }
+            self._state_path.write_text(
+                json.dumps(payload, ensure_ascii=False, indent=2),
+                encoding="utf-8",
+            )
+        except Exception:
+            pass
+
+    def _on_party_selected(self, slot: int) -> None:
+        self._selected_party = int(slot)
+        self._save_last_state()
+
+    def _on_paste_clicked(self) -> None:
+        cb = QApplication.clipboard()
+        if cb is not None:
+            txt = cb.text().strip()
+            if txt:
+                self.preset_input.setText(txt)
+
+    def _on_preset_changed(self, text: str) -> None:
+        cleaned = text.strip()
+        if not cleaned:
+            self._preset_valid = False
+            self._checkpoint_resumable = False
+            self.main_role_tag.setVisible(False)
+            self.preview_label.setText("等待粘贴预设码")
+            self.preview_label.setStyleSheet("color: #64748b; font-size: 12px;")
+            self._refresh_controls()
+            return
+
+        try:
+            info = decode_preset_info(cleaned)
+        except ValueError as exc:
+            self._preset_valid = False
+            self._checkpoint_resumable = False
+            self.main_role_tag.setVisible(False)
+            self.preview_label.setText(str(exc))
+            self.preview_label.setStyleSheet("color: #dc2626; font-size: 12px; font-weight: 600;")
+            self._refresh_controls()
+            return
+
+        self._preset_valid = True
+        names = [tk["name"] for tk in info["trekkers"]]
+        self.main_role_tag.setVisible(True)
+        self.preview_label.setText("  ·  ".join(names))
+        self.preview_label.setStyleSheet("color: #0f172a; font-size: 13px; font-weight: 700;")
+        self._save_last_state()
+        cp = inspect_checkpoint(self._log_dir, preset_code=cleaned)
+        self._checkpoint_resumable = bool(cp.get("available") and cp.get("has_progress"))
+        self._refresh_controls()
+
+    # ------------------------------------------------------------------
+    # Environment, Tutorial, Reports & Drawer
+    # ------------------------------------------------------------------
+    def refresh_environment(self) -> None:
+        try:
+            env = self._env_checker()
+        except Exception as exc:
+            self.env_icon.setIcon(FluentIcon.CANCEL)
+            self.env_status_label.setText(f"检测异常：{exc}")
+            self.admin_relaunch_btn.setVisible(False)
+            return
+
+        self.admin_relaunch_btn.setVisible(bool(env.get("admin_mismatch")))
+        issues = env.get("issues") or []
+        if env.get("ready_to_run") and not issues:
+            win = env.get("xtlr_window") or {}
+            w, h = win.get("client_width", 0), win.get("client_height", 0)
+            self.env_icon.setIcon(FluentIcon.ACCEPT)
+            self.env_status_label.setText(f"已连接 xtlr.exe · {w}×{h} · 权限正常")
+        elif env.get("ready_to_run"):
+            win = env.get("xtlr_window") or {}
+            w, h = win.get("client_width", 0), win.get("client_height", 0)
+            self.env_icon.setIcon(FluentIcon.INFO)
+            if env.get("resolution_status") == "non_1080p_warning" and w and h:
+                self.env_status_label.setText(f"已连接 xtlr.exe · {w}×{h}（16:9 兼容，推荐 1920×1080）")
+            else:
+                warn = issues[0]
+                self.env_status_label.setText(warn["message"])
+        else:
+            err = next((i for i in issues if i["level"] == "error"), issues[0])
+            self.env_icon.setIcon(FluentIcon.CANCEL)
+            self.env_status_label.setText(err["message"])
+
+    def _on_relaunch_admin(self) -> None:
+        if relaunch_gui_as_admin():
+            QApplication.quit()
+        else:
+            self._show_error_infobar("提权失败", "请右键手动选择「以管理员身份运行」。")
+
+    def _show_tutorial_dialog(self) -> None:
+        content = (
+            "【使用前提】\n"
+            "• 必须已解锁难度 8（D8）星塔，且「研究计划」全部点满。\n\n"
+            "【4 步上手】\n"
+            "1. 在游戏内复制要使用的潜能预设码，粘贴到本程序「第2步」；\n"
+            "2. 在游戏内对应编队选好同一套预设，并按需调整秘纹；\n"
+            "3. 在本程序点选对应的编队编号（编队 1~6）与运行局数；\n"
+            "4. 确认「第1步」状态正常后点击「开始爬塔」（按 F10 随时停止）。\n\n"
+            "【可在哪些游戏界面点开始？】\n"
+            "• 推荐停在「游戏主界面」（可见「出发」按钮），或任意带左上角「返回主页」图标的常规界面（先关闭公告/活动弹窗，不要在剧情或抽卡页开始）。\n\n"
+            "【断点续行（继续上次进度）注意事项】\n"
+            "• 仅在 6 小时内、同一预设码、且已进入塔内拿到潜能或逛过商店后意外中断时出现；\n"
+            "• 需确保游戏当前仍在塔内，且暂停期间未手动选牌/买商店/强化；若已退回主界面或手动操作过，请直接点「开始爬塔」重开。"
+        )
+        box = MessageBox("使用教程", content, self)
+        box.cancelButton.hide()
+        box.yesButton.setText("知道了")
+        box.exec()
+
+    def _show_error_infobar(self, title: str, content: str) -> None:
+        InfoBar.error(
+            title=title,
+            content=content,
+            orient=Qt.Orientation.Horizontal,
+            isClosable=True,
+            position=InfoBarPosition.TOP,
+            duration=6000,
+            parent=self,
+        )
+
+    def _send_completion_toast(self, report: dict[str, Any] | None = None) -> None:
+        if not self.notify_switch.isChecked() or self._tray_icon is None:
+            return
+        title = f"爬塔完成（{self._run_completed_count}/{self._run_total_count} 局）"
+        if report:
+            body = f"Lv.{report.get('est_level', 0)} · {report.get('est_score', 0)}分 | {report.get('total_grabs', 0)} 潜能"
+        else:
+            body = "本轮爬塔任务已结束。"
+        self._tray_icon.showMessage(title, body, QSystemTrayIcon.MessageIcon.Information, 4500)
+
+    def refresh_reports(self) -> None:
+        while self.reports_layout.count():
+            item = self.reports_layout.takeAt(0)
+            w = item.widget()
+            if w is not None:
+                w.deleteLater()
+
+        reports = parse_recent_reports(self._log_dir, limit=30)
+        if not reports:
+            empty = QLabel("暂无战报")
+            empty.setStyleSheet("color: #64748b; font-size: 12px; padding: 6px;")
+            self.reports_layout.addWidget(empty)
+            self.reports_layout.addStretch(1)
+            return
+
+        for rep in reports:
+            row = QFrame()
+            row.setObjectName("ReportRow")
+            r_lay = QHBoxLayout(row)
+            r_lay.setContentsMargins(12, 7, 12, 7)
+            r_lay.setSpacing(16)
+
+            ts = str(rep.get("timestamp") or "")
+            hhmm = ts[11:16] if len(ts) >= 16 else ts
+            time_lbl = QLabel(hhmm)
+            time_lbl.setFixedWidth(48)
+            time_lbl.setStyleSheet("color: #64748b; font-family: Consolas; font-size: 12px;")
+
+            est_lv = int(rep.get("est_level", 0) or 0)
+            est_sc = int(rep.get("est_score", 0) or 0)
+            prefix, tier_qss = _record_tier_style(est_sc, est_lv)
+            score_lbl = QLabel(f"{prefix}Lv.{est_lv} · {est_sc}")
+            score_lbl.setStyleSheet(tier_qss)
+
+            pot_lbl = QLabel(f"{rep.get('total_grabs', 0)} 潜能")
+            pot_lbl.setStyleSheet(
+                "background-color: #f1f5f9; color: #0f766e;"
+                "border: 1px solid #99f6e4; border-radius: 6px;"
+                "padding: 2px 10px; font-family: Consolas; font-size: 12px; font-weight: 700;"
+            )
+
+            r_lay.addWidget(time_lbl)
+            r_lay.addWidget(score_lbl)
+            r_lay.addWidget(pot_lbl)
+            r_lay.addStretch(1)
+            self.reports_layout.addWidget(row)
+
+        self.reports_layout.addStretch(1)
+
+    def _select_drawer_tab(self, idx: int) -> None:
+        self.drawer_stack.setCurrentIndex(idx)
+        if not self._drawer_expanded:
+            self._toggle_drawer()
+
+    def _toggle_drawer(self) -> None:
+        if self._drawer_expanded:
+            self._expanded_height = max(self.height(), 640)
+        self._drawer_expanded = not self._drawer_expanded
+        self.drawer_stack.setVisible(self._drawer_expanded)
+        if self._drawer_expanded:
+            self.collapse_drawer_btn.setText("收起")
+            self.collapse_drawer_btn.setIcon(FluentIcon.UP)
+            self.drawer_card.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Expanding)
+            self._body_layout.setStretchFactor(self.drawer_card, 1)
+            self._bottom_spacer.setVisible(False)
+            self._body_layout.setStretchFactor(self._bottom_spacer, 0)
+            self.resize(self.width(), max(self._expanded_height, 670))
+        else:
+            self.collapse_drawer_btn.setText("展开")
+            self.collapse_drawer_btn.setIcon(FluentIcon.DOWN)
+            self.drawer_card.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Fixed)
+            self._body_layout.setStretchFactor(self.drawer_card, 0)
+            self._bottom_spacer.setVisible(False)
+            self._body_layout.setStretchFactor(self._bottom_spacer, 0)
+            self.layout().activate()
+            self.resize(self.width(), self.sizeHint().height())
+
+    # ------------------------------------------------------------------
+    # Start / Stop & Floating HUD
+    # ------------------------------------------------------------------
+    def _refresh_controls(self) -> None:
+        if self._is_running:
+            self.action_btn.setObjectName("ActionStop")
+            self.action_btn.setText(" 停止 (F10)")
+            self.action_btn.setIcon(FluentIcon.PAUSE.icon(color="#ffffff"))
+            self.action_btn.setEnabled(True)
+        else:
+            self.action_btn.setObjectName("ActionStart")
+            self.action_btn.setText(" 开始爬塔")
+            self.action_btn.setIcon(FluentIcon.PLAY.icon(color="#ffffff"))
+            self.action_btn.setEnabled(self._preset_valid)
+        self.action_btn.style().unpolish(self.action_btn)
+        self.action_btn.style().polish(self.action_btn)
+
+        editable = not self._is_running
+        self.to_hud_btn.setVisible(self._is_running)
+        self.resume_btn.setVisible(editable and self._preset_valid and self._checkpoint_resumable)
+        self.preset_input.setEnabled(editable)
+        self.paste_btn.setEnabled(editable)
+        for btn in self.party_buttons.values():
+            btn.setEnabled(editable)
+        self.runs_spin.setEnabled(editable)
+        self.runs_dec_btn.setEnabled(editable)
+        self.runs_inc_btn.setEnabled(editable)
+        self.abort_650_switch.setEnabled(editable)
+
+    def _confirm_resume_dialog(self) -> bool:
+        box = MessageBox(
+            "确认断点续行",
+            "请确认游戏当前仍在塔内，且暂停期间未手动选牌、买商店或强化。\n若已退回主界面，请点取消并直接点「开始爬塔」重开。",
+            self,
+        )
+        box.yesButton.setText("继续上次进度")
+        box.cancelButton.setText("取消")
+        return bool(box.exec())
+
+    def _on_resume_clicked(self) -> None:
+        if not (self._preset_valid and self._checkpoint_resumable):
+            return
+        if not self._confirm_resume_dialog():
+            return
+        self._on_start_clicked(resume_checkpoint=True)
+
+    def _on_action_clicked(self) -> None:
+        if self._is_running:
+            self._on_stop_clicked()
+        else:
+            self._on_start_clicked(resume_checkpoint=False)
+
+    def _on_start_clicked(self, *, resume_checkpoint: bool = False) -> None:
+        if not self._preset_valid:
+            return
+        env = self._env_checker()
+        if not env.get("ready_to_run"):
+            self.refresh_environment()
+            issues = env.get("issues") or []
+            err = next((i for i in issues if i["level"] == "error"), None)
+            msg = f"{err['message']} {err.get('hint', '')}".strip() if err else "请先解决第1步环境检测中的问题。"
+            self._show_error_infobar("无法启动", msg)
+            return
+        self._save_last_state()
+        req = TowerRunRequest(
+            preset_code=self.preset_input.text().strip(),
+            runs=int(self.runs_spin.value()),
+            party_index=int(self._selected_party),
+            enable_650_abort=bool(self.abort_650_switch.isChecked()),
+            resume_checkpoint=bool(resume_checkpoint),
+            policy="valuenet",
+            log_dir=self._log_dir,
+            quiet_stdout=True,
+        )
+        try:
+            self._manager.start_job(req)
+        except Exception as exc:
+            self._show_error_infobar("启动失败", str(exc))
+            return
+
+        self._is_running = True
+        self._run_completed_count = 0
+        self._run_total_count = int(req.runs)
+        existing = parse_recent_reports(self._log_dir, limit=1)
+        self._last_notified_report_ts = str(existing[0]["timestamp"]) if existing else ""
+        self._refresh_controls()
+        self.hud.update_state(
+            f"运行中 · 编队 {self._selected_party}",
+            completed=0,
+            total=self._run_total_count,
+        )
+
+    def _minimize_to_hud(self) -> None:
+        if not self._is_running:
+            return
+        self.hud.position_top_center()
+        self.hud.show()
+        self.hide()
+
+    def _on_stop_clicked(self) -> None:
+        self._manager.stop_job()
+        self.action_btn.setText("正在停止...")
+        self.action_btn.setEnabled(False)
+        self.hud.update_state("正在停止...")
+
+    def _restore_from_hud(self) -> None:
+        self.hud.hide()
+        self.show()
+        self.raise_()
+        self.activateWindow()
+
+    def _on_manager_event(self, kind: str, payload: dict[str, Any]) -> None:
+        self._event_received.emit(kind, payload)
+
+    def _handle_job_event(self, kind: str, payload: dict[str, Any]) -> None:
+        if kind == "log":
+            ts = payload.get("ts", "")
+            lvl = str(payload.get("level", "info")).upper()
+            msg = str(payload.get("message", ""))
+            self.log_view.appendPlainText(f"[{ts}][{lvl}] {msg}")
+            if "完整文字纪录" in msg or "完整纪录" in msg:
+                self._run_completed_count = min(self._run_total_count, self._run_completed_count + 1)
+                self.hud.update_state(
+                    "运行中",
+                    completed=self._run_completed_count,
+                    total=self._run_total_count,
+                )
+                self.refresh_reports()
+                latest = parse_recent_reports(self._log_dir, limit=1)
+                if latest and latest[0]["timestamp"] != self._last_notified_report_ts:
+                    self._last_notified_report_ts = str(latest[0]["timestamp"])
+                    self._send_completion_toast(latest[0])
+        elif kind == "node" and payload.get("status") == "starting":
+            node = str(payload.get("node", ""))
+            short = node.replace("星塔_", "").replace("_agent", "")
+            self.hud.update_state(short)
+        elif kind == "job_state":
+            state = str(payload.get("state", "idle"))
+            if state in ("succeeded", "stopped", "failed"):
+                self._is_running = False
+                self._refresh_controls()
+                self.refresh_reports()
+                self._on_preset_changed(self.preset_input.text())
+                if self.hud.isVisible():
+                    self._restore_from_hud()
+                if state == "succeeded":
+                    latest = parse_recent_reports(self._log_dir, limit=1)
+                    if latest and latest[0]["timestamp"] != self._last_notified_report_ts:
+                        self._last_notified_report_ts = str(latest[0]["timestamp"])
+                        self._run_completed_count = max(self._run_completed_count, self._run_total_count)
+                        self._send_completion_toast(latest[0])
+                err = str(payload.get("error") or "").strip()
+                if state == "failed":
+                    self._show_error_infobar("已停止", err or "任务异常结束，请查看实时日志。")
+                    self.drawer_pivot.setCurrentItem("logs")
+                    self._select_drawer_tab(1)
+
+    def closeEvent(self, event: Any) -> None:
+        self._save_last_state()
+        self._manager.remove_listener(self._on_manager_event)
+        if self._tray_icon is not None:
+            self._tray_icon.hide()
+        self.hud.close()
+        if self._is_running:
+            self._manager.stop_job()
+            self._manager.wait_for_idle(timeout=3.0)
+        super().closeEvent(event)

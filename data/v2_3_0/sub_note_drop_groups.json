@@ -1,0 +1,172 @@
+[
+ {
+  "Id": 1,
+  "GroupId": 1,
+  "SubNoteSkillId": 90011
+ },
+ {
+  "Id": 2,
+  "GroupId": 1,
+  "SubNoteSkillId": 90012
+ },
+ {
+  "Id": 3,
+  "GroupId": 1,
+  "SubNoteSkillId": 90013
+ },
+ {
+  "Id": 4,
+  "GroupId": 1,
+  "SubNoteSkillId": 90014
+ },
+ {
+  "Id": 5,
+  "GroupId": 1,
+  "SubNoteSkillId": 90015
+ },
+ {
+  "Id": 6,
+  "GroupId": 1,
+  "SubNoteSkillId": 90016
+ },
+ {
+  "Id": 7,
+  "GroupId": 1,
+  "SubNoteSkillId": 90017
+ },
+ {
+  "Id": 8,
+  "GroupId": 2,
+  "SubNoteSkillId": 90011
+ },
+ {
+  "Id": 9,
+  "GroupId": 2,
+  "SubNoteSkillId": 90012
+ },
+ {
+  "Id": 10,
+  "GroupId": 2,
+  "SubNoteSkillId": 90013
+ },
+ {
+  "Id": 11,
+  "GroupId": 2,
+  "SubNoteSkillId": 90014
+ },
+ {
+  "Id": 12,
+  "GroupId": 2,
+  "SubNoteSkillId": 90015
+ },
+ {
+  "Id": 13,
+  "GroupId": 2,
+  "SubNoteSkillId": 90016
+ },
+ {
+  "Id": 14,
+  "GroupId": 2,
+  "SubNoteSkillId": 90017
+ },
+ {
+  "Id": 15,
+  "GroupId": 2,
+  "SubNoteSkillId": 90022
+ },
+ {
+  "Id": 16,
+  "GroupId": 2,
+  "SubNoteSkillId": 90021
+ },
+ {
+  "Id": 17,
+  "GroupId": 3,
+  "SubNoteSkillId": 90011
+ },
+ {
+  "Id": 18,
+  "GroupId": 3,
+  "SubNoteSkillId": 90012
+ },
+ {
+  "Id": 19,
+  "GroupId": 3,
+  "SubNoteSkillId": 90013
+ },
+ {
+  "Id": 20,
+  "GroupId": 3,
+  "SubNoteSkillId": 90014
+ },
+ {
+  "Id": 21,
+  "GroupId": 3,
+  "SubNoteSkillId": 90015
+ },
+ {
+  "Id": 22,
+  "GroupId": 3,
+  "SubNoteSkillId": 90016
+ },
+ {
+  "Id": 23,
+  "GroupId": 3,
+  "SubNoteSkillId": 90017
+ },
+ {
+  "Id": 24,
+  "GroupId": 3,
+  "SubNoteSkillId": 90018
+ },
+ {
+  "Id": 25,
+  "GroupId": 3,
+  "SubNoteSkillId": 90020
+ },
+ {
+  "Id": 26,
+  "GroupId": 4,
+  "SubNoteSkillId": 90011
+ },
+ {
+  "Id": 27,
+  "GroupId": 4,
+  "SubNoteSkillId": 90012
+ },
+ {
+  "Id": 28,
+  "GroupId": 4,
+  "SubNoteSkillId": 90013
+ },
+ {
+  "Id": 29,
+  "GroupId": 4,
+  "SubNoteSkillId": 90014
+ },
+ {
+  "Id": 30,
+  "GroupId": 4,
+  "SubNoteSkillId": 90015
+ },
+ {
+  "Id": 31,
+  "GroupId": 4,
+  "SubNoteSkillId": 90016
+ },
+ {
+  "Id": 32,
+  "GroupId": 4,
+  "SubNoteSkillId": 90017
+ },
+ {
+  "Id": 33,
+  "GroupId": 4,
+  "SubNoteSkillId": 90019
+ },
+ {
+  "Id": 34,
+  "GroupId": 4,
+  "SubNoteSkillId": 90023
+ }
+]

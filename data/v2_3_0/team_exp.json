@@ -1,0 +1,121 @@
+[
+ {
+  "Id": 1,
+  "GroupId": 1,
+  "Level": 1
+ },
+ {
+  "Id": 2,
+  "GroupId": 1,
+  "Level": 2,
+  "NeedExp": 50
+ },
+ {
+  "Id": 3,
+  "GroupId": 1,
+  "Level": 3,
+  "NeedExp": 50
+ },
+ {
+  "Id": 4,
+  "GroupId": 1,
+  "Level": 4,
+  "NeedExp": 100
+ },
+ {
+  "Id": 5,
+  "GroupId": 1,
+  "Level": 5,
+  "NeedExp": 100
+ },
+ {
+  "Id": 6,
+  "GroupId": 1,
+  "Level": 6,
+  "NeedExp": 100
+ },
+ {
+  "Id": 7,
+  "GroupId": 1,
+  "Level": 7,
+  "NeedExp": 100
+ },
+ {
+  "Id": 8,
+  "GroupId": 1,
+  "Level": 8,
+  "NeedExp": 100
+ },
+ {
+  "Id": 9,
+  "GroupId": 1,
+  "Level": 9,
+  "NeedExp": 100
+ },
+ {
+  "Id": 10,
+  "GroupId": 1,
+  "Level": 10,
+  "NeedExp": 100
+ },
+ {
+  "Id": 11,
+  "GroupId": 1,
+  "Level": 11,
+  "NeedExp": 100
+ },
+ {
+  "Id": 12,
+  "GroupId": 1,
+  "Level": 12,
+  "NeedExp": 100
+ },
+ {
+  "Id": 13,
+  "GroupId": 1,
+  "Level": 13,
+  "NeedExp": 100
+ },
+ {
+  "Id": 14,
+  "GroupId": 1,
+  "Level": 14,
+  "NeedExp": 100
+ },
+ {
+  "Id": 15,
+  "GroupId": 1,
+  "Level": 15,
+  "NeedExp": 100
+ },
+ {
+  "Id": 16,
+  "GroupId": 1,
+  "Level": 16,
+  "NeedExp": 100
+ },
+ {
+  "Id": 17,
+  "GroupId": 1,
+  "Level": 17,
+  "NeedExp": 100
+ },
+ {
+  "Id": 18,
+  "GroupId": 1,
+  "Level": 18,
+  "NeedExp": 100
+ },
+ {
+  "Id": 19,
+  "GroupId": 1,
+  "Level": 19,
+  "NeedExp": 100
+ },
+ {
+  "Id": 20,
+  "GroupId": 1,
+  "Level": 20,
+  "NeedExp": 100
+ }
+]

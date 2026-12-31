@@ -1,0 +1,137 @@
+{
+ "InfinityTowerSeasonPrevLevelId": 11090,
+ "InfinityTowerSeasonEndRemindTime": 24,
+ "StarTowerReconnMaxCnt": 99999,
+ "FateCardDropBasicProb": 0,
+ "FateCardDropIncrementProb": 0,
+ "FateCardDropCountMax": 0,
+ "FateCardGiveUpCompensation": {
+  "11": 30
+ },
+ "HighRiskRoomWeightList": [
+  30,
+  70
+ ],
+ "HighRiskRoomAppearMinFloor": 99,
+ "EndOfBossBattleRecoveryHPEffectId": 989970,
+ "StrengthenMachineGoldConsume": [
+  120,
+  180,
+  240,
+  320,
+  400,
+  600,
+  800
+ ],
+ "EndOfBossBattleRecoveryHPProb": 100,
+ "StarTowerBuildNumberMax": 100,
+ "StarTowerBuildAutoLockScore": 5800,
+ "StarTowerBuildTransformParas": [
+  100,
+  3,
+  100
+ ],
+ "StarTowerFloorOfCreateBuild": 1,
+ "StarTowerHistoryMapLimit": 3,
+ "StarTowerPlayerVoiceDelay": 0.5,
+ "StarTowerBuildDeleteReturnItemId": 12,
+ "EliteBattleRoomAppearRecoveryHPProb": 100,
+ "EndOfEliteBattleRecoveryHPEffectId": 989970,
+ "DangerRoomAppearRecoveryHPProb": 100,
+ "EndOfDangerBattleRecoveryHPEffectId": 989970,
+ "HorrorRoomAppearRecoveryHPProb": 100,
+ "EndOfHorrorBattleRecoveryHPEffectId": 989970,
+ "BuildPassiveSkillRarityScores": [
+  200,
+  150,
+  100,
+  100,
+  100
+ ],
+ "StarTowerInitialCornNumber": 200,
+ "StarTowerDiscExtraSubSlotCount": 1,
+ "SubNoteSkillGroupNumber": 3,
+ "SubNotePrimaryDropProbe": 8000,
+ "SubNotePrimaryWeightArea": [
+  100,
+  150
+ ],
+ "SubNoteSecondaryWeightArea": [
+  100,
+  200
+ ],
+ "TowerVitaOptionMax": 5,
+ "TowerVitaEnergyId": 42,
+ "TowerVitaEnergyMax": 10000,
+ "TowerVitaEnergyPurchasedPrice": [
+  2,
+  10
+ ],
+ "TowerVitaEnergyPurchasedValue": 3000,
+ "TowerVitaEachActionConsumedEnergy": 15,
+ "BuildModifierScoreMin": 5800,
+ "BuildPotentialModifierItem": [
+  35012,
+  1
+ ],
+ "BuildPotentialModifierPointMax": 5,
+ "BuildNoteModifierItem": [
+  35013,
+  1
+ ],
+ "BuildNoteModifierPointMax": 15,
+ "BuildGeneratorDifficultyToNoteCount": {
+  "0": 80,
+  "1": 80,
+  "2": 80,
+  "3": 80,
+  "4": 80,
+  "5": 80,
+  "6": 90,
+  "7": 100,
+  "8": 100,
+  "9": 100
+ },
+ "BuildGeneratorConsumeItem": [
+  30,
+  2
+ ],
+ "BuildGeneratorMasterPotentialTypeCount": 8,
+ "BuildGeneratorAssistPotentialTypeCount": 7,
+ "TowerExtraRewardItemId": 33001,
+ "TowerExtraRewardQuantityWithWeight": {
+  "0": 80,
+  "1": 10,
+  "2": 10
+ },
+ "TowerExtraRewardWeeklyLimit": 10,
+ "StarTowerGrowthItemIds": 51,
+ "FateCardBookToVampireTalentPoint": 5,
+ "VampireAutoSelectFateCardTime": 3,
+ "DiscStrengthenGoldFactor": [
+  250,
+  250,
+  250,
+  250,
+  250
+ ],
+ "DiscRarityLimitBreakMax": [
+  5,
+  5,
+  5,
+  5,
+  5
+ ],
+ "DiscStoryReadLimit": 1,
+ "DiscSubNoteSkillMaxLevel": 99,
+ "DiscL2dUnlock": 2,
+ "DiscAVGStoryReadLimit": 2,
+ "DormFurnitureBuildDisItemId": 701,
+ "PotentialShowDetail": 1,
+ "NewPlayerStarTowerTicket": 3,
+ "SelectRole_InfinityTower": "SelectRole_InfinityTower",
+ "DiscDragThreshold": 200,
+ "PotentialPreselectionMaxCount": 50,
+ "PotentialPreselectionMaxLevel": 6,
+ "PotentialAllSwitchRecomm": 1
+}

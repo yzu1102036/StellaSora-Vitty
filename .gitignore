@@ -1,0 +1,46 @@
+# Python / pytest
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+dist/
+build/
+.venv/
+venv/
+
+# Runtime logs, screenshots & checkpoints
+logs/
+debug/
+maa_substrate/logs/
+*.log
+
+# Local user presets & intermediate model backups
+config/teams.toml
+config/gui_presets.json
+config/gui_last_state.json
+data/models/*_backup.npz
+data/models/awei_valuenet_v4_*.npz
+data/models/awei_valuenet_v5_*.npz
+data/models/awei_valuenet_v6_*.npz
+data/models/awei_valuenet_v7_*.npz
+release/
+
+# Local personal dev/handoff notes (kept locally, excluded from public repo)
+AGENTS.md
+HANDOFF.md
+PROGRESS.md
+StellaSora-爬塔项目调研.md
+星塔旅人_重启交接文档.md
+
+# Large archives / OS junk
+*.zip
+*.whl
+.DS_Store
+Thumbs.db
+
+# Rust build artifacts
+rust/stellasora_fast/target/
+rust/stellasora_fast/Cargo.lock

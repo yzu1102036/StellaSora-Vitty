@@ -1,0 +1,45 @@
+# D8 满科技 POMDP 模拟器校准参数 (对应 CALIBRATION.md §13 & §14 竞争假设)
+
+[sim]
+tower_id = 109
+opening_coins = 400            # CALIBRATION §3: 基础200 + 满科技校准默认400
+potential_max_level = 6        # CALIBRATION §1: 塔内实际满级 6 (区别于表 MaxLevel=9)
+max_coins_cap = 6200           # CALIBRATION §11: 有限时域金币硬上界
+max_decision_steps = 346       # CALIBRATION §11: 决策步数硬上界
+
+# 竞争假设开关 (CALIBRATION §14)
+# event_trigger_model: "supervita_30pct_per_battle" | "tower_research_k_pity"
+event_trigger_model = "supervita_30pct_per_battle"
+
+# extra_coin_model: "tower_research_30_101_pity" | "supervita_50pct_scratch"
+extra_coin_model = "tower_research_30_101_pity"
+
+# event_105_model: "three_draw_pity_30_65_100" | "marginal_50_99"
+event_105_model = "three_draw_pity_30_65_100"
+
+# 商店补货次数是否每进新店重置为 2 (true=每店2次, false=整局共2次)
+shop_restocks_reset_per_shop = true
+
+# 强化机费用 (CALIBRATION §6.3: 整局首次免费, 每店 paidIndex 归 0 重启 60)
+enhancer_paid_tiers = [60, 120, 180, 260, 340, 540, 740]
+potential_reroll_cost = 40
+shop_restock_cost = 100
+shop_restock_max = 2
+
+[note_drops]
+# CALIBRATION §13: SuperVita 160 局对齐方程校准值
+normal_base = 3.47
+elite_base = 5.55
+boss_base = 7.97
+initial_notes = 45             # 辅位秘纹 + 开局科技平均初始音符
+
+[supervita_targets]
+# CALIBRATION §13 实机拟合参考区间 (均值 & P25-P75 / 95%CI)
+f5_coins_mean = 1579.5
+f12_coins_mean = 2305.9
+f19_coins_mean = 2730.1
+f20_coins_mean = 1901.5
+final_score_mean = 9461.8
+final_notes_mean = 190.6
+gamble_650_win_rate = 0.470
+rainbow_9000_rate = 0.821

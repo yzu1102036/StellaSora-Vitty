@@ -1,0 +1,19 @@
+# 示例快捷编队配置（复制本文件为 config/teams.toml 并填入你自己的游戏潜能预设码）
+# 用法：python -m stellasora_vita.cli --team 光 --enable-650-abort --runs 5
+#
+# party_index 说明：
+#   -1 = 自动翻找 1~6 号编队并匹配预设里的 3 名旅人（推荐）
+#    0 = 直接使用游戏当前已选编队
+#  1~6 = 切换到指定编队槽位并核验旅人名称
+
+[teams.light]
+aliases = ["光", "光队", "1"]
+party_index = -1
+preset_code = "在此填入你的光队潜能预设码"
+desc = "光队示例"
+
+[teams.wind]
+aliases = ["风", "风队", "4"]
+party_index = -1
+preset_code = "在此填入你的风队潜能预设码"
+desc = "风队示例"
