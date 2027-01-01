@@ -14,6 +14,8 @@ from __future__ import annotations
 import json
 import os
 import sys
+import threading
+import webbrowser
 from collections.abc import Callable
 from pathlib import Path
 from typing import Any
@@ -58,6 +60,7 @@ from qframelesswindow import FramelessWindow, StandardTitleBar
 
 from stellasora_vita.gui.backdrop import relaunch_gui_as_admin
 from stellasora_vita.gui.hud import FloatingHudWindow
+from stellasora_vita.gui.updater import check_latest_version
 from stellasora_vita.gui.win32_tools import GameAudioMuter, resize_window_to_16_9
 from stellasora_vita.maa_bridge import resolve_user_data_root
 from stellasora_vita.service import (
@@ -193,6 +196,19 @@ QPushButton#ToHudBtn:hover {
     border-color: #2563eb;
     color: #1e40af;
 }
+QPushButton#UpdateBtn {
+    background-color: #ecfdf5;
+    color: #047857;
+    border: 1px solid #34d399;
+    border-radius: 7px;
+    padding: 3px 10px;
+    font-size: 12px;
+    font-weight: 700;
+}
+QPushButton#UpdateBtn:hover {
+    background-color: #d1fae5;
+    border-color: #10b981;
+}
 """
 
 
@@ -244,6 +260,7 @@ class MainWindow(FramelessWindow):
     """Frameless Win11 Fluent Mica window with Step 1->2->3 workflow."""
 
     _event_received = Signal(str, dict)
+    _update_checked = Signal(dict)
 
     def __init__(
         self,
@@ -252,6 +269,7 @@ class MainWindow(FramelessWindow):
         env_checker: Callable[[], dict[str, Any]] | None = None,
         window_resizer: Callable[[int], dict[str, Any]] | None = None,
         audio_muter: Any | None = None,
+        update_checker: Callable[[], dict[str, Any] | None] | None = None,
         log_dir: Path | None = None,
         state_path: Path | None = None,
     ) -> None:
@@ -266,6 +284,8 @@ class MainWindow(FramelessWindow):
         self._env_checker = env_checker or check_environment
         self._window_resizer = window_resizer or resize_window_to_16_9
         self._audio_muter = audio_muter or GameAudioMuter()
+        self._update_checker = update_checker
+        self._latest_update_info: dict[str, Any] | None = None
         self._last_xtlr_hwnd: int = 0
         self._active_run_hwnd: int = 0
         self._preset_valid = False
@@ -307,12 +327,14 @@ class MainWindow(FramelessWindow):
 
         self._build_ui()
         self._event_received.connect(self._handle_job_event)
+        self._update_checked.connect(self._handle_update_info)
         self._manager.add_listener(self._on_manager_event)
 
         self._load_last_state()
         self.refresh_environment()
         self.refresh_reports()
         self._refresh_controls()
+        self._start_silent_update_check()
 
     # ------------------------------------------------------------------
     # UI layout
@@ -341,6 +363,14 @@ class MainWindow(FramelessWindow):
         self.to_hud_btn.setVisible(False)
         self.to_hud_btn.clicked.connect(self._minimize_to_hud)
         top_row.addWidget(self.to_hud_btn)
+
+        self.update_btn = QPushButton(" 发现新版本")
+        self.update_btn.setObjectName("UpdateBtn")
+        self.update_btn.setIcon(FluentIcon.UPDATE.icon(color="#047857"))
+        self.update_btn.setCursor(Qt.CursorShape.PointingHandCursor)
+        self.update_btn.setVisible(False)
+        self.update_btn.clicked.connect(self._show_update_dialog)
+        top_row.addWidget(self.update_btn)
 
         self.tutorial_btn = TransparentPushButton(FluentIcon.HELP, "使用教程")
         self.tutorial_btn.clicked.connect(self._show_tutorial_dialog)
@@ -738,6 +768,57 @@ class MainWindow(FramelessWindow):
             self.refresh_environment()
         else:
             self._show_error_infobar("调整窗口失败", str(res.get("error") or "请先在游戏设置里切换为窗口化。"))
+
+    def _start_silent_update_check(self) -> None:
+        checker = self._update_checker
+        if checker is None:
+            if os.environ.get("QT_QPA_PLATFORM") == "offscreen":
+                return
+            checker = check_latest_version
+
+        def _worker() -> None:
+            try:
+                info = checker()
+                if info and info.get("has_update"):
+                    self._update_checked.emit(info)
+            except Exception:
+                pass
+
+        threading.Thread(target=_worker, name="vitty-update-check", daemon=True).start()
+
+    def _handle_update_info(self, info: dict[str, Any]) -> None:
+        if not info.get("has_update"):
+            return
+        self._latest_update_info = info
+        latest = str(info.get("latest") or "").strip()
+        self.update_btn.setText(f" 新版本 v{latest}" if latest else " 发现新版本")
+        self.update_btn.setVisible(True)
+
+    def _show_update_dialog(self) -> None:
+        info = self._latest_update_info
+        if not info:
+            return
+        cur = info.get("current", "")
+        lat = info.get("latest", "")
+        notes = info.get("notes") or "优化了体验与稳定性，推荐更新。"
+        mirror_url = str(info.get("mirror_url") or "").strip()
+        mirror_label = str(info.get("mirror_label") or "国内网盘下载").strip()
+        release_url = str(info.get("release_url") or "").strip()
+
+        body = f"当前版本：v{cur}  →  最新版本：v{lat}\n\n{notes}"
+        box = MessageBox("发现新版本", body, self)
+        if mirror_url:
+            box.yesButton.setText(mirror_label)
+            box.cancelButton.setText("GitHub 官方下载")
+            if box.exec():
+                webbrowser.open(mirror_url)
+            elif release_url:
+                webbrowser.open(release_url)
+        else:
+            box.yesButton.setText("打开 GitHub 下载")
+            box.cancelButton.setText("稍后再说")
+            if box.exec() and release_url:
+                webbrowser.open(release_url)
 
     def _show_tutorial_dialog(self) -> None:
         content = (

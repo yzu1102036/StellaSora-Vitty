@@ -423,3 +423,33 @@ def test_fluent_gui_mute_game_switch_toggles_live_during_run(qapp: QApplication,
         assert events == [("mute", 8899), ("restore", None), ("mute", 8899), ("restore", None)]
     finally:
         win.close()
+
+
+def test_fluent_gui_silent_update_badge_shows_when_newer_version_found(
+    qapp: QApplication, tmp_path: Path
+) -> None:
+    mgr = TowerJobManager(runner_fn=lambda req, stop, cb: 0, log_dir=tmp_path)
+    win = MainWindow(
+        job_manager=mgr,
+        env_checker=_fake_env_ok,
+        update_checker=lambda: {
+            "has_update": True,
+            "current": "1.0.1",
+            "latest": "1.0.2",
+            "release_url": "https://github.com/aerofrix/StellaSora-Vitty/releases/latest",
+            "mirror_url": "https://pan.quark.cn/s/demo",
+            "mirror_label": "夸克网盘下载",
+            "notes": "修复若干问题",
+        },
+        log_dir=tmp_path,
+        state_path=tmp_path / "gui_last_state.json",
+    )
+    try:
+        deadline = time.time() + 2.0
+        while win.update_btn.isHidden() and time.time() < deadline:
+            qapp.processEvents()
+            time.sleep(0.02)
+        assert win.update_btn.isHidden() is False
+        assert "1.0.2" in win.update_btn.text()
+    finally:
+        win.close()
