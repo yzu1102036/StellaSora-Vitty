@@ -1,7 +1,7 @@
 {
   "version": "1.0.1",
   "release_url": "https://github.com/aerofrix/StellaSora-Vitty/releases/latest",
-  "mirror_url": "",
+  "mirror_url": "https://pan.quark.cn/s/cab608ec6c8c",
   "mirror_label": "夸克网盘下载（国内推荐）",
   "notes": "v1.0.1：新增 16:10 一键调为 16:9 窗口、运行时实时静音开关、醒目悬浮窗/F10 提示与自动检测新版本。"
 }
