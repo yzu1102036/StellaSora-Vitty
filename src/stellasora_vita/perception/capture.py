@@ -1,4 +1,4 @@
-"""DPI-aware Win32 window locator and mss screen capturer for xtlr.exe.
+"""DPI-aware Win32 window locator and mss screen capturer for StellaSora.exe.
 
 Attribution:
 - Reused and refactored from user's previous ``stellasora-tower-rl/python/stella_assist/vision/capture.py``.
@@ -27,7 +27,6 @@ _kernel32 = ctypes.WinDLL("kernel32", use_last_error=True)
 _PROCESS_QUERY_LIMITED_INFORMATION = 0x1000
 _TH32CS_SNAPPROCESS = 0x00000002
 _INVALID_HANDLE_VALUE = wintypes.HANDLE(-1).value
-_TARGET_EXES = ("xtlr.exe", "stellasora.exe")
 _IGNORED_EXES = (
     "explorer.exe", "chrome.exe", "msedge.exe", "firefox.exe",
     "code.exe", "powershell.exe", "windowsterminal.exe",
@@ -145,7 +144,14 @@ def get_client_rect(hwnd: int) -> WindowRect | None:
     return WindowRect(int(pt.x), int(pt.y), w, h)
 
 
-def find_game_hwnd(process_name: str = "xtlr.exe") -> tuple[int, str, str] | None:
+def game_executable(lang: str) -> str:
+    """Use the same region aliases as Maa and never cross-bind CN and TW."""
+    if lang.strip().lower() in {"tw", "zh_tw", "zh-tw", "zh_hant", "en", "jp", "ja", "kr", "ko"}:
+        return "StellaSora.exe"
+    return "xtlr.exe"
+
+
+def find_game_hwnd(process_name: str = "StellaSora.exe") -> tuple[int, str, str] | None:
     """Locate the Stella Sora game window strictly by executable name."""
     target = process_name.lower()
     found: list[tuple[int, str, str]] = []
@@ -157,7 +163,7 @@ def find_game_hwnd(process_name: str = "xtlr.exe") -> tuple[int, str, str] | Non
         exe = get_exe_name(int(hwnd))
         if exe in _IGNORED_EXES or "launcher" in exe:
             return True
-        if exe == target or exe in _TARGET_EXES:
+        if exe == target:
             ln = _user32.GetWindowTextLengthW(hwnd)
             buf = ctypes.create_unicode_buffer(max(1, ln + 1))
             if ln > 0:
@@ -170,9 +176,9 @@ def find_game_hwnd(process_name: str = "xtlr.exe") -> tuple[int, str, str] | Non
 
 
 class WindowCapturer:
-    """Persistent mss capturer strictly bound to xtlr.exe client area."""
+    """Persistent mss capturer strictly bound to StellaSora.exe client area."""
 
-    def __init__(self, process_name: str = "xtlr.exe") -> None:
+    def __init__(self, process_name: str = "StellaSora.exe") -> None:
         self.process_name = process_name
         self.hwnd: int | None = None
         self.window_title: str = ""
@@ -182,7 +188,7 @@ class WindowCapturer:
     def ensure_window(self) -> WindowRect | None:
         if self.hwnd is not None:
             rect = get_client_rect(self.hwnd)
-            if rect is not None and get_exe_name(self.hwnd) in _TARGET_EXES:
+            if rect is not None and get_exe_name(self.hwnd) == self.process_name.lower():
                 return rect
         res = find_game_hwnd(self.process_name)
         if res is None:

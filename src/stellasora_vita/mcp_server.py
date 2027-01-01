@@ -41,7 +41,7 @@ MCP_SERVER_INSTRUCTIONS = """\
 StellaSora-Vitty (维维塔) — 《星塔旅人》D8 全自动爬塔 MCP 模块（ValueNet v8.1）。
 
 【使用前提与边界（调用前必读）】
-1. 账号前提：必须已解锁难度 8（D8）星塔，且「研究计划」全部点满；仅支持 Windows PC 客户端（xtlr.exe），16:9 比例窗口（推荐 1920x1080 窗口化）。
+1. 账号前提：必须已解锁难度 8（D8）星塔，且「研究计划」全部点满；仅支持 Windows PC 客户端（StellaSora.exe / xtlr.exe），16:9 比例窗口（推荐 1920x1080 窗口化）。
 2. 权限一致：若游戏以管理员身份运行，启动本 MCP 的宿主进程也必须以管理员身份运行，否则 start_tower_run 会因 admin_mismatch 拒绝启动。
 3. 游戏起始界面：正常新开（resume_checkpoint=false）请停在游戏主界面（可见「出发」）或任意带左上角「返回主页」图标的常规界面，先关闭公告弹窗；挂机期间不要频繁移动鼠标抢焦点。
 4. 秘纹与编队：预设码仅定义 3 名旅人与目标潜能，开打前会自动 OCR 识别当前实际装备秘纹并按主控属性自动进塔。指定编队 1~6 若与预设旅人不符会立即安全停机报错；100 条纪录满库时也会立即安全停机提醒。
@@ -81,9 +81,9 @@ def create_mcp_server(
 
     @server.tool()
     def check_environment(
-        lang: Annotated[str, Field(description="游戏客户端语言：cn（默认）/ tw / en / jp / kr")] = "cn",
+        lang: Annotated[str, Field(description="游戏客户端语言：tw（默认）/ cn / en / jp / kr")] = "tw",
     ) -> dict[str, Any]:
-        """检测 xtlr.exe 窗口、16:9 分辨率、管理员权限是否匹配、ValueNet 权重及本地 6 小时断点快照状态。调用 start_tower_run 前建议先调用本工具。"""
+        """检测 StellaSora.exe / xtlr.exe 窗口、16:9 分辨率、管理员权限是否匹配、ValueNet 权重及本地 6 小时断点快照状态。调用 start_tower_run 前建议先调用本工具。"""
         try:
             with contextlib.redirect_stdout(sys.stderr):
                 env = _check_env()
@@ -106,7 +106,7 @@ def create_mcp_server(
     @server.tool()
     def decode_preset(
         preset_code: Annotated[str, Field(description="游戏内「编队→潜能预设→分享」导出的潜能预设码（短码/长码均可，秘纹会在开打前自动按实际装备识别）")],
-        lang: Annotated[str, Field(description="旅人与潜能名称输出语言：cn（默认）/ tw / en / jp / kr")] = "cn",
+        lang: Annotated[str, Field(description="旅人与潜能名称输出语言：tw（默认）/ cn / en / jp / kr")] = "tw",
     ) -> dict[str, Any]:
         """解析游戏内潜能预设码，返回主控与援护 3 名旅人、目标潜能、属性与对应属性塔；若预设码无效或含底表未收录新角色会返回 ok=false 与中文原因。"""
         try:
@@ -134,7 +134,7 @@ def create_mcp_server(
                 description="是否从 6 小时内本地崩溃快照断点续行（默认 false）。仅当游戏仍在塔内、同预设码、且暂停期间未手动选牌/买商店时设为 true"
             ),
         ] = False,
-        lang: Annotated[str, Field(description="游戏客户端语言：cn（默认）/ tw / en / jp / kr")] = "cn",
+        lang: Annotated[str, Field(description="游戏客户端语言：tw（默认）/ cn / en / jp / kr")] = "tw",
     ) -> dict[str, Any]:
         """异步启动全自动 D8 爬塔任务并立即返回 job_id（不阻塞超时）。启动前强制校验预设码、游戏窗口、16:9 比例与管理员权限匹配；内置单实例窗口锁与 100 纪录满库自动停机保护。"""
         try:

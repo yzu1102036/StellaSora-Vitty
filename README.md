@@ -1,4 +1,31 @@
-# 星塔旅人自动爬塔助手 · 维维塔（Vitty）
+# 星塔旅人自動爬塔助手 · 維維塔（Vitty 台服測試版）
+
+本分支基於 [aerofrix/StellaSora-Vitty](https://github.com/aerofrix/StellaSora-Vitty) 的 `d597304`。桌面版預設使用台服繁體中文、`StellaSora.exe` 與台服事件規則。已驗證離線畫面辨識，尚未完成台服整局實測。下方原版說明的實測成績、下載連結與執行檔名稱僅供對照。
+
+## 台服快速開始
+
+1. 使用 Windows PC 台服，將遊戲語言設為繁體中文，調成 16:9 視窗。請先解鎖 D8 並點滿研究計畫。
+2. 開啟可攜版資料夾內的 `Vitty.exe`，確認第 1 步偵測到遊戲。若同時使用其他區服，請只保留台服視窗。
+3. 貼上遊戲匯出的潛能預設碼，核對主控、援護、編隊與祕紋。停在遊戲主畫面，先試 1 局。按 F10 可隨時停止。自動化可能違反遊戲規範，請自行評估帳號風險。
+
+### 從原始碼執行
+
+使用 Python 3.12，在專案根目錄開啟 PowerShell。
+
+```powershell
+python -m venv .venv
+.venv\Scripts\python -m pip install -e ".[gui,mcp,build]" pytest
+.venv\Scripts\python scripts/cli_entry.py --self-check
+.venv\Scripts\python scripts/launcher_entry.py
+```
+
+CLI 的自我檢查、預設碼解析與實際執行都讀取 `config/default_d8.toml` 裡的 `[maa].lang`。若要使用陸服 CLI，請在自訂設定檔改成 `"cn"` 並透過 `--config` 指定。桌面版固定使用台服。
+
+如有本機的獨立版歷史截圖，可將環境變數 `VITTY_TW_FRAMES` 指向 `artifacts\tower-v2`，再執行 `.venv\Scripts\python -m pytest tests/test_tw_frames.py`。測試只讀取截圖，檢查商店、潛能及事件選項畫面的辨識節點，不會操作遊戲。
+
+---
+
+## 原版說明
 
 > 基于进程内 `MaaFramework v6` 与 **多目标后验价值网络（ValueNet）+ 广义 877 封池决策核心** 的《星塔旅人》D8 全自动爬塔助手。  
 > 推理期**零 PyTorch 依赖**（纯 `numpy` 毫秒级推理，模型权重仅 190KB），提供 **Win11 极简桌面端**、**标准 MCP Server 模块**（供其他自动化项目调用）与 **完整 CLI**。

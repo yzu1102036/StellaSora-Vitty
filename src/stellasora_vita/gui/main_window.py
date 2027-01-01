@@ -6,7 +6,7 @@ Features:
 - Single source of truth: paste game preset code, pick party 1..6 (persists only last state).
 - Modern SwitchButtons, clean 2-row Step 3 (zero button overflow), morphing Green/Red button.
 - Pure-capsule floating HUD + optional Windows bottom-right toast notification on run completion.
-- Official 5-tier record color badges (彩/金/紫/蓝/绿) matching data/v2_3_0/build_rank.json.
+- Official 5-tier record color badges (彩/金/紫/藍/綠) matching data/v2_3_0/build_rank.json.
 """
 
 from __future__ import annotations
@@ -58,6 +58,8 @@ from qfluentwidgets import (
 )
 from qframelesswindow import FramelessWindow, StandardTitleBar
 
+from opencc import OpenCC
+
 from stellasora_vita.gui.backdrop import relaunch_gui_as_admin
 from stellasora_vita.gui.hud import FloatingHudWindow
 from stellasora_vita.gui.updater import check_latest_version
@@ -74,7 +76,11 @@ from stellasora_vita.service import (
 )
 
 # Brand configuration
-APP_BRAND_NAME = "维维塔 / Vitty"
+# Convert display strings only. Internal node IDs, report markers and OCR input
+# must stay unchanged for the Maa engine and checkpoint parser.
+_display_tw = OpenCC("s2twp").convert
+
+APP_BRAND_NAME = "維維塔 / Vitty 台服版"
 
 _EXTRA_QSS = """
 QLabel#BrandLogo {
@@ -216,11 +222,11 @@ def _record_tier_style(score: int, level: int) -> tuple[str, str]:
     """Return ``(badge_prefix, stylesheet)`` matching official ``build_rank.json`` tiers.
 
     Pure gradient styling with no emojis:
-    - Rarity 1 (Lv.31+ / >=9000): 彩录 (Rainbow multi-stop gradient)
-    - Rarity 2 (Lv.21..30 / 5800..8999): 金录 (Gold)
-    - Rarity 3 (Lv.11..20 / 4000..5799): 紫录 (Purple)
-    - Rarity 4 (Lv.6..10 / 2300..3999): 蓝录 (Blue)
-    - Rarity 5 (Lv.1..5 / <2300): 绿录 (Green)
+    - Rarity 1 (Lv.31+ / >=9000): 彩錄 (Rainbow multi-stop gradient)
+    - Rarity 2 (Lv.21..30 / 5800..8999): 金錄 (Gold)
+    - Rarity 3 (Lv.11..20 / 4000..5799): 紫錄 (Purple)
+    - Rarity 4 (Lv.6..10 / 2300..3999): 藍錄 (Blue)
+    - Rarity 5 (Lv.1..5 / <2300): 綠錄 (Green)
     """
     if score >= 9000 or level >= 31:
         return (
@@ -355,16 +361,16 @@ class MainWindow(FramelessWindow):
         top_row.addWidget(self.brand_name_label)
         top_row.addStretch(1)
 
-        self.to_hud_btn = QPushButton(" 切到悬浮窗")
+        self.to_hud_btn = QPushButton(" 切到浮動視窗")
         self.to_hud_btn.setObjectName("ToHudBtn")
         self.to_hud_btn.setIcon(FluentIcon.MINIMIZE.icon(color="#1d4ed8"))
         self.to_hud_btn.setCursor(Qt.CursorShape.PointingHandCursor)
-        self.to_hud_btn.setToolTip("缩小为顶部透明悬浮胶囊，不遮挡游戏画面")
+        self.to_hud_btn.setToolTip("在螢幕上方顯示進度與停止按鈕")
         self.to_hud_btn.setVisible(False)
         self.to_hud_btn.clicked.connect(self._minimize_to_hud)
         top_row.addWidget(self.to_hud_btn)
 
-        self.update_btn = QPushButton(" 发现新版本")
+        self.update_btn = QPushButton(" 發現新版本")
         self.update_btn.setObjectName("UpdateBtn")
         self.update_btn.setIcon(FluentIcon.UPDATE.icon(color="#047857"))
         self.update_btn.setCursor(Qt.CursorShape.PointingHandCursor)
@@ -372,7 +378,7 @@ class MainWindow(FramelessWindow):
         self.update_btn.clicked.connect(self._show_update_dialog)
         top_row.addWidget(self.update_btn)
 
-        self.tutorial_btn = TransparentPushButton(FluentIcon.HELP, "使用教程")
+        self.tutorial_btn = TransparentPushButton(FluentIcon.HELP, "使用說明")
         self.tutorial_btn.clicked.connect(self._show_tutorial_dialog)
         top_row.addWidget(self.tutorial_btn)
         root.addLayout(top_row)
@@ -387,19 +393,19 @@ class MainWindow(FramelessWindow):
         b1.setObjectName("StepBadge1")
         self.env_icon = IconWidget(FluentIcon.INFO, step1)
         self.env_icon.setFixedSize(16, 16)
-        self.env_status_label = BodyLabel("检测中...", step1)
+        self.env_status_label = BodyLabel("檢測中...", step1)
         self.env_status_label.setWordWrap(True)
 
-        self.admin_relaunch_btn = PrimaryPushButton(FluentIcon.CERTIFICATE, "以管理员重启", step1)
+        self.admin_relaunch_btn = PrimaryPushButton(FluentIcon.CERTIFICATE, "以系統管理員重啟", step1)
         self.admin_relaunch_btn.setVisible(False)
         self.admin_relaunch_btn.clicked.connect(self._on_relaunch_admin)
 
-        self.resize_16_9_btn = PrimaryPushButton(FluentIcon.FIT_PAGE, "一键调为 16:9", step1)
+        self.resize_16_9_btn = PrimaryPushButton(FluentIcon.FIT_PAGE, "一鍵調為 16:9", step1)
         self.resize_16_9_btn.setVisible(False)
         self.resize_16_9_btn.clicked.connect(self._on_resize_16_9_clicked)
 
         self.env_refresh_btn = ToolButton(FluentIcon.SYNC, step1)
-        self.env_refresh_btn.setToolTip("重新检测")
+        self.env_refresh_btn.setToolTip("重新檢測")
         self.env_refresh_btn.clicked.connect(self.refresh_environment)
 
         s1_lay.addWidget(b1)
@@ -419,7 +425,7 @@ class MainWindow(FramelessWindow):
         s2_hdr = QHBoxLayout()
         b2 = QLabel("第2步")
         b2.setObjectName("StepBadge2")
-        t2 = StrongBodyLabel("导入预设 & 选择编队", step2)
+        t2 = StrongBodyLabel("匯入預設與選擇編隊", step2)
         s2_hdr.addWidget(b2)
         s2_hdr.addWidget(t2)
         s2_hdr.addStretch(1)
@@ -428,11 +434,11 @@ class MainWindow(FramelessWindow):
         inp_row = QHBoxLayout()
         inp_row.setSpacing(8)
         self.preset_input = LineEdit(step2)
-        self.preset_input.setPlaceholderText("粘贴游戏内导出的潜能预设码")
+        self.preset_input.setPlaceholderText("貼上遊戲內匯出的潛能預設碼")
         self.preset_input.setClearButtonEnabled(True)
         self.preset_input.textChanged.connect(self._on_preset_changed)
 
-        self.paste_btn = PushButton(FluentIcon.PASTE, "粘贴", step2)
+        self.paste_btn = PushButton(FluentIcon.PASTE, "貼上", step2)
         self.paste_btn.clicked.connect(self._on_paste_clicked)
         inp_row.addWidget(self.preset_input, 1)
         inp_row.addWidget(self.paste_btn)
@@ -446,7 +452,7 @@ class MainWindow(FramelessWindow):
         self.main_role_tag = QLabel("主控")
         self.main_role_tag.setObjectName("MainRoleTag")
         self.main_role_tag.setVisible(False)
-        self.preview_label = QLabel("等待粘贴预设码")
+        self.preview_label = QLabel("等待貼上預設碼")
         self.preview_label.setStyleSheet("color: #64748b; font-size: 12px;")
         pv_lay.addWidget(self.main_role_tag)
         pv_lay.addWidget(self.preview_label, 1)
@@ -458,7 +464,7 @@ class MainWindow(FramelessWindow):
         self.party_group.setExclusive(True)
         self.party_buttons: dict[int, TogglePushButton] = {}
         for slot in range(1, 7):
-            btn = TogglePushButton(f"编队 {slot}", step2)
+            btn = TogglePushButton(f"編隊 {slot}", step2)
             if slot == 1:
                 btn.setChecked(True)
             self.party_group.addButton(btn, slot)
@@ -479,12 +485,12 @@ class MainWindow(FramelessWindow):
         s3_hdr.setSpacing(10)
         b3 = QLabel("第3步")
         b3.setObjectName("StepBadge3")
-        t3 = StrongBodyLabel("启动设置", step3)
+        t3 = StrongBodyLabel("啟動設定", step3)
         s3_hdr.addWidget(b3)
         s3_hdr.addWidget(t3)
         s3_hdr.addStretch(1)
 
-        s3_hdr.addWidget(BodyLabel("运行局数", step3))
+        s3_hdr.addWidget(BodyLabel("執行局數", step3))
         self.runs_dec_btn = ToolButton(FluentIcon.REMOVE, step3)
         self.runs_dec_btn.setFixedSize(28, 28)
         self.runs_spin = QSpinBox(step3)
@@ -511,13 +517,13 @@ class MainWindow(FramelessWindow):
         # Row 2: 3 spacious toggle switches (clean & zero clutter)
         s3_toggles = QHBoxLayout()
         s3_toggles.setSpacing(24)
-        self.abort_650_switch = self._make_switch("650 未中重开", False, step3)
-        self.mute_game_switch = self._make_switch("运行时静音", False, step3)
+        self.abort_650_switch = self._make_switch("650 未中重開", False, step3)
+        self.mute_game_switch = self._make_switch("執行時靜音", False, step3)
         self.mute_game_switch.checkedChanged.connect(self._on_mute_switch_changed)
         self.notify_switch = self._make_switch("完成通知", True, step3)
         for lbl, sw in (
-            ("650 未中重开", self.abort_650_switch),
-            ("运行时静音", self.mute_game_switch),
+            ("650 未中重開", self.abort_650_switch),
+            ("執行時靜音", self.mute_game_switch),
             ("完成通知", self.notify_switch),
         ):
             grp = QHBoxLayout()
@@ -533,14 +539,14 @@ class MainWindow(FramelessWindow):
         # Row 3: Clean green/red morphing primary button + smart hidden Resume button
         action_row = QHBoxLayout()
         action_row.setSpacing(10)
-        self.action_btn = QPushButton(" 开始爬塔", step3)
+        self.action_btn = QPushButton(" 開始爬塔", step3)
         self.action_btn.setObjectName("ActionStart")
         self.action_btn.setIcon(FluentIcon.PLAY.icon(color="#ffffff"))
         self.action_btn.setMinimumHeight(42)
         self.action_btn.setCursor(Qt.CursorShape.PointingHandCursor)
         self.action_btn.clicked.connect(self._on_action_clicked)
 
-        self.resume_btn = PushButton(FluentIcon.HISTORY, "继续上次进度", step3)
+        self.resume_btn = PushButton(FluentIcon.HISTORY, "繼續上次進度", step3)
         self.resume_btn.setMinimumHeight(42)
         self.resume_btn.setCursor(Qt.CursorShape.PointingHandCursor)
         self.resume_btn.setVisible(False)
@@ -550,13 +556,13 @@ class MainWindow(FramelessWindow):
         action_row.addWidget(self.resume_btn, 1)
         s3_lay.addLayout(action_row)
 
-        self.run_tip_label = QLabel("提示：运行期间请勿最小化游戏、切屏或频繁移动鼠标，随时按 F10 停止。")
+        self.run_tip_label = QLabel("執行時請勿將遊戲最小化、切換視窗或頻繁移動滑鼠。按 F10 可隨時停止。")
         self.run_tip_label.setWordWrap(True)
         self.run_tip_label.setStyleSheet("color: #64748b; font-size: 11px;")
         s3_lay.addWidget(self.run_tip_label)
         root.addWidget(step3)
 
-        # Bottom Collapsible Drawer: SegmentedWidget (最近战报 | 实时日志)
+        # Bottom Collapsible Drawer: SegmentedWidget (最近戰報 | 即時日誌)
         self.drawer_card = CardWidget(self)
         d_lay = QVBoxLayout(self.drawer_card)
         d_lay.setContentsMargins(14, 10, 14, 10)
@@ -565,8 +571,8 @@ class MainWindow(FramelessWindow):
 
         d_hdr = QHBoxLayout()
         self.drawer_pivot = SegmentedWidget(self.drawer_card)
-        self.drawer_pivot.addItem("reports", "最近战报", onClick=lambda: self._select_drawer_tab(0))
-        self.drawer_pivot.addItem("logs", "实时日志", onClick=lambda: self._select_drawer_tab(1))
+        self.drawer_pivot.addItem("reports", "最近戰報", onClick=lambda: self._select_drawer_tab(0))
+        self.drawer_pivot.addItem("logs", "即時日誌", onClick=lambda: self._select_drawer_tab(1))
         self.drawer_pivot.setCurrentItem("reports")
 
         self.collapse_drawer_btn = TransparentPushButton(FluentIcon.UP, "收起", self.drawer_card)
@@ -678,7 +684,7 @@ class MainWindow(FramelessWindow):
             self._preset_valid = False
             self._checkpoint_resumable = False
             self.main_role_tag.setVisible(False)
-            self.preview_label.setText("等待粘贴预设码")
+            self.preview_label.setText("等待貼上預設碼")
             self.preview_label.setStyleSheet("color: #64748b; font-size: 12px;")
             self._refresh_controls()
             return
@@ -689,7 +695,7 @@ class MainWindow(FramelessWindow):
             self._preset_valid = False
             self._checkpoint_resumable = False
             self.main_role_tag.setVisible(False)
-            self.preview_label.setText(str(exc))
+            self.preview_label.setText(_display_tw(str(exc)))
             self.preview_label.setStyleSheet("color: #dc2626; font-size: 12px; font-weight: 600;")
             self._refresh_controls()
             return
@@ -712,7 +718,7 @@ class MainWindow(FramelessWindow):
             env = self._env_checker()
         except Exception as exc:
             self.env_icon.setIcon(FluentIcon.CANCEL)
-            self.env_status_label.setText(f"检测异常：{exc}")
+            self.env_status_label.setText(f"檢查失敗：{_display_tw(str(exc))}")
             self.admin_relaunch_btn.setVisible(False)
             self.resize_16_9_btn.setVisible(False)
             return
@@ -732,33 +738,33 @@ class MainWindow(FramelessWindow):
             win = env.get("xtlr_window") or {}
             w, h = win.get("client_width", 0), win.get("client_height", 0)
             self.env_icon.setIcon(FluentIcon.ACCEPT)
-            self.env_status_label.setText(f"已连接 xtlr.exe · {w}×{h} · 权限正常")
+            self.env_status_label.setText(f"已連接 StellaSora.exe · {w}×{h} · 權限正常")
         elif env.get("ready_to_run"):
             win = env.get("xtlr_window") or {}
             w, h = win.get("client_width", 0), win.get("client_height", 0)
             self.env_icon.setIcon(FluentIcon.INFO)
             if env.get("resolution_status") == "non_1080p_warning" and w and h:
-                self.env_status_label.setText(f"已连接 xtlr.exe · {w}×{h}（16:9 兼容，推荐 1920×1080）")
+                self.env_status_label.setText(f"已連接 StellaSora.exe · {w}×{h}（16:9 相容，推薦 1920×1080）")
             else:
                 warn = issues[0]
-                self.env_status_label.setText(warn["message"])
+                self.env_status_label.setText(_display_tw(warn["message"]))
         else:
             err = next((i for i in issues if i["level"] == "error"), issues[0])
             self.env_icon.setIcon(FluentIcon.CANCEL)
-            self.env_status_label.setText(err["message"])
+            self.env_status_label.setText(_display_tw(err["message"]))
 
     def _on_relaunch_admin(self) -> None:
         if relaunch_gui_as_admin():
             QApplication.quit()
         else:
-            self._show_error_infobar("提权失败", "请右键手动选择「以管理员身份运行」。")
+            self._show_error_infobar("無法取得管理員權限", "請按右鍵選擇「以系統管理員身分執行」。")
 
     def _on_resize_16_9_clicked(self) -> None:
         res = self._window_resizer(self._last_xtlr_hwnd)
         if res.get("ok"):
             InfoBar.success(
-                title="已调整窗口",
-                content=str(res.get("message") or "已调整为 16:9 窗口。"),
+                title="已調整視窗",
+                content=_display_tw(res.get("message") or "已調整為 16:9 視窗。"),
                 orient=Qt.Orientation.Horizontal,
                 isClosable=True,
                 position=InfoBarPosition.TOP,
@@ -767,7 +773,7 @@ class MainWindow(FramelessWindow):
             )
             self.refresh_environment()
         else:
-            self._show_error_infobar("调整窗口失败", str(res.get("error") or "请先在游戏设置里切换为窗口化。"))
+            self._show_error_infobar("調整視窗失敗", str(res.get("error") or "請先在遊戲設定裡切換為視窗化。"))
 
     def _start_silent_update_check(self) -> None:
         checker = self._update_checker
@@ -791,7 +797,7 @@ class MainWindow(FramelessWindow):
             return
         self._latest_update_info = info
         latest = str(info.get("latest") or "").strip()
-        self.update_btn.setText(f" 新版本 v{latest}" if latest else " 发现新版本")
+        self.update_btn.setText(f" 新版本 v{latest}" if latest else " 發現新版本")
         self.update_btn.setVisible(True)
 
     def _show_update_dialog(self) -> None:
@@ -800,42 +806,42 @@ class MainWindow(FramelessWindow):
             return
         cur = info.get("current", "")
         lat = info.get("latest", "")
-        notes = info.get("notes") or "优化了体验与稳定性，推荐更新。"
+        notes = info.get("notes") or "最佳化了體驗與穩定性，推薦更新。"
         mirror_url = str(info.get("mirror_url") or "").strip()
-        mirror_label = str(info.get("mirror_label") or "国内网盘下载").strip()
+        mirror_label = str(info.get("mirror_label") or "備用下載").strip()
         release_url = str(info.get("release_url") or "").strip()
 
-        body = f"当前版本：v{cur}  →  最新版本：v{lat}\n\n{notes}"
-        box = MessageBox("发现新版本", body, self)
+        body = f"目前版本：v{cur}  →  最新版本：v{lat}\n\n{notes}"
+        box = MessageBox("發現新版本", body, self)
         if mirror_url:
             box.yesButton.setText(mirror_label)
-            box.cancelButton.setText("GitHub 官方下载")
+            box.cancelButton.setText("GitHub 官方下載")
             if box.exec():
                 webbrowser.open(mirror_url)
             elif release_url:
                 webbrowser.open(release_url)
         else:
-            box.yesButton.setText("打开 GitHub 下载")
-            box.cancelButton.setText("稍后再说")
+            box.yesButton.setText("開啟 GitHub 下載")
+            box.cancelButton.setText("稍後再說")
             if box.exec() and release_url:
                 webbrowser.open(release_url)
 
     def _show_tutorial_dialog(self) -> None:
         content = (
-            "【使用前提】\n"
-            "• 必须已解锁难度 8（D8）星塔，且「研究计划」全部点满。\n\n"
+            "【使用條件】\n"
+            "• 必須已解鎖難度 8（D8）星塔，且「研究計畫」全部點滿。\n\n"
             "【4 步上手】\n"
-            "1. 在游戏内复制要使用的潜能预设码，粘贴到本程序「第2步」；\n"
-            "2. 在游戏内对应编队选好同一套预设，并按需调整秘纹；\n"
-            "3. 在本程序点选对应的编队编号（编队 1~6）与运行局数；\n"
-            "4. 确认「第1步」状态正常后点击「开始爬塔」（按 F10 随时停止）。\n\n"
-            "【可在哪些游戏界面点开始？】\n"
-            "• 推荐停在「游戏主界面」（可见「出发」按钮），或任意带左上角「返回主页」图标的常规界面（先关闭公告/活动弹窗，不要在剧情或抽卡页开始）。\n\n"
-            "【断点续行（继续上次进度）注意事项】\n"
-            "• 仅在 6 小时内、同一预设码、且已进入塔内拿到潜能或逛过商店后意外中断时出现；\n"
-            "• 需确保游戏当前仍在塔内，且暂停期间未手动选牌/买商店/强化；若已退回主界面或手动操作过，请直接点「开始爬塔」重开。"
+            "1. 在遊戲內複製要使用的潛能預設碼，貼到本程式「第2步」；\n"
+            "2. 在遊戲內對應編隊選好同一套預設，並按需調整祕紋；\n"
+            "3. 在本程式點選對應的編隊編號（編隊 1~6）與執行局數；\n"
+            "4. 確認「第1步」狀態正常後點選「開始爬塔」（按 F10 隨時停止）。\n\n"
+            "【可在哪些遊戲介面點開始？】\n"
+            "• 推薦停在「遊戲主介面」（可見「出發」按鈕），或任意帶左上角「返回主頁」圖示的常規介面（先關閉公告/活動彈窗，不要在劇情或抽卡頁開始）。\n\n"
+            "【斷點續行（繼續上次進度）注意事項】\n"
+            "• 僅在 6 小時內、同一預設碼、且已進入塔內拿到潛能或逛過商店後意外中斷時出現；\n"
+            "• 需確保遊戲目前仍在塔內，且暫停期間未手動選牌/買商店/強化；若已退回主介面或手動操作過，請直接點「開始爬塔」重開。"
         )
-        box = MessageBox("使用教程", content, self)
+        box = MessageBox("使用說明", content, self)
         box.cancelButton.hide()
         box.yesButton.setText("知道了")
         box.exec()
@@ -843,7 +849,7 @@ class MainWindow(FramelessWindow):
     def _show_error_infobar(self, title: str, content: str) -> None:
         InfoBar.error(
             title=title,
-            content=content,
+            content=_display_tw(content),
             orient=Qt.Orientation.Horizontal,
             isClosable=True,
             position=InfoBarPosition.TOP,
@@ -856,9 +862,9 @@ class MainWindow(FramelessWindow):
             return
         title = f"爬塔完成（{self._run_completed_count}/{self._run_total_count} 局）"
         if report:
-            body = f"Lv.{report.get('est_level', 0)} · {report.get('est_score', 0)}分 | {report.get('total_grabs', 0)} 潜能"
+            body = f"Lv.{report.get('est_level', 0)} · {report.get('est_score', 0)}分 | {report.get('total_grabs', 0)} 潛能"
         else:
-            body = "本轮爬塔任务已结束。"
+            body = "本輪爬塔任務已結束。"
         self._tray_icon.showMessage(title, body, QSystemTrayIcon.MessageIcon.Information, 4500)
 
     def refresh_reports(self) -> None:
@@ -870,7 +876,7 @@ class MainWindow(FramelessWindow):
 
         reports = parse_recent_reports(self._log_dir, limit=30)
         if not reports:
-            empty = QLabel("暂无战报")
+            empty = QLabel("暫無戰報")
             empty.setStyleSheet("color: #64748b; font-size: 12px; padding: 6px;")
             self.reports_layout.addWidget(empty)
             self.reports_layout.addStretch(1)
@@ -895,7 +901,7 @@ class MainWindow(FramelessWindow):
             score_lbl = QLabel(f"{prefix}Lv.{est_lv} · {est_sc}")
             score_lbl.setStyleSheet(tier_qss)
 
-            pot_lbl = QLabel(f"{rep.get('total_grabs', 0)} 潜能")
+            pot_lbl = QLabel(f"{rep.get('total_grabs', 0)} 潛能")
             pot_lbl.setStyleSheet(
                 "background-color: #f1f5f9; color: #0f766e;"
                 "border: 1px solid #99f6e4; border-radius: 6px;"
@@ -929,7 +935,7 @@ class MainWindow(FramelessWindow):
             self._body_layout.setStretchFactor(self._bottom_spacer, 0)
             self.resize(self.width(), max(self._expanded_height, 670))
         else:
-            self.collapse_drawer_btn.setText("展开")
+            self.collapse_drawer_btn.setText("展開")
             self.collapse_drawer_btn.setIcon(FluentIcon.DOWN)
             self.drawer_card.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Fixed)
             self._body_layout.setStretchFactor(self.drawer_card, 0)
@@ -950,7 +956,7 @@ class MainWindow(FramelessWindow):
             self.run_tip_label.setStyleSheet("color: #b45309; font-size: 11px; font-weight: 600;")
         else:
             self.action_btn.setObjectName("ActionStart")
-            self.action_btn.setText(" 开始爬塔")
+            self.action_btn.setText(" 開始爬塔")
             self.action_btn.setIcon(FluentIcon.PLAY.icon(color="#ffffff"))
             self.action_btn.setEnabled(self._preset_valid)
             self.run_tip_label.setStyleSheet("color: #64748b; font-size: 11px;")
@@ -972,11 +978,11 @@ class MainWindow(FramelessWindow):
 
     def _confirm_resume_dialog(self) -> bool:
         box = MessageBox(
-            "确认断点续行",
-            "请确认游戏当前仍在塔内，且暂停期间未手动选牌、买商店或强化。\n若已退回主界面，请点取消并直接点「开始爬塔」重开。",
+            "確認斷點續行",
+            "請確認遊戲目前仍在塔內，且暫停期間未手動選牌、買商店或強化。\n若已退回主介面，請點取消並直接點「開始爬塔」重開。",
             self,
         )
-        box.yesButton.setText("继续上次进度")
+        box.yesButton.setText("繼續上次進度")
         box.cancelButton.setText("取消")
         return bool(box.exec())
 
@@ -1011,8 +1017,8 @@ class MainWindow(FramelessWindow):
             self.refresh_environment()
             issues = env.get("issues") or []
             err = next((i for i in issues if i["level"] == "error"), None)
-            msg = f"{err['message']} {err.get('hint', '')}".strip() if err else "请先解决第1步环境检测中的问题。"
-            self._show_error_infobar("无法启动", msg)
+            msg = f"{err['message']} {err.get('hint', '')}".strip() if err else "請先解決第1步環境檢測中的問題。"
+            self._show_error_infobar("無法啟動", msg)
             return
         self._save_last_state()
         req = TowerRunRequest(
@@ -1028,7 +1034,7 @@ class MainWindow(FramelessWindow):
         try:
             self._manager.start_job(req)
         except Exception as exc:
-            self._show_error_infobar("启动失败", str(exc))
+            self._show_error_infobar("啟動失敗", str(exc))
             return
 
         self._is_running = True
@@ -1043,13 +1049,13 @@ class MainWindow(FramelessWindow):
         self._last_notified_report_ts = str(existing[0]["timestamp"]) if existing else ""
         self._refresh_controls()
         self.hud.update_state(
-            f"运行中 · 编队 {self._selected_party}",
+            f"執行中 · 編隊 {self._selected_party}",
             completed=0,
             total=self._run_total_count,
         )
         InfoBar.info(
-            title="已开始爬塔",
-            content="运行期间请勿切屏、最小化游戏或移动鼠标，随时按 F10 停止。",
+            title="已開始爬塔",
+            content="執行期間請勿切換視窗、最小化遊戲或移動滑鼠，隨時按 F10 停止。",
             orient=Qt.Orientation.Horizontal,
             isClosable=True,
             position=InfoBarPosition.TOP,
@@ -1084,11 +1090,11 @@ class MainWindow(FramelessWindow):
             ts = payload.get("ts", "")
             lvl = str(payload.get("level", "info")).upper()
             msg = str(payload.get("message", ""))
-            self.log_view.appendPlainText(f"[{ts}][{lvl}] {msg}")
+            self.log_view.appendPlainText(f"[{ts}][{lvl}] {_display_tw(msg)}")
             if "完整文字纪录" in msg or "完整纪录" in msg:
                 self._run_completed_count = min(self._run_total_count, self._run_completed_count + 1)
                 self.hud.update_state(
-                    "运行中",
+                    "執行中",
                     completed=self._run_completed_count,
                     total=self._run_total_count,
                 )
@@ -1100,7 +1106,7 @@ class MainWindow(FramelessWindow):
         elif kind == "node" and payload.get("status") == "starting":
             node = str(payload.get("node", ""))
             short = node.replace("星塔_", "").replace("_agent", "")
-            self.hud.update_state(short)
+            self.hud.update_state(_display_tw(short))
         elif kind == "job_state":
             state = str(payload.get("state", "idle"))
             if state in ("succeeded", "stopped", "failed"):
@@ -1120,7 +1126,7 @@ class MainWindow(FramelessWindow):
                         self._send_completion_toast(latest[0])
                 err = str(payload.get("error") or "").strip()
                 if state == "failed":
-                    self._show_error_infobar("已停止", err or "任务异常结束，请查看实时日志。")
+                    self._show_error_infobar("已停止", err or "任務異常結束，請檢視即時日誌。")
                     self.drawer_pivot.setCurrentItem("logs")
                     self._select_drawer_tab(1)
 

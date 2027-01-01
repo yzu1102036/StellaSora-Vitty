@@ -1,7 +1,7 @@
 # StellaSora-Vita D8 速通自动爬塔默认配置 (MaaFw v6 进程内底座 + v2.3.0+calibration 模拟器)
 
 [game]
-process_name = "xtlr.exe"
+process_name = "StellaSora.exe"
 tower_id = 209                 # 109=组1光/地D8, 209=组2水/风D8, 309=组3火/暗D8
 tower_group = 2
 resolution = [1920, 1080]
@@ -17,7 +17,7 @@ party_index = 0                # 0=保持当前编队, 1..6=自动切换到指�
 start_inside_tower = false     # true=已在塔内中途接管续跑, false=从主界面/星塔入口开跑
 god_roll_mode = true           # SuperVita 冲大毕业高门槛档位
 forbidden_potentials = ""      # 禁抓负收益潜能名（逗号分隔，可选）
-lang = "cn"
+lang = "tw"
 
 [objective]
 mode = "combat_effective"

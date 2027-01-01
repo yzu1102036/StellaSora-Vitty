@@ -9,7 +9,7 @@ from collections.abc import Callable
 from importlib.metadata import PackageNotFoundError, version as pkg_version
 from typing import Any
 
-REPO_OWNER = "aerofrix"
+REPO_OWNER = "yzu1102036"
 REPO_NAME = "StellaSora-Vitty"
 DEFAULT_RELEASE_URL = f"https://github.com/{REPO_OWNER}/{REPO_NAME}/releases/latest"
 
@@ -69,7 +69,7 @@ def _normalize_payload(payload: dict[str, Any], current_version: str) -> dict[st
         payload.get("release_url") or payload.get("html_url") or DEFAULT_RELEASE_URL
     ).strip()
     mirror_url = str(payload.get("mirror_url") or "").strip()
-    mirror_label = str(payload.get("mirror_label") or "国内网盘下载").strip()
+    mirror_label = str(payload.get("mirror_label") or "備用下載").strip()
     notes = str(payload.get("notes") or payload.get("body") or "").strip()
     if len(notes) > 360:
         notes = notes[:357].rstrip() + "..."

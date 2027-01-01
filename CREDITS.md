@@ -1,5 +1,7 @@
 # Credits & Attribution (来源与致谢)
 
+台服分支沿用 [aerofrix/StellaSora-Vitty](https://github.com/aerofrix/StellaSora-Vitty) 的 GPL-3.0 授權。桌面版使用 [OpenCC Python Reimplemented](https://github.com/yichen0831/opencc-python)（Apache-2.0）轉換動態提示與日誌的顯示文字。
+
 本项目整合了成熟的进程内 `MaaFramework v6` 爬塔流水线底座与 `v2.3.0+calibration` 离线 POMDP 校准模拟器，以下组件与规则清晰标注出处与开源许可：
 
 1. **`maa_substrate/`（进程内 `maafw` 运行时引擎、爬塔图像模板与流水线、预设码解码、进店背包协奏扫描及冲顶决策核心）**

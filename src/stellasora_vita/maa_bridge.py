@@ -18,7 +18,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
-from stellasora_vita.perception.capture import find_game_hwnd, get_client_rect
+from stellasora_vita.perception.capture import find_game_hwnd, game_executable, get_client_rect
 from stellasora_vita.runtime.actuator import is_f10_pressed
 
 
@@ -74,20 +74,20 @@ class MaaRunOptions:
     min_record_level: int = 0
     min_potential_count: int = 0
     valuenet_weights_path: str = ""
-    lang: str = "cn"
+    lang: str = "tw"
     log_dir: Path = Path("logs")
 
 
-def run_maa_self_check(substrate_root: Path | None = None, *, lang: str = "cn") -> dict[str, Any]:
-    """Run in-process MaaFw v6 resource, custom node, catalog, and PID-strict xtlr.exe check."""
+def run_maa_self_check(substrate_root: Path | None = None, *, lang: str = "tw") -> dict[str, Any]:
+    """Run in-process MaaFw v6 resource, custom node, catalog, and PID-strict game check."""
     root = _ensure_substrate_importable(substrate_root)
     from runtime.maa_engine import StandaloneMaaEngine, inspect_game_aspect_ratio
 
     engine = StandaloneMaaEngine(project_root=root)
     summary = engine.run_self_check(lang=lang, platform="windows")
 
-    # Augment with strict PID-verified xtlr.exe window check (never fooled by browser titles)
-    xtlr = find_game_hwnd("xtlr.exe")
+    # Augment with strict PID-verified game window check (never fooled by browser titles)
+    xtlr = find_game_hwnd(game_executable(lang))
     if xtlr is not None:
         hwnd, title, exe = xtlr
         rect = get_client_rect(hwnd)
@@ -107,7 +107,7 @@ def run_maa_self_check(substrate_root: Path | None = None, *, lang: str = "cn") 
 def decode_preset_preview(
     share_code: str,
     *,
-    lang: str = "cn",
+    lang: str = "tw",
     treat_all_lv1_as_must: bool = True,
     substrate_root: Path | None = None,
 ) -> dict[str, Any]:
@@ -127,7 +127,7 @@ def _resolve_controller_type(requested: str) -> str:
         return req
     from runtime.maa_engine import is_running_as_admin
 
-    # Win32 background messaging requires elevation when xtlr.exe runs elevated;
+    # Win32 background messaging requires elevation when game runs elevated;
     # fall back cleanly to foreground input when running without UAC elevation.
     return "win32_bg" if is_running_as_admin() else "win32_fg"
 
@@ -189,15 +189,16 @@ def run_maa_tower(
     from runtime.state_bridge import StateBridge
     from maa.tasker import Tasker
 
-    xtlr = find_game_hwnd("xtlr.exe")
+    target = game_executable(opts.lang)
+    xtlr = find_game_hwnd(target)
     if xtlr is None:
-        _emit_local("error", "未检测到可见的 xtlr.exe 游戏窗口（请确认游戏已打开且未最小化）。")
+        _emit_local("error", f"未检测到可见的 {target} 游戏窗口（请确认游戏已打开且未最小化）。")
         return 1
 
     hwnd, title, exe = xtlr
     rect = get_client_rect(hwnd)
     if rect is None:
-        _emit_local("error", "无法读取 xtlr.exe 窗口客户区尺寸。")
+        _emit_local("error", f"无法读取 {exe} 窗口客户区尺寸。")
         return 1
 
     asp = inspect_game_aspect_ratio(rect.width, rect.height)

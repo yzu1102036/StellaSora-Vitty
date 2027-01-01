@@ -66,7 +66,7 @@ class AutoTowerRunner:
                     raise EmergencyStopTriggered("F10 pressed")
                 bgr, rect = self.capturer.grab()
                 if bgr is None or rect is None:
-                    print("[WAIT] Waiting for xtlr.exe window...")
+                    print("[WAIT] Waiting for StellaSora.exe window...")
                     time.sleep(1.5)
                     continue
 
@@ -88,7 +88,7 @@ class AutoTowerRunner:
                     try:
                         self.actuator.execute(cont_plan)
                     except WindowNotFocusedError:
-                        print("[WAIT] Please focus the xtlr.exe game window (waiting 1.5s)...")
+                        print("[WAIT] Please focus the StellaSora.exe game window (waiting 1.5s)...")
                         time.sleep(1.5)
                     else:
                         time.sleep(0.55)
@@ -140,7 +140,7 @@ class AutoTowerRunner:
                     try:
                         self.actuator.execute(plan)
                     except WindowNotFocusedError:
-                        print("[WAIT] Please focus the xtlr.exe game window (waiting 1.5s)...")
+                        print("[WAIT] Please focus the StellaSora.exe game window (waiting 1.5s)...")
                         time.sleep(1.5)
                         not_focused = True
                         break

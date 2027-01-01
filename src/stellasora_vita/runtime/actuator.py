@@ -19,7 +19,7 @@ class EmergencyStopTriggered(RuntimeError):
 
 
 class WindowNotFocusedError(RuntimeError):
-    """Raised when xtlr.exe is not the active foreground window (caller should wait, not crash)."""
+    """Raised when StellaSora.exe is not the active foreground window (caller should wait, not crash)."""
 
 
 def is_f10_pressed() -> bool:
@@ -35,9 +35,9 @@ class DryRunActuator:
 
 
 class Win32ForegroundActuator:
-    """Foreground Win32 mouse clicker strictly guarded by xtlr.exe foreground check + F10 e-stop."""
+    """Foreground Win32 mouse clicker strictly guarded by StellaSora.exe foreground check + F10 e-stop."""
 
-    def __init__(self, *, allowed_exe: str = "xtlr.exe", step_delay_sec: float = 0.38) -> None:
+    def __init__(self, *, allowed_exe: str = "StellaSora.exe", step_delay_sec: float = 0.38) -> None:
         self.allowed_exe = allowed_exe.lower()
         self.step_delay_sec = step_delay_sec
 
@@ -46,7 +46,7 @@ class Win32ForegroundActuator:
             raise EmergencyStopTriggered("Global F10 emergency stop pressed")
         fg = int(_user32.GetForegroundWindow())
         exe = get_exe_name(fg)
-        if exe not in (self.allowed_exe, "stellasora.exe"):
+        if exe != self.allowed_exe:
             raise WindowNotFocusedError(
                 f"Foreground window is '{exe or 'unknown'}', expected '{self.allowed_exe}'."
             )

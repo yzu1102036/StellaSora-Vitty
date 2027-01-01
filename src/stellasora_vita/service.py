@@ -23,6 +23,7 @@ from datetime import datetime
 from pathlib import Path
 from typing import Any
 
+from stellasora_vita.perception.capture import game_executable
 from stellasora_vita.maa_bridge import (
     MaaRunOptions,
     decode_preset_preview,
@@ -168,7 +169,7 @@ def is_window_process_admin(hwnd: int) -> bool | None:
 def check_environment(
     *,
     substrate_root: Path | None = None,
-    lang: str = "cn",
+    lang: str = "tw",
 ) -> dict[str, Any]:
     """Run full environment diagnostics for GUI, CLI, and MCP callers."""
     raw = run_maa_self_check(substrate_root=substrate_root, lang=lang)
@@ -211,7 +212,7 @@ def check_environment(
             {
                 "level": "error",
                 "code": "game_window_not_found",
-                "message": "未检测到可见的星塔旅人（xtlr.exe）游戏窗口。",
+                "message": f"未检测到可见的星塔旅人（{game_executable(lang)}）游戏窗口。",
                 "hint": "请先启动游戏并确保窗口未被最小化。",
             }
         )
@@ -274,7 +275,7 @@ def check_environment(
 def decode_preset_info(
     preset_code: str,
     *,
-    lang: str = "cn",
+    lang: str = "tw",
     substrate_root: Path | None = None,
 ) -> dict[str, Any]:
     """Decode and validate an in-game preset share code with user-friendly error messages."""
@@ -493,7 +494,7 @@ class TowerRunRequest:
     controller_type: str = "auto"
     enable_auto_decompose: bool = False
     keep_top_k: int = 5
-    lang: str = "cn"
+    lang: str = "tw"
     log_dir: Path = field(default_factory=default_log_dir)
     quiet_stdout: bool = False
 

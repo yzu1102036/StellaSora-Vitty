@@ -7,13 +7,13 @@
 #  1~6 = 切换到指定编队槽位并核验旅人名称
 
 [teams.light]
-aliases = ["光", "光队", "1"]
+aliases = ["光", "光隊", "光队", "1"]
 party_index = -1
 preset_code = "在此填入你的光队潜能预设码"
 desc = "光队示例"
 
 [teams.wind]
-aliases = ["风", "风队", "4"]
+aliases = ["風", "風隊", "风", "风队", "4"]
 party_index = -1
 preset_code = "在此填入你的风队潜能预设码"
 desc = "风队示例"

@@ -45,7 +45,8 @@ def test_decode_preset_info_returns_structured_summary() -> None:
     assert info["tower_name"] == "光土塔"
     assert len(info["trekkers"]) == 3
     assert info["trekkers"][0]["role"] == "主控"
-    assert info["trekkers"][0]["name"] == "尘沙（源初）"
+    assert info["trekkers"][0]["name"] == "破曉塵沙"
+    assert decode_preset_info(VALID_LIGHT_PRESET, lang="cn")["trekkers"][0]["name"] == "尘沙（源初）"
     assert len(info["trekkers"][0]["pink_cores"]) == 2
     assert len(info["trekkers"][0]["lv6_targets"]) == 8
     assert len(info["trekkers"][1]["lv6_targets"]) == 2

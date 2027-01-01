@@ -12,6 +12,7 @@ Locks in 3 principled improvements verified on both 8-team standard CRN and mixe
 from __future__ import annotations
 
 import types
+from pathlib import Path
 
 from stellasora_vita.contracts import (
     ActionType,
@@ -172,22 +173,29 @@ def test_live_15f_200c_drink_reserve_protects_20f_notes_when_rainbow_not_secured
     assert best is None, f"Expected 15F to skip 200c full-price drink when projected_build_score < 9150, got {best}"
 
 
-def test_cli_team_shortcut_resolves_all_six_real_teams() -> None:
+def test_cli_team_shortcut_resolves_all_six_slots(tmp_path: Path) -> None:
     from stellasora_vita.cli import build_parser, resolve_team_shortcut
 
     expected = [
         ("光", 1),
         ("地", 2),
         ("水", 3),
-        ("风", 4),
+        ("風", 4),
         ("火", 5),
         ("暗", 6),
     ]
+    # A clean checkout must not depend on a player's private teams.toml.
+    teams = tmp_path / "teams.toml"
+    teams.write_text("".join(
+        f'[teams.slot{slot}]\naliases = ["{alias}"]\nparty_index = {slot}\n'
+        f'preset_code = "{"A" * 32}{slot}"\ndesc = "{alias}隊"\n'
+        for alias, slot in expected
+    ), encoding="utf-8")
     for alias, exp_party in expected:
-        code, party, desc = resolve_team_shortcut(alias)
+        code, party, desc = resolve_team_shortcut(alias, teams)
         assert party == exp_party
-        assert len(code) >= 30
-        assert desc
+        assert code == "A" * 32 + str(exp_party)
+        assert desc == alias + "隊"
     parser = build_parser()
     assert parser.parse_args(["--single-run", "--team", "火"]).team == "火"
 

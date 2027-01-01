@@ -45,7 +45,7 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--sim-config", type=Path, default=_repo_root() / "config" / "sim_calibration.toml")
 
     mode = p.add_mutually_exclusive_group(required=True)
-    mode.add_argument("--self-check", action="store_true", help="Verify in-process MaaFw v6, OCR models, nodes, and xtlr.exe window")
+    mode.add_argument("--self-check", action="store_true", help="Verify in-process MaaFw v6, OCR models, nodes, and game window")
     mode.add_argument("--decode-preset", type=str, metavar="CODE", help="Decode and preview an in-game preset share code")
     mode.add_argument("--benchmark", action="store_true", help="Run offline v2.3.0+calibration CRN simulator benchmark")
     mode.add_argument("--calibrate-logs", action="store_true", help="Audit JSONL logs against calibration priors")
@@ -127,21 +127,21 @@ def main(argv: list[str] | None = None) -> int:
 
         return gui_main([])
 
+    cfg = _load_toml(args.config)
+    lang = str(cfg.get("maa", {}).get("lang", "tw"))
     if args.self_check:
-        res = run_maa_self_check()
+        res = run_maa_self_check(lang=lang)
         print(json.dumps(res, ensure_ascii=False, indent=2))
         return 0 if res.get("ok") else 1
 
     if args.decode_preset:
         try:
-            decoded = decode_preset_preview(args.decode_preset)
+            decoded = decode_preset_preview(args.decode_preset, lang=lang)
             print(json.dumps(decoded, ensure_ascii=False, indent=2))
             return 0
         except ValueError as exc:
             print(json.dumps({"ok": False, "error": str(exc)}, ensure_ascii=False, indent=2))
             return 1
-
-    cfg = _load_toml(args.config)
 
     if args.benchmark:
         catalog = GameCatalog()
@@ -235,7 +235,7 @@ def main(argv: list[str] | None = None) -> int:
         god_roll_mode=bool(maa_raw.get("god_roll_mode", True)),
         min_record_level=int(obj_raw.get("target_build_rank", 0)) if args.loop else 0,
         min_potential_count=int(obj_raw.get("target_effective_u", 0)) if args.loop else 0,
-        lang=str(maa_raw.get("lang", "cn")),
+        lang=lang,
         log_dir=resolve_user_data_root() / str(rt.get("log_dir", "logs")),
     )
     return run_maa_tower(opts)

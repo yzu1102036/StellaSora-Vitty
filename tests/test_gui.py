@@ -60,13 +60,13 @@ def test_fluent_gui_preset_preview_shows_main_tag_without_element(qapp: QApplica
         win.preset_input.setText("invalid!!!")
         qapp.processEvents()
         assert win.action_btn.isEnabled() is False
-        assert "预设码" in win.preview_label.text()
+        assert "預設碼" in win.preview_label.text()
 
         win.preset_input.setText(VALID_LIGHT_PRESET)
         qapp.processEvents()
         assert win.action_btn.isEnabled() is True
         assert win.main_role_tag.isHidden() is False
-        assert "尘沙（源初）" in win.preview_label.text()
+        assert "破曉塵沙" in win.preview_label.text()
         assert "光土塔" not in win.preview_label.text()
     finally:
         win.close()
@@ -95,6 +95,7 @@ def test_fluent_gui_party_slot_selection(qapp: QApplication, tmp_path: Path) -> 
         assert mgr.wait_for_idle(timeout=2.0)
         qapp.processEvents()
         assert len(captured) == 1
+        assert captured[0].lang == "tw"
         assert captured[0].party_index == 4
         assert captured[0].resume_checkpoint is False
     finally:
@@ -129,7 +130,7 @@ def test_fluent_gui_morphing_button_and_pure_pill_hud(qapp: QApplication, tmp_pa
         assert win.to_hud_btn.isHidden() is False
         assert win.to_hud_btn.objectName() == "ToHudBtn"
         assert "F10" in win.hud.stop_btn.text()
-        assert "切屏" in win.run_tip_label.text() and "鼠标" in win.run_tip_label.text()
+        assert "切換視窗" in win.run_tip_label.text() and "滑鼠" in win.run_tip_label.text()
         assert win.party_buttons[1].isEnabled() is False
 
         # Toggle into HUD -> verify progress -> expand back -> return to HUD -> stop from HUD
@@ -149,10 +150,10 @@ def test_fluent_gui_morphing_button_and_pure_pill_hud(qapp: QApplication, tmp_pa
         win.hud.stop_btn.click()
         assert mgr.wait_for_idle(timeout=2.0)
         qapp.processEvents()
-        assert "开始" in win.action_btn.text()
+        assert "開始" in win.action_btn.text()
         assert win.hud.isVisible() is False
         assert win.party_buttons[1].isEnabled() is True
-        assert "编队 1 与预设不符" in win.log_view.toPlainText()
+        assert "編隊 1 與預設不符" in win.log_view.toPlainText()
     finally:
         win.close()
 

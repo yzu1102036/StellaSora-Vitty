@@ -121,7 +121,7 @@ class FloatingHudWindow(QWidget):
         self.dot_indicator.setFixedSize(8, 8)
         lay.addWidget(self.dot_indicator)
 
-        self.status_label = QLabel("运行中")
+        self.status_label = QLabel("執行中")
         self.status_label.setObjectName("HudStatus")
         lay.addWidget(self.status_label)
 
@@ -134,11 +134,11 @@ class FloatingHudWindow(QWidget):
         self.stop_btn.setObjectName("HudStopBtn")
         self.stop_btn.setFixedHeight(26)
         self.stop_btn.setCursor(Qt.CursorShape.PointingHandCursor)
-        self.stop_btn.setToolTip("点击或随时按键盘 F10 安全停止")
+        self.stop_btn.setToolTip("點選或隨時按鍵盤 F10 安全停止")
         self.stop_btn.clicked.connect(self.stop_requested.emit)
         lay.addWidget(self.stop_btn)
 
-        self.expand_btn = QPushButton("展开")
+        self.expand_btn = QPushButton("展開")
         self.expand_btn.setObjectName("HudExpandBtn")
         self.expand_btn.setFixedHeight(26)
         self.expand_btn.setCursor(Qt.CursorShape.PointingHandCursor)

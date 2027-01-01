@@ -26,7 +26,7 @@ def main(argv: list[str] | None = None) -> int:
 
     parser = argparse.ArgumentParser(
         prog="stellasora-vita-gui",
-        description="StellaSora-Vita 极简桌面端 (v8.1 ValueNet)",
+        description="StellaSora-Vita 極簡桌面端 (v8.1 ValueNet)",
     )
     parser.add_argument("--log-dir", type=Path, default=None)
     args = parser.parse_args(argv)
@@ -38,10 +38,10 @@ def main(argv: list[str] | None = None) -> int:
     from stellasora_vita.gui.main_window import MainWindow
 
     app = QApplication(sys.argv[:1])
-    app.setApplicationName("维维塔 / Vitty")
+    app.setApplicationName("維維塔 / Vitty 台服版")
 
-    # Apply Fluent theme & system-locale translations (both Fluent and Qt base menus)
-    locale = QLocale.system()
+    # Apply Fluent theme & Taiwan translations (both Fluent and Qt base menus)
+    locale = QLocale("zh_TW")
     fluent_translator = FluentTranslator(locale)
     app.installTranslator(fluent_translator)
 

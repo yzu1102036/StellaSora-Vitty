@@ -26,9 +26,12 @@ USER_WIND_CODE = "AAAApgAAAIkAAAB7zbAjAAbDiAMMAKGGwAwAtwADQ/8AA0QrAANEOAADRAAAA0
 def test_decode_preset_treats_all_lv1_as_mechanism_cards() -> None:
     decoded = decode_preset_preview(USER_WIND_CODE, treat_all_lv1_as_must=True)
     t0, t1, t2 = decoded["trekkers"]
-    assert t0["lv1_must_have"] == ["铃音满满"]
+    assert t0["lv1_must_have"] == ["鈴音滿滿"]
     assert t0["optionals"] == []
-    assert set(t1["lv1_must_have"]) == {"力场牵引", "破阵重击"}
+    assert set(t1["lv1_must_have"]) == {"力場牽引", "破陣重擊"}
+    cn = decode_preset_preview(USER_WIND_CODE, lang="cn", treat_all_lv1_as_must=True)
+    assert cn["trekkers"][0]["lv1_must_have"] == ["铃音满满"]
+    assert set(cn["trekkers"][1]["lv1_must_have"]) == {"力场牵引", "破阵重击"}
     assert t1["optionals"] == []
     assert len(t2["lv6_cores"]) == 4
     assert t2["lv1_must_have"] == []

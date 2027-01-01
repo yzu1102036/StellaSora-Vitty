@@ -7,9 +7,32 @@ def test_maa_substrate_self_check_ok() -> None:
     res = run_maa_self_check()
     assert res["ok"] is True, f"MaaFw self-check failed: {res}"
     assert res["resource_loaded"] is True
+    assert res["lang"] == "tw"
     assert res["isolated"] is True
     assert res["pipeline_node_count"] >= 130
     assert res["registered_total_custom_nodes"] >= 20
+
+
+def test_tw_runtime_uses_localized_ocr_and_events() -> None:
+    from stellasora_vita.maa_bridge import MaaRunOptions
+    from stellasora_vita.perception.capture import game_executable
+
+    root = _ensure_substrate_importable()
+    from runtime.maa_engine import RunConfig, StandaloneMaaEngine, build_pipeline_override
+
+    lang = MaaRunOptions().lang
+    assert lang == "tw"
+    assert game_executable(lang) == "StellaSora.exe"
+    assert game_executable("cn") == "xtlr.exe"
+    resource = StandaloneMaaEngine(project_root=root).build_resource(lang=lang)
+    shop = resource.get_node_data("星塔_节点_进入商店_agent")
+    assert "商店購物" in shop["recognition"]["param"]["expected"]
+    override = build_pipeline_override(RunConfig(lang=lang), project_root=root)
+    entry = override["星塔_入口_agent"]["attach"]
+    assert entry["lang"] == "tw"
+    assert entry["event_rules"] == "ascension_event_universal650_tw.json"
+    cap = override["通用650_纪录满库拦停"]["recognition"]["param"]
+    assert "紀錄數量已達上限" in cap["expected"]
 
 
 def test_substrate_trekker_catalog_has_v230_christmas_content() -> None:

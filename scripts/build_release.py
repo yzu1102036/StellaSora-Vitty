@@ -74,7 +74,7 @@ hiddenimports = [
     "stellasora_vita.cli",
 ]
 
-for pkg in ("maa", "rapidocr_onnxruntime", "qfluentwidgets", "qframelesswindow"):
+for pkg in ("maa", "opencc", "rapidocr_onnxruntime", "qfluentwidgets", "qframelesswindow"):
     d, b, h = collect_all(pkg)
     datas += d
     binaries += b
