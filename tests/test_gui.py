@@ -127,6 +127,9 @@ def test_fluent_gui_morphing_button_and_pure_pill_hud(qapp: QApplication, tmp_pa
         qapp.processEvents()
         assert "停止" in win.action_btn.text()
         assert win.to_hud_btn.isHidden() is False
+        assert win.to_hud_btn.objectName() == "ToHudBtn"
+        assert "F10" in win.hud.stop_btn.text()
+        assert "切屏" in win.run_tip_label.text() and "鼠标" in win.run_tip_label.text()
         assert win.party_buttons[1].isEnabled() is False
 
         # Toggle into HUD -> verify progress -> expand back -> return to HUD -> stop from HUD
@@ -261,5 +264,162 @@ def test_fluent_gui_smart_resume_button_ignores_empty_snapshot(qapp: QApplicatio
         assert mgr.wait_for_idle(timeout=2.0)
         assert len(captured) == 1
         assert captured[0].resume_checkpoint is True
+    finally:
+        win.close()
+
+
+def test_fluent_gui_shows_16_9_resize_button_on_16_10_and_refreshes(qapp: QApplication, tmp_path: Path) -> None:
+    resized_hwnds: list[int] = []
+    env_state = {"fixed": False}
+
+    def fake_env() -> dict[str, Any]:
+        if not env_state["fixed"]:
+            return {
+                "ready_to_run": False,
+                "admin_mismatch": False,
+                "resolution_status": "invalid_aspect",
+                "xtlr_window": {"hwnd": 7788, "client_width": 1920, "client_height": 1200},
+                "issues": [
+                    {
+                        "level": "error",
+                        "code": "invalid_aspect_ratio",
+                        "message": "游戏窗口分辨率 1920×1200（16:10）不是 16:9 比例。",
+                        "hint": "请切换为 16:9 窗口化。",
+                    }
+                ],
+            }
+        return {
+            "ready_to_run": True,
+            "admin_mismatch": False,
+            "resolution_status": "non_1080p_warning",
+            "xtlr_window": {"hwnd": 7788, "client_width": 1600, "client_height": 900},
+            "issues": [],
+        }
+
+    def fake_resizer(hwnd: int) -> dict[str, Any]:
+        resized_hwnds.append(hwnd)
+        env_state["fixed"] = True
+        return {"ok": True, "target": (1600, 900), "actual": (1600, 900), "message": "已调整为 1600×900（16:9）"}
+
+    mgr = TowerJobManager(runner_fn=lambda req, stop, cb: 0, log_dir=tmp_path)
+    win = MainWindow(
+        job_manager=mgr,
+        env_checker=fake_env,
+        window_resizer=fake_resizer,
+        log_dir=tmp_path,
+        state_path=tmp_path / "gui_last_state.json",
+    )
+    try:
+        qapp.processEvents()
+        assert win.resize_16_9_btn.isHidden() is False
+        win.resize_16_9_btn.click()
+        qapp.processEvents()
+        assert resized_hwnds == [7788]
+        assert win.resize_16_9_btn.isHidden() is True
+    finally:
+        win.close()
+
+
+def test_fluent_gui_mute_game_switch_mutes_on_start_and_restores_on_finish(
+    qapp: QApplication, tmp_path: Path
+) -> None:
+    events: list[tuple[str, int | None]] = []
+
+    class FakeMuter:
+        def mute_hwnd(self, hwnd: int) -> bool:
+            events.append(("mute", hwnd))
+            return True
+
+        def restore(self) -> bool:
+            events.append(("restore", None))
+            return True
+
+    env_with_hwnd = lambda: {
+        **_fake_env_ok(),
+        "xtlr_window": {"hwnd": 5566, "client_width": 1920, "client_height": 1080},
+    }
+    state_file = tmp_path / "gui_last_state.json"
+    mgr = TowerJobManager(runner_fn=lambda req, stop, cb: 0, log_dir=tmp_path)
+    win = MainWindow(
+        job_manager=mgr,
+        env_checker=env_with_hwnd,
+        audio_muter=FakeMuter(),
+        log_dir=tmp_path,
+        state_path=state_file,
+    )
+    try:
+        assert win.mute_game_switch.isChecked() is False
+        win.preset_input.setText(VALID_LIGHT_PRESET)
+        win.mute_game_switch.setChecked(True)
+        qapp.processEvents()
+
+        win.action_btn.click()
+        assert mgr.wait_for_idle(timeout=2.0)
+        qapp.processEvents()
+
+        assert ("mute", 5566) in events
+        assert ("restore", None) in events
+        saved = json.loads(state_file.read_text(encoding="utf-8"))
+        assert saved["mute_game_during_run"] is True
+    finally:
+        win.close()
+
+
+def test_fluent_gui_mute_game_switch_toggles_live_during_run(qapp: QApplication, tmp_path: Path) -> None:
+    events: list[tuple[str, int | None]] = []
+    started = threading.Event()
+
+    class FakeMuter:
+        def mute_hwnd(self, hwnd: int) -> bool:
+            events.append(("mute", hwnd))
+            return True
+
+        def restore(self) -> bool:
+            events.append(("restore", None))
+            return True
+
+    def slow_runner(req: TowerRunRequest, stop_event: threading.Event, on_event: Any) -> int:
+        started.set()
+        while not stop_event.is_set():
+            time.sleep(0.02)
+        return 0
+
+    env_with_hwnd = lambda: {
+        **_fake_env_ok(),
+        "xtlr_window": {"hwnd": 8899, "client_width": 1920, "client_height": 1080},
+    }
+    mgr = TowerJobManager(runner_fn=slow_runner, log_dir=tmp_path)
+    win = MainWindow(
+        job_manager=mgr,
+        env_checker=env_with_hwnd,
+        audio_muter=FakeMuter(),
+        log_dir=tmp_path,
+        state_path=tmp_path / "gui_last_state.json",
+    )
+    try:
+        win.preset_input.setText(VALID_LIGHT_PRESET)
+        qapp.processEvents()
+        win.action_btn.click()
+        assert started.wait(timeout=2.0)
+        qapp.processEvents()
+
+        # Switch stays enabled while running and toggles audio immediately
+        assert win.mute_game_switch.isEnabled() is True
+        assert events == []
+
+        win.mute_game_switch.setChecked(True)
+        qapp.processEvents()
+        assert events == [("mute", 8899)]
+
+        win.mute_game_switch.setChecked(False)
+        qapp.processEvents()
+        assert events == [("mute", 8899), ("restore", None)]
+
+        win.mute_game_switch.setChecked(True)
+        qapp.processEvents()
+        win.action_btn.click()
+        assert mgr.wait_for_idle(timeout=2.0)
+        qapp.processEvents()
+        assert events == [("mute", 8899), ("restore", None), ("mute", 8899), ("restore", None)]
     finally:
         win.close()

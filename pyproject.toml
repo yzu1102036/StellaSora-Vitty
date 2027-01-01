@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "stellasora-vita"
-version = "1.0.0"
+version = "1.0.1"
 description = "StellaSora D8 auto-tower CLI powered by in-process MaaFramework v6 + v2.3.0+calibration POMDP simulator"
 requires-python = ">=3.11"
 dependencies = [

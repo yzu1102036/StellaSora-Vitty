@@ -130,10 +130,11 @@ class FloatingHudWindow(QWidget):
         self.progress_label.setFixedHeight(24)
         lay.addWidget(self.progress_label)
 
-        self.stop_btn = QPushButton("停止")
+        self.stop_btn = QPushButton("停止 (F10)")
         self.stop_btn.setObjectName("HudStopBtn")
         self.stop_btn.setFixedHeight(26)
         self.stop_btn.setCursor(Qt.CursorShape.PointingHandCursor)
+        self.stop_btn.setToolTip("点击或随时按键盘 F10 安全停止")
         self.stop_btn.clicked.connect(self.stop_requested.emit)
         lay.addWidget(self.stop_btn)
 

@@ -58,6 +58,7 @@ from qframelesswindow import FramelessWindow, StandardTitleBar
 
 from stellasora_vita.gui.backdrop import relaunch_gui_as_admin
 from stellasora_vita.gui.hud import FloatingHudWindow
+from stellasora_vita.gui.win32_tools import GameAudioMuter, resize_window_to_16_9
 from stellasora_vita.maa_bridge import resolve_user_data_root
 from stellasora_vita.service import (
     TowerJobManager,
@@ -178,6 +179,20 @@ QPushButton#ActionStop {
 QPushButton#ActionStop:hover {
     background: qlineargradient(x1:0,y1:0,x2:1,y2:0, stop:0 #b91c1c, stop:1 #dc2626);
 }
+QPushButton#ToHudBtn {
+    background-color: #eff6ff;
+    color: #1d4ed8;
+    border: 1.5px solid #3b82f6;
+    border-radius: 7px;
+    padding: 4px 12px;
+    font-size: 12px;
+    font-weight: 700;
+}
+QPushButton#ToHudBtn:hover {
+    background-color: #dbeafe;
+    border-color: #2563eb;
+    color: #1e40af;
+}
 """
 
 
@@ -235,6 +250,8 @@ class MainWindow(FramelessWindow):
         *,
         job_manager: TowerJobManager | None = None,
         env_checker: Callable[[], dict[str, Any]] | None = None,
+        window_resizer: Callable[[int], dict[str, Any]] | None = None,
+        audio_muter: Any | None = None,
         log_dir: Path | None = None,
         state_path: Path | None = None,
     ) -> None:
@@ -247,6 +264,10 @@ class MainWindow(FramelessWindow):
         )
         self._manager = job_manager or TowerJobManager(log_dir=self._log_dir)
         self._env_checker = env_checker or check_environment
+        self._window_resizer = window_resizer or resize_window_to_16_9
+        self._audio_muter = audio_muter or GameAudioMuter()
+        self._last_xtlr_hwnd: int = 0
+        self._active_run_hwnd: int = 0
         self._preset_valid = False
         self._checkpoint_resumable = False
         self._is_running = False
@@ -312,7 +333,11 @@ class MainWindow(FramelessWindow):
         top_row.addWidget(self.brand_name_label)
         top_row.addStretch(1)
 
-        self.to_hud_btn = TransparentPushButton(FluentIcon.MINIMIZE, "切回悬浮窗")
+        self.to_hud_btn = QPushButton(" 切到悬浮窗")
+        self.to_hud_btn.setObjectName("ToHudBtn")
+        self.to_hud_btn.setIcon(FluentIcon.MINIMIZE.icon(color="#1d4ed8"))
+        self.to_hud_btn.setCursor(Qt.CursorShape.PointingHandCursor)
+        self.to_hud_btn.setToolTip("缩小为顶部透明悬浮胶囊，不遮挡游戏画面")
         self.to_hud_btn.setVisible(False)
         self.to_hud_btn.clicked.connect(self._minimize_to_hud)
         top_row.addWidget(self.to_hud_btn)
@@ -339,6 +364,10 @@ class MainWindow(FramelessWindow):
         self.admin_relaunch_btn.setVisible(False)
         self.admin_relaunch_btn.clicked.connect(self._on_relaunch_admin)
 
+        self.resize_16_9_btn = PrimaryPushButton(FluentIcon.FIT_PAGE, "一键调为 16:9", step1)
+        self.resize_16_9_btn.setVisible(False)
+        self.resize_16_9_btn.clicked.connect(self._on_resize_16_9_clicked)
+
         self.env_refresh_btn = ToolButton(FluentIcon.SYNC, step1)
         self.env_refresh_btn.setToolTip("重新检测")
         self.env_refresh_btn.clicked.connect(self.refresh_environment)
@@ -347,6 +376,7 @@ class MainWindow(FramelessWindow):
         s1_lay.addWidget(self.env_icon)
         s1_lay.addWidget(self.env_status_label, 1)
         s1_lay.addWidget(self.admin_relaunch_btn)
+        s1_lay.addWidget(self.resize_16_9_btn)
         s1_lay.addWidget(self.env_refresh_btn)
         root.addWidget(step1)
 
@@ -448,13 +478,16 @@ class MainWindow(FramelessWindow):
         s3_hdr.addLayout(stepper_lay)
         s3_lay.addLayout(s3_hdr)
 
-        # Row 2: 2 spacious toggle switches (clean & zero clutter)
+        # Row 2: 3 spacious toggle switches (clean & zero clutter)
         s3_toggles = QHBoxLayout()
-        s3_toggles.setSpacing(28)
+        s3_toggles.setSpacing(24)
         self.abort_650_switch = self._make_switch("650 未中重开", False, step3)
+        self.mute_game_switch = self._make_switch("运行时静音", False, step3)
+        self.mute_game_switch.checkedChanged.connect(self._on_mute_switch_changed)
         self.notify_switch = self._make_switch("完成通知", True, step3)
         for lbl, sw in (
             ("650 未中重开", self.abort_650_switch),
+            ("运行时静音", self.mute_game_switch),
             ("完成通知", self.notify_switch),
         ):
             grp = QHBoxLayout()
@@ -486,6 +519,11 @@ class MainWindow(FramelessWindow):
         action_row.addWidget(self.action_btn, 2)
         action_row.addWidget(self.resume_btn, 1)
         s3_lay.addLayout(action_row)
+
+        self.run_tip_label = QLabel("提示：运行期间请勿最小化游戏、切屏或频繁移动鼠标，随时按 F10 停止。")
+        self.run_tip_label.setWordWrap(True)
+        self.run_tip_label.setStyleSheet("color: #64748b; font-size: 11px;")
+        s3_lay.addWidget(self.run_tip_label)
         root.addWidget(step3)
 
         # Bottom Collapsible Drawer: SegmentedWidget (最近战报 | 实时日志)
@@ -563,6 +601,7 @@ class MainWindow(FramelessWindow):
                 self.party_buttons[slot].setChecked(True)
             self.runs_spin.setValue(max(1, min(99, int(data.get("runs", 1)))))
             self.abort_650_switch.setChecked(bool(data.get("enable_650_abort", False)))
+            self.mute_game_switch.setChecked(bool(data.get("mute_game_during_run", False)))
             self.notify_switch.setChecked(bool(data.get("notify_on_complete", True)))
             code = str(data.get("preset_code") or "").strip()
             if code:
@@ -582,6 +621,7 @@ class MainWindow(FramelessWindow):
                 "party_index": int(self._selected_party),
                 "runs": int(self.runs_spin.value()),
                 "enable_650_abort": bool(self.abort_650_switch.isChecked()),
+                "mute_game_during_run": bool(self.mute_game_switch.isChecked()),
                 "notify_on_complete": bool(self.notify_switch.isChecked()),
             }
             self._state_path.write_text(
@@ -644,9 +684,19 @@ class MainWindow(FramelessWindow):
             self.env_icon.setIcon(FluentIcon.CANCEL)
             self.env_status_label.setText(f"检测异常：{exc}")
             self.admin_relaunch_btn.setVisible(False)
+            self.resize_16_9_btn.setVisible(False)
             return
 
-        self.admin_relaunch_btn.setVisible(bool(env.get("admin_mismatch")))
+        win_info = env.get("xtlr_window") or {}
+        self._last_xtlr_hwnd = int(win_info.get("hwnd") or 0)
+        admin_mismatch = bool(env.get("admin_mismatch"))
+        self.admin_relaunch_btn.setVisible(admin_mismatch)
+        can_resize_16_9 = (
+            not admin_mismatch
+            and env.get("resolution_status") == "invalid_aspect"
+            and self._last_xtlr_hwnd > 0
+        )
+        self.resize_16_9_btn.setVisible(can_resize_16_9)
         issues = env.get("issues") or []
         if env.get("ready_to_run") and not issues:
             win = env.get("xtlr_window") or {}
@@ -672,6 +722,22 @@ class MainWindow(FramelessWindow):
             QApplication.quit()
         else:
             self._show_error_infobar("提权失败", "请右键手动选择「以管理员身份运行」。")
+
+    def _on_resize_16_9_clicked(self) -> None:
+        res = self._window_resizer(self._last_xtlr_hwnd)
+        if res.get("ok"):
+            InfoBar.success(
+                title="已调整窗口",
+                content=str(res.get("message") or "已调整为 16:9 窗口。"),
+                orient=Qt.Orientation.Horizontal,
+                isClosable=True,
+                position=InfoBarPosition.TOP,
+                duration=4000,
+                parent=self,
+            )
+            self.refresh_environment()
+        else:
+            self._show_error_infobar("调整窗口失败", str(res.get("error") or "请先在游戏设置里切换为窗口化。"))
 
     def _show_tutorial_dialog(self) -> None:
         content = (
@@ -800,11 +866,13 @@ class MainWindow(FramelessWindow):
             self.action_btn.setText(" 停止 (F10)")
             self.action_btn.setIcon(FluentIcon.PAUSE.icon(color="#ffffff"))
             self.action_btn.setEnabled(True)
+            self.run_tip_label.setStyleSheet("color: #b45309; font-size: 11px; font-weight: 600;")
         else:
             self.action_btn.setObjectName("ActionStart")
             self.action_btn.setText(" 开始爬塔")
             self.action_btn.setIcon(FluentIcon.PLAY.icon(color="#ffffff"))
             self.action_btn.setEnabled(self._preset_valid)
+            self.run_tip_label.setStyleSheet("color: #64748b; font-size: 11px;")
         self.action_btn.style().unpolish(self.action_btn)
         self.action_btn.style().polish(self.action_btn)
 
@@ -819,6 +887,7 @@ class MainWindow(FramelessWindow):
         self.runs_dec_btn.setEnabled(editable)
         self.runs_inc_btn.setEnabled(editable)
         self.abort_650_switch.setEnabled(editable)
+        # Keep mute_game_switch & notify_switch interactive even while running!
 
     def _confirm_resume_dialog(self) -> bool:
         box = MessageBox(
@@ -842,6 +911,16 @@ class MainWindow(FramelessWindow):
             self._on_stop_clicked()
         else:
             self._on_start_clicked(resume_checkpoint=False)
+
+    def _on_mute_switch_changed(self, checked: bool) -> None:
+        if self._loading_state or not self._is_running:
+            return
+        if checked:
+            hwnd = self._active_run_hwnd or self._last_xtlr_hwnd
+            if hwnd > 0:
+                self._audio_muter.mute_hwnd(hwnd)
+        else:
+            self._audio_muter.restore()
 
     def _on_start_clicked(self, *, resume_checkpoint: bool = False) -> None:
         if not self._preset_valid:
@@ -874,6 +953,11 @@ class MainWindow(FramelessWindow):
         self._is_running = True
         self._run_completed_count = 0
         self._run_total_count = int(req.runs)
+        win_info = env.get("xtlr_window") or {}
+        run_hwnd = int(win_info.get("hwnd") or self._last_xtlr_hwnd or 0)
+        self._active_run_hwnd = run_hwnd
+        if self.mute_game_switch.isChecked() and run_hwnd > 0:
+            self._audio_muter.mute_hwnd(run_hwnd)
         existing = parse_recent_reports(self._log_dir, limit=1)
         self._last_notified_report_ts = str(existing[0]["timestamp"]) if existing else ""
         self._refresh_controls()
@@ -881,6 +965,15 @@ class MainWindow(FramelessWindow):
             f"运行中 · 编队 {self._selected_party}",
             completed=0,
             total=self._run_total_count,
+        )
+        InfoBar.info(
+            title="已开始爬塔",
+            content="运行期间请勿切屏、最小化游戏或移动鼠标，随时按 F10 停止。",
+            orient=Qt.Orientation.Horizontal,
+            isClosable=True,
+            position=InfoBarPosition.TOP,
+            duration=3500,
+            parent=self,
         )
 
     def _minimize_to_hud(self) -> None:
@@ -931,6 +1024,8 @@ class MainWindow(FramelessWindow):
             state = str(payload.get("state", "idle"))
             if state in ("succeeded", "stopped", "failed"):
                 self._is_running = False
+                self._active_run_hwnd = 0
+                self._audio_muter.restore()
                 self._refresh_controls()
                 self.refresh_reports()
                 self._on_preset_changed(self.preset_input.text())
@@ -950,6 +1045,7 @@ class MainWindow(FramelessWindow):
 
     def closeEvent(self, event: Any) -> None:
         self._save_last_state()
+        self._audio_muter.restore()
         self._manager.remove_listener(self._on_manager_event)
         if self._tray_icon is not None:
             self._tray_icon.hide()

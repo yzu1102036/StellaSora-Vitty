@@ -44,3 +44,6 @@ Thumbs.db
 # Rust build artifacts
 rust/stellasora_fast/target/
 rust/stellasora_fast/Cargo.lock
+
+# Local promotional video project (Remotion)
+promo_video/
